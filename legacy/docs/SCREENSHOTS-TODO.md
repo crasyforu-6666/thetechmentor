@@ -363,3 +363,11 @@ Folder: `images/blog/sap-ewm-stock-removal-strategies-fifo-lifo/`
 - [ ] 03: SPRO: Define Storage Type Search Sequence (IMG path and the screen showing the sequence, highlighting 'Whse No.', 'Src Stor. Type', 'Storage Type Search Sequence')
 - [ ] 04: SPRO: Define Storage Type (IMG path and a storage type's details where removal rules are linked, highlighting 'Whse No.', 'Stor. Type', and the associated 'Stock Removal Rule')
 - [ ] 05: Warehouse Monitor (/SCWM/MON): Displaying stock in a bin, showing GR date, batch, or SLED to illustrate how strategies apply
+
+## Switching from Warehouse Operations to an SAP EWM Career: A Consultant's Guide
+Folder: `images/blog/switching-warehouse-operations-sap-ewm-career/`
+- [ ] 01: SPRO: EWM Implementation Guide (IMG) initial screen
+- [ ] 02: Transaction /SCWM/MON: EWM Monitor showing warehouse tasks
+- [ ] 03: Transaction /SCWM/BINMAT: Stock overview by storage bin
+- [ ] 04: Transaction /SCWM/TO_CONF: Confirm warehouse task screen
+- [ ] 05: Transaction /SCWM/PACK: Packing work centre screen

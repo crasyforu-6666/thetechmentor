@@ -264,5 +264,12 @@
   "slug": "sap-ewm-stock-removal-strategies-fifo-lifo",
   "title": "Mastering Stock Removal Strategies in SAP EWM: FIFO, LIFO, and Beyond",
   "date": "2026-11-29"
+ },
+ {
+  "topic": "Switching from warehouse operations to an SAP EWM career",
+  "module": "Career",
+  "slug": "switching-warehouse-operations-sap-ewm-career",
+  "title": "Switching from Warehouse Operations to an SAP EWM Career: A Consultant's Guide",
+  "date": "2026-11-29"
  }
 ]

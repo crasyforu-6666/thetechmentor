@@ -770,5 +770,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-11-29",
     excerpt: "Optimize your warehouse picking with SAP EWM stock removal strategies like FIFO, LIFO, and fixed bin. This guide covers configuration and practical applications.",
     imageUrl: "https://youronementor.com/blog/covers/sap-ewm-stock-removal-strategies-fifo-lifo.svg"
+  },
+  {
+    id: "post_1795975034799",
+    title: "Switching from Warehouse Operations to an SAP EWM Career: A Consultant's Guide",
+    slug: "switching-warehouse-operations-sap-ewm-career",
+    category: "Tutorial",
+    badge: "SAP EWM CAREER",
+    readTime: "11 min read",
+    date: "Nov 29, 2026",
+    isoDate: "2026-11-29",
+    excerpt: "Ready to pivot your warehouse experience into a thriving SAP EWM career? This guide provides the practical steps, essential skills, and a clear roadmap for success in India.",
+    imageUrl: "https://youronementor.com/blog/covers/switching-warehouse-operations-sap-ewm-career.svg"
   }
 ];
