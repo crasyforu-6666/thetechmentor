@@ -257,5 +257,12 @@
   "slug": "purchase-order-release-strategy-s4hana-flexible-workflow-classic",
   "title": "Purchase Order Release Strategy in S/4HANA: Flexible Workflow vs. Classic",
   "date": "2026-11-28"
+ },
+ {
+  "topic": "Stock removal strategies in EWM: FIFO, LIFO, fixed bin, partial quantities",
+  "module": "EWM",
+  "slug": "sap-ewm-stock-removal-strategies-fifo-lifo",
+  "title": "Mastering Stock Removal Strategies in SAP EWM: FIFO, LIFO, and Beyond",
+  "date": "2026-11-29"
  }
 ]

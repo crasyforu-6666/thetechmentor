@@ -758,5 +758,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-11-28",
     excerpt: "Learn to configure and manage Purchase Order release strategies in SAP S/4HANA. This guide covers both Flexible Workflow and the classic method, highlighting their differences and practical applications for MM consultants.",
     imageUrl: "https://youronementor.com/blog/covers/purchase-order-release-strategy-s4hana-flexible-workflow-classic.svg"
+  },
+  {
+    id: "post_1795942411178",
+    title: "Mastering Stock Removal Strategies in SAP EWM: FIFO, LIFO, and Beyond",
+    slug: "sap-ewm-stock-removal-strategies-fifo-lifo",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "11 min read",
+    date: "Nov 29, 2026",
+    isoDate: "2026-11-29",
+    excerpt: "Optimize your warehouse picking with SAP EWM stock removal strategies like FIFO, LIFO, and fixed bin. This guide covers configuration and practical applications.",
+    imageUrl: "https://youronementor.com/blog/covers/sap-ewm-stock-removal-strategies-fifo-lifo.svg"
   }
 ];

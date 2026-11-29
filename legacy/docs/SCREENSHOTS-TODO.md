@@ -355,3 +355,11 @@ Folder: `images/blog/purchase-order-release-strategy-s4hana-flexible-workflow-cl
 - [ ] 03: Fiori App 'Manage Workflows for Purchase Orders' showing an active workflow definition with conditions and steps.
 - [ ] 04: Fiori App 'My Inbox' demonstrating a purchase order awaiting approval.
 - [ ] 05: ME23N displaying a purchase order with the 'Release Strategy' tab showing approval status.
+
+## Mastering Stock Removal Strategies in SAP EWM: FIFO, LIFO, and Beyond
+Folder: `images/blog/sap-ewm-stock-removal-strategies-fifo-lifo/`
+- [ ] 01: SPRO: Define Stock Removal Rule (IMG path and the screen for creating a new rule, highlighting fields like 'Removal Rule' and 'Description')
+- [ ] 02: SPRO: Assign Stock Removal Rule to Storage Type (IMG path and the screen showing assignment, highlighting 'Whse No.', 'Stor. Type', 'Removal Rule')
+- [ ] 03: SPRO: Define Storage Type Search Sequence (IMG path and the screen showing the sequence, highlighting 'Whse No.', 'Src Stor. Type', 'Storage Type Search Sequence')
+- [ ] 04: SPRO: Define Storage Type (IMG path and a storage type's details where removal rules are linked, highlighting 'Whse No.', 'Stor. Type', and the associated 'Stock Removal Rule')
+- [ ] 05: Warehouse Monitor (/SCWM/MON): Displaying stock in a bin, showing GR date, batch, or SLED to illustrate how strategies apply
