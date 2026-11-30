@@ -146,7 +146,7 @@ export const batchFinder = {
   title: "Upcoming live batches",
   searchLabel: "Search module",
   searchPlaceholder: "Search module (MM, SD, FICO…)",
-  upcomingCount: 6,
+  upcomingCount: 7,
   debounceMs: 150,
   deepLinkParam: "module",
   joinLabel: (name: string) => `Join ${name} WhatsApp — Free Demo & Timings`,
@@ -662,4 +662,44 @@ export const admin = {
   missingLabel: "Still missing:",
   gaErrorTitle: "Google Analytics returned an error",
   passwordMissing: "Set ADMIN_PASSWORD in Vercel → Settings → Environment Variables, then redeploy.",
+};
+
+/* ---------- Ad landing pages: /batch/<slug> (one per live batch we advertise) ---------- */
+export const batchPages = {
+  slugs: { "sap-mm": "mm", "sap-basis": "basis", "sap-fico": "fico", "sap-sd": "sd" } as Record<string, string>,
+  backLabel: "← All courses",
+  eyebrow: "Live mentored batch · Online",
+  startsLabel: "Starts",
+  timingLabel: "Timing",
+  modeLabel: "Mode",
+  feeLabel: "Course fee",
+  emiNote: "EMI available",
+  seatsNote: "Small batch — maximum 8 seats so every learner gets attention",
+  demoCta: "Join the FREE demo class →",
+  demoNote: "Join the WhatsApp group to get the demo link and timings. No payment needed to attend the demo.",
+  askCta: "Ask a question on WhatsApp",
+  askText: (name: string) => `Hi, I saw the ${name} live batch starting 5 Dec. I have a question.`,
+  learnTitle: "What you'll learn",
+  includesTitle: "Every live batch includes",
+  includes: [
+    "Live instructor-led classes + recordings within 24 hours",
+    "6 months of 24/7 S/4HANA practice server access",
+    "Real project scenarios and a capstone project",
+    "Resume & LinkedIn review + mock interviews",
+    "Placement support (we support you — we don't promise jobs)",
+    "Certificate of completion",
+  ],
+  mentorTitle: "Your mentor",
+  faqTitle: "Quick answers",
+  faqs: [
+    { q: "Do I need prior SAP experience?", a: "No. We start from fundamentals. IT, finance, logistics and supply chain professionals with 0–2 years of SAP exposure do well." },
+    { q: "What happens in the free demo?", a: "A 45-minute live session where you see how classes run, the practice server and the syllabus, and can ask questions. You decide after the demo." },
+    { q: "Will I get recordings?", a: "Yes, every live class is recorded and shared within 24 hours." },
+  ],
+  topics: {
+    mm: ["SAP overview, organisational structure & MM master data", "Procure-to-Pay: PR, RFQ, PO, goods receipt, invoice verification (MIGO, MIRO)", "Inventory management, reservations & transfer postings", "Account determination (OBYC) & split valuation", "Special procurement: subcontracting & consignment", "Integration with FI/SD + capstone implementation project"],
+    basis: ["S/4HANA system architecture & landscape", "HANA database administration basics", "User & role administration (SU01, PFCG) and security", "Transport management (STMS) & client administration", "System monitoring, backups & troubleshooting", "Kernel upgrades & real support scenarios"],
+    fico: ["Enterprise structure: company code, controlling area, chart of accounts", "Universal Journal (ACDOCA) & General Ledger", "Accounts payable & accounts receivable", "Asset accounting", "Cost center & profit center accounting", "Integration with MM/SD + month-end close scenarios"],
+    sd: ["SD organisational structure & master data", "Order-to-Cash: inquiry, quotation, sales order, delivery, billing", "Pricing procedure & condition technique", "Credit management & output determination", "Revenue account determination (VKOA) & FI integration", "Real project scenarios + capstone"],
+  } as Record<string, string[]>,
 };

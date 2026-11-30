@@ -10,7 +10,7 @@
         "p2p",
         "procurement"
       ],
-      "startDate": "2026-12-01",
+      "startDate": "2026-12-05",
       "time": "7:30 AM IST, Mon–Fri",
       "mode": "Live Online",
       "whatsappLink": "https://chat.whatsapp.com/GL8tEP0ptsNDFe4ASsIuPg"
@@ -22,7 +22,7 @@
         "sales",
         "o2c"
       ],
-      "startDate": "2026-12-01",
+      "startDate": "2026-12-05",
       "time": "Morning 8:30 AM IST or Evening 7:30 PM IST",
       "mode": "Live Online",
       "whatsappLink": "https://chat.whatsapp.com/HKJYoyngNkq4xXD6ErKLCR"
@@ -35,10 +35,27 @@
         "fi",
         "co"
       ],
-      "startDate": "2026-12-01",
+      "startDate": "2026-12-05",
       "time": "Morning 8:30 AM IST or Evening 7:30 PM IST",
       "mode": "Live Online",
       "whatsappLink": "https://chat.whatsapp.com/FDnJyYurKVV1EQwxpKubJO"
+    },
+    {
+      "id": "basis",
+      "name": "SAP BASIS",
+      "aliases": [
+        "basis",
+        "administration",
+        "admin",
+        "hana database",
+        "security",
+        "stms",
+        "transport"
+      ],
+      "startDate": "2026-12-05",
+      "time": "Morning 8:30 AM IST or Evening 7:30 PM IST",
+      "mode": "Live Online",
+      "whatsappLink": "https://wa.me/917848942021?text=Hi%2C%20I%20want%20to%20join%20the%20free%20demo%20for%20the%20SAP%20BASIS%20live%20batch%20starting%205%20Dec%20%E2%80%94%20please%20share%20the%20timings"
     },
     {
       "id": "ewm",

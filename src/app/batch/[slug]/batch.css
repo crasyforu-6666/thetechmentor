@@ -1,0 +1,46 @@
+/* Ad landing page for one live batch — uses the 2026 dark theme tokens. */
+.bp { min-height: 100vh; background: radial-gradient(900px 500px at 85% -10%, rgba(124,108,255,.25), transparent 60%), radial-gradient(700px 500px at -10% 40%, rgba(34,211,238,.10), transparent 60%), var(--bg); padding-bottom: 5rem; }
+.bp-top { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+.bp-brand { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--ink); font: 800 1.15rem var(--head); }
+.bp-brand b { color: #a99cff; }
+.bp-back { color: var(--ink-2); text-decoration: none; font-weight: 600; font-size: .92rem; }
+.bp-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-block: clamp(1.5rem, 5vw, 4rem); }
+.bp-hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; margin: .3rem 0 .8rem; }
+.bp-lead { font-size: 1.08rem; color: var(--ink-2); margin: 0 0 1.4rem; }
+.bp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0 0 1.1rem; }
+.bp-facts div { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; }
+.bp-facts dt { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: #a99cff; font-weight: 700; }
+.bp-facts dd { margin: .25rem 0 0; color: #fff; font: 700 1.05rem var(--head); }
+.bp-facts small { display: block; font: 500 .78rem var(--body); color: #6ee7b7; }
+.bp-seats { margin: 0 0 1.2rem; color: #fbcfe8; font-weight: 600; font-size: .95rem; }
+.bp-ctas { display: flex; flex-wrap: wrap; gap: .7rem; }
+.bp-cta { font-size: 1.05rem; padding: 1rem 1.6rem; }
+.bp-note { margin: .8rem 0 0; font-size: .86rem; color: var(--muted); }
+.bp-card { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, var(--glass-2), var(--glass)); }
+.bp-card img { width: 100%; height: auto; display: block; }
+.bp-card-body { padding: 1.2rem 1.4rem 1.4rem; }
+.bp-card h2 { font-size: 1.1rem; margin: 0 0 .6rem; }
+.bp-learn h2, .bp-faq h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1.2rem; }
+.bp-topics { list-style: none; counter-reset: t; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.bp-topics li { counter-increment: t; position: relative; padding: 1rem 1rem 1rem 3.4rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.04); color: var(--ink-2); }
+.bp-topics li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 1rem; top: .95rem; font: 800 1rem var(--head); color: #a99cff; }
+.bp-mentor { display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center; }
+.bp-mentor img { width: 100%; height: auto; border-radius: 20px; background: radial-gradient(circle at 50% 40%, rgba(124,58,237,.55), transparent 70%); }
+.bp-mentor h2 { margin: .2rem 0; font-size: 2rem; }
+.bp-role { color: #a99cff; font-weight: 700; margin: 0 0 1rem; }
+.bp-stats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
+.bp-stats li { border: 1px solid var(--line); border-radius: 12px; padding: .6rem .9rem; background: rgba(255,255,255,.05); display: grid; }
+.bp-stats strong { color: #fff; font: 800 1.2rem var(--head); }
+.bp-stats span { font-size: .78rem; color: var(--muted); }
+.bp-ctas-end { margin-top: 1.4rem; }
+.bp-foot { padding-block: 2rem; font-size: .8rem; color: var(--muted); }
+.bp-foot a { color: inherit; }
+.bp-sticky { display: none; }
+@media (max-width: 900px) {
+  .bp-hero { grid-template-columns: 1fr; }
+  .bp-topics { grid-template-columns: 1fr; }
+  .bp-mentor { grid-template-columns: 140px 1fr; gap: 1.2rem; }
+  .bp-sticky { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: rgba(6,5,26,.9); border-top: 1px solid var(--line); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .bp-sticky .btn { width: 100%; text-align: center; }
+  .bp-cta { width: 100%; text-align: center; }
+}
