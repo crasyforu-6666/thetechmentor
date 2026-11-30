@@ -271,5 +271,12 @@
   "slug": "switching-warehouse-operations-sap-ewm-career",
   "title": "Switching from Warehouse Operations to an SAP EWM Career: A Consultant's Guide",
   "date": "2026-11-29"
+ },
+ {
+  "topic": "Document splitting configuration in S/4HANA step by step",
+  "module": "FICO",
+  "slug": "document-splitting-configuration-s4hana-step-by-step",
+  "title": "Document Splitting Configuration in S/4HANA: A Step-by-Step Guide for Consultants",
+  "date": "2026-11-30"
  }
 ]

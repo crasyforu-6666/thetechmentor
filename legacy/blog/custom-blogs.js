@@ -782,5 +782,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-11-29",
     excerpt: "Ready to pivot your warehouse experience into a thriving SAP EWM career? This guide provides the practical steps, essential skills, and a clear roadmap for success in India.",
     imageUrl: "https://youronementor.com/blog/covers/switching-warehouse-operations-sap-ewm-career.svg"
+  },
+  {
+    id: "post_1796032557630",
+    title: "Document Splitting Configuration in S/4HANA: A Step-by-Step Guide for Consultants",
+    slug: "document-splitting-configuration-s4hana-step-by-step",
+    category: "Tutorial",
+    badge: "SAP FICO TUTORIAL",
+    readTime: "12 min read",
+    date: "Nov 30, 2026",
+    isoDate: "2026-11-30",
+    excerpt: "This guide provides a comprehensive, step-by-step walkthrough of document splitting configuration in S/4HANA, crucial for parallel accounting and detailed financial reporting.",
+    imageUrl: "https://youronementor.com/blog/covers/document-splitting-configuration-s4hana-step-by-step.svg"
   }
 ];

@@ -371,3 +371,11 @@ Folder: `images/blog/switching-warehouse-operations-sap-ewm-career/`
 - [ ] 03: Transaction /SCWM/BINMAT: Stock overview by storage bin
 - [ ] 04: Transaction /SCWM/TO_CONF: Confirm warehouse task screen
 - [ ] 05: Transaction /SCWM/PACK: Packing work centre screen
+
+## Document Splitting Configuration in S/4HANA: A Step-by-Step Guide for Consultants
+Folder: `images/blog/document-splitting-configuration-s4hana-step-by-step/`
+- [ ] 01: SPRO: Activate Document Splitting (General Ledger Accounting -> Business Transactions -> Document Splitting)
+- [ ] 02: SPRO: Define Zero Balance Clearing Accounts (General Ledger Accounting -> Business Transactions -> Document Splitting)
+- [ ] 03: SPRO: Classify G/L Accounts for Document Splitting (General Ledger Accounting -> Business Transactions -> Document Splitting)
+- [ ] 04: SPRO: Define Document Splitting Characteristics for General Ledger Accounting (General Ledger Accounting -> Business Transactions -> Document Splitting)
+- [ ] 05: FAGL_SPLINFO: Document Splitting Analysis screen for a posted document
