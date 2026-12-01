@@ -379,3 +379,11 @@ Folder: `images/blog/document-splitting-configuration-s4hana-step-by-step/`
 - [ ] 03: SPRO: Classify G/L Accounts for Document Splitting (General Ledger Accounting -> Business Transactions -> Document Splitting)
 - [ ] 04: SPRO: Define Document Splitting Characteristics for General Ledger Accounting (General Ledger Accounting -> Business Transactions -> Document Splitting)
 - [ ] 05: FAGL_SPLINFO: Document Splitting Analysis screen for a posted document
+
+## Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide
+Folder: `images/blog/abap-managed-database-procedures-amdp-step-by-step/`
+- [ ] 01: ADTC in Eclipse: New ABAP Class creation, showing the 'AMDP Class' checkbox.
+- [ ] 02: AMDP method definition with 'BY DATABASE PROCEDURE FOR HDB' syntax in ADT.
+- [ ] 03: SQL Script implementation within an AMDP method, showing parameters and logic.
+- [ ] 04: Example ABAP calling program (report) showing the instantiation and call of an AMDP method.
+- [ ] 05: Debugging an AMDP method in ADT, with a breakpoint placed within the SQL Script.

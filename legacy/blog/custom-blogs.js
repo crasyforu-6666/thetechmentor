@@ -794,5 +794,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-11-30",
     excerpt: "This guide provides a comprehensive, step-by-step walkthrough of document splitting configuration in S/4HANA, crucial for parallel accounting and detailed financial reporting.",
     imageUrl: "https://youronementor.com/blog/covers/document-splitting-configuration-s4hana-step-by-step.svg"
+  },
+  {
+    id: "post_1796141631807",
+    title: "Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide",
+    slug: "abap-managed-database-procedures-amdp-step-by-step",
+    category: "Tutorial",
+    badge: "SAP ABAP TUTORIAL",
+    readTime: "12 min read",
+    date: "Dec 01, 2026",
+    isoDate: "2026-12-01",
+    excerpt: "Dive into ABAP Managed Database Procedures (AMDP) to leverage SAP HANA's power directly from ABAP. This guide provides a step-by-step approach with practical examples for S/4HANA consultants.",
+    imageUrl: "https://youronementor.com/blog/covers/abap-managed-database-procedures-amdp-step-by-step.svg"
   }
 ];
