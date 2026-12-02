@@ -285,5 +285,12 @@
   "slug": "abap-managed-database-procedures-amdp-step-by-step",
   "title": "Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide",
   "date": "2026-12-01"
+ },
+ {
+  "topic": "Credit management in S/4HANA (FSCM credit management)",
+  "module": "SD",
+  "slug": "credit-management-s4hana-fscm-configuration-guide",
+  "title": "Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide",
+  "date": "2026-12-02"
  }
 ]

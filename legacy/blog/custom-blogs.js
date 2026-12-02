@@ -806,5 +806,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-01",
     excerpt: "Dive into ABAP Managed Database Procedures (AMDP) to leverage SAP HANA's power directly from ABAP. This guide provides a step-by-step approach with practical examples for S/4HANA consultants.",
     imageUrl: "https://youronementor.com/blog/covers/abap-managed-database-procedures-amdp-step-by-step.svg"
+  },
+  {
+    id: "post_1796219870735",
+    title: "Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide",
+    slug: "credit-management-s4hana-fscm-configuration-guide",
+    category: "Tutorial",
+    badge: "SAP FSCM CREDIT TUTORIAL",
+    readTime: "10 min read",
+    date: "Dec 02, 2026",
+    isoDate: "2026-12-02",
+    excerpt: "How credit management in S/4HANA (FSCM credit management) replaces OVA8 and FD32: credit segments, BP roles, check rules, SD blocks, release and common errors.",
+    imageUrl: "https://youronementor.com/blog/covers/credit-management-s4hana-fscm-configuration-guide.svg"
   }
 ];

@@ -387,3 +387,11 @@ Folder: `images/blog/abap-managed-database-procedures-amdp-step-by-step/`
 - [ ] 03: SQL Script implementation within an AMDP method, showing parameters and logic.
 - [ ] 04: Example ABAP calling program (report) showing the instantiation and call of an AMDP method.
 - [ ] 05: Debugging an AMDP method in ADT, with a breakpoint placed within the SQL Script.
+
+## Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide
+Folder: `images/blog/credit-management-s4hana-fscm-configuration-guide/`
+- [ ] 01: UKM_BP: business partner credit profile showing segment, credit limit, risk class and utilisation
+- [ ] 02: SPRO: Financial Supply Chain Management > Credit Management > Define Credit Segments
+- [ ] 03: VA01: sales order showing credit block status after saving
+- [ ] 04: UKM_MY_DOCUMENTS: list of blocked documents with release option
+- [ ] 05: BP transaction: role UKM000 added to a customer business partner

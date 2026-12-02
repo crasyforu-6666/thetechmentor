@@ -663,3 +663,15 @@
 [2026-12-01 16:13:51] ✅ Updated homepage index.html with new blog card
 [2026-12-01 16:13:51] ✅ Updated blog/index.html hub with new blog card
 [2026-12-01 16:13:51] 🎉 Successfully published article 'Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide'!
+[2026-12-02 13:56:05] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-02 13:56:05] 🎯 Target SAP Domain : [MM] SAP MM / Sourcing & Procurement
+[2026-12-02 13:56:05] 📌 Selected Trending Topic: Credit management in S/4HANA (FSCM credit management)
+[2026-12-02 13:56:05] 📌 Primary SEO Keyword : credit management in s/4hana (fscm credit management)
+[2026-12-02 13:56:05] 📌 Target Article Slug  : credit-management-in-s-4hana-fscm-credit-management
+[2026-12-02 13:56:05] 📌 Google PAA Questions : 4 FAQs integrated
+[2026-12-02 13:57:49] ✍️ Article written: Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide (2148 words)
+[2026-12-02 13:57:50] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/credit-management-s4hana-fscm-configuration-guide.html
+[2026-12-02 13:57:50] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-02 13:57:50] ✅ Updated homepage index.html with new blog card
+[2026-12-02 13:57:50] ✅ Updated blog/index.html hub with new blog card
+[2026-12-02 13:57:50] 🎉 Successfully published article 'Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide'!
