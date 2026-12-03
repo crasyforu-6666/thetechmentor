@@ -100,7 +100,7 @@
    "price": 0,
    "summary": "Ready-to-edit resumes for fresher, 2-year and 5-year SAP MM profiles with project bullet points recruiters look for.",
    "format": "PDF + editable DOCX",
-   "pages": 12,
+   "pages": 9,
    "file": null,
    "preview": [
     "Fresher (0 yr) resume with training-project section",
@@ -108,7 +108,9 @@
     "5-year implementation consultant resume",
     "40 ready-made SAP MM project bullet points",
     "ATS keyword checklist for MM roles"
-   ]
+   ],
+   "link": "https://drive.google.com/file/d/1iz5JaizzaYT3PmrJSv4Za7xgbqgih4qQ/view?usp=sharing",
+   "editLink": "https://docs.google.com/document/d/19RMsziDA9niyrZqcqCrF0pkalg77qjt5/edit?usp=sharing"
   },
   {
    "id": "resume-ewm-logistics",
@@ -116,8 +118,8 @@
    "title": "SAP EWM & Logistics Implementation Resume Templates (3 Variants)",
    "price": 299,
    "summary": "Three resume variants for EWM and end-to-end logistics consultants — implementation, rollout and support profiles.",
-   "format": "PDF + editable DOCX",
-   "pages": 15,
+   "format": "PDF",
+   "pages": 6,
    "file": null,
    "preview": [
     "Embedded EWM implementation consultant",
@@ -134,7 +136,7 @@
    "price": 0,
    "summary": "Reposition your logistics, IT-support or finance experience for an SAP role — resume, cover letter and LinkedIn summary.",
    "format": "PDF",
-   "pages": 10,
+   "pages": 3,
    "file": null,
    "preview": [
     "How to map domain experience to SAP modules",
@@ -142,7 +144,8 @@
     "Cover letter template",
     "LinkedIn headline & About section templates",
     "Common mistakes that get resumes rejected"
-   ]
+   ],
+   "link": "https://drive.google.com/file/d/1-ayCXGKs0t9s366pd0NQ8PQnVYM-8v6K/view?usp=sharing"
   },
   {
    "id": "resume-role-bundle",
@@ -150,8 +153,8 @@
    "title": "SAP SD / FICO / ABAP / BASIS Role-Specific Resume Bundle",
    "price": 399,
    "summary": "Four role-specific resume templates with module keywords, tools and project bullets for SD, FICO, ABAP and BASIS.",
-   "format": "PDF + editable DOCX",
-   "pages": 20,
+   "format": "PDF",
+   "pages": 6,
    "file": null,
    "preview": [
     "SAP SD consultant template",
@@ -168,7 +171,7 @@
    "price": 0,
    "summary": "100 scenario-based SAP MM questions with model answers, from P2P basics to OBYC and split valuation.",
    "format": "PDF",
-   "pages": 38,
+   "pages": 35,
    "file": null,
    "preview": [
     "Organisation structure & master data (15 Q)",
@@ -176,16 +179,17 @@
     "Inventory, valuation & OBYC (25 Q)",
     "Special procurement (15 Q)",
     "Support-ticket scenarios (20 Q)"
-   ]
+   ],
+   "link": "https://drive.google.com/file/d/1cOo9yZsINWK8F6iY_8H6oapIPCimy4_S/view?usp=sharing"
   },
   {
    "id": "iq-ewm-tm-bank",
    "category": "interview",
-   "title": "SAP EWM & TM Architect Interview Bank (150+ Scenarios + Answers)",
+   "title": "SAP EWM & TM Architect Interview Bank (90 Scenarios + Answers)",
    "price": 499,
-   "summary": "150+ architect-level EWM and TM scenarios with answers — warehouse design, waves, RF, freight orders and carrier selection.",
+   "summary": "90 architect-level EWM and TM scenarios with answers — warehouse design, waves, POSC/LOSC, RF, freight units and orders, carrier selection, charges and settlement.",
    "format": "PDF",
-   "pages": 60,
+   "pages": 8,
    "file": null,
    "preview": [
     "Embedded vs decentralised EWM design questions",
@@ -200,9 +204,9 @@
    "category": "interview",
    "title": "SAP SD & O2C Integration Interview Guide",
    "price": 299,
-   "summary": "Order-to-cash interview questions with integration answers across SD, MM and FI, including pricing and VKOA.",
+   "summary": "50 order-to-cash interview questions with integration answers across SD, MM and FI, including pricing, VKOA and S/4HANA credit management.",
    "format": "PDF",
-   "pages": 32,
+   "pages": 5,
    "file": null,
    "preview": [
     "Sales document types & item categories",
@@ -217,9 +221,9 @@
    "category": "interview",
    "title": "SAP FICO & ABAP Technical Interview Cheat Sheet",
    "price": 299,
-   "summary": "Compact Q&A for FICO consultants and ABAP developers — ACDOCA, closing, CDS views, AMDP and enhancements.",
+   "summary": "38 compact Q&A for FICO consultants and ABAP developers — ACDOCA, AP/AR, assets, closing, CDS views, AMDP and enhancements.",
    "format": "PDF",
-   "pages": 24,
+   "pages": 4,
    "file": null,
    "preview": [
     "Universal Journal & GL questions",
@@ -257,14 +261,15 @@
    "summary": "Every everyday SAP MM transaction code plus the OBYC transaction keys and what they post — on two printable pages.",
    "format": "PDF",
    "pages": 2,
-   "file": "downloads/sap-mm-tcode-obyc-cheat-sheet.pdf",
+   "file": null,
    "preview": [
     "Master data, purchasing and inventory T-codes",
     "Invoice verification & valuation T-codes",
     "OBYC transaction keys BSX, WRX, GBB, PRD, KDM and more",
     "GBB account modifiers",
     "Configuration paths you use most"
-   ]
+   ],
+   "link": "https://drive.google.com/file/d/1PLSKKifkqTo76SJ5vYjzUlJTGBauSCfn/view?usp=sharing"
   },
   {
    "id": "notes-p2p-o2c-blueprint",
@@ -273,7 +278,7 @@
    "price": 499,
    "summary": "Step-by-step configuration blueprint for procure-to-pay and order-to-cash with SPRO paths and test scripts.",
    "format": "PDF",
-   "pages": 55,
+   "pages": 7,
    "file": null,
    "preview": [
     "Enterprise structure set-up",
@@ -290,7 +295,7 @@
    "price": 599,
    "summary": "Hands-on workbook for wave templates, WOCR, process- and layout-oriented storage control with exercises.",
    "format": "PDF",
-   "pages": 48,
+   "pages": 5,
    "file": null,
    "preview": [
     "Warehouse process types & activities",
@@ -307,7 +312,7 @@
    "price": 399,
    "summary": "Admin transactions, HANA tools, transport management and role design in one quick reference.",
    "format": "PDF",
-   "pages": 36,
+   "pages": 4,
    "file": null,
    "preview": [
     "Daily monitoring transactions",

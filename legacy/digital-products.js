@@ -111,8 +111,8 @@
       $("dp-modal-kind").textContent = "Free download";
       $("dp-modal-title").textContent = product.title;
       sum.innerHTML = '<div class="dp-line"><span>' + esc(catLabel[product.category]) + " · " + esc(product.format) + '</span><strong class="dp-free-text">FREE</strong></div>';
-      $("dp-submit").textContent = "Unlock free PDF";
-      $("dp-fineprint").textContent = "We'll also send the PDF to your WhatsApp. No spam — unsubscribe anytime.";
+      $("dp-submit").textContent = "Download free PDF";
+      $("dp-fineprint").textContent = "Enter your email and WhatsApp number to download. No spam — we only send SAP learning updates.";
     } else if (kind === "buy") {
       $("dp-modal-kind").textContent = "Order summary";
       $("dp-modal-title").textContent = product.title;
@@ -148,12 +148,19 @@
     var lead = {
       type: "lead", name: user.name, email: user.email, phone: user.phone,
       program: "Digital: " + itemName(), amount: amount,
-      status: active.kind === "free" ? "Free PDF unlocked" : "Digital checkout started"
+      status: active.kind === "free" ? "Free PDF downloaded" : "Digital checkout started"
     };
     if (window.ttmSend) window.ttmSend(lead);
     if (window.ttmTrack) window.ttmTrack("lead", { content_name: itemName(), value: amount || undefined });
 
-    if (active.kind === "free") { showFreeDelivery(user); return; }
+    if (active.kind === "free") {
+      // Open the PDF right away (still inside the click, so pop-up blockers allow it), then show the links.
+      var p0 = active.product;
+      if (p0 && p0.link) { try { window.open(p0.link, "_blank", "noopener"); } catch (err) {} }
+      if (window.ttmTrack && p0) window.ttmTrack("free_document_open", { content_name: p0.title, content_id: p0.id });
+      showFreeDelivery(user);
+      return;
+    }
     close(modal);
     if (typeof window.payWithRazorpay === "function") {
       window.payWithRazorpay(amount, itemName(), user);
@@ -167,14 +174,21 @@
     var waMsg = "Hi theTechMentor, I'm " + user.name + ". Please send me the free PDF: " + p.title;
     var waLink = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waMsg);
     var html;
-    if (p.file) {
+    var who = user.name ? " " + esc(user.name) : "";
+    if (p.link) {
       html = '<div class="dp-done"><div class="dp-done-ic">✅</div><h3>Your PDF is ready</h3>' +
-        "<p>Thanks " + esc(user.name) + "! Your download should start automatically.</p>" +
+        "<p>Thanks" + who + "! <strong>" + esc(p.title) + "</strong> has opened in a new tab. If it didn't, tap the button below.</p>" +
+        '<a class="btn btn-primary btn-block" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">Download PDF</a>' +
+        (p.editLink ? '<a class="btn btn-ghost btn-block" href="' + esc(p.editLink) + '" target="_blank" rel="noopener noreferrer">Editable version (Word / Google Docs)</a>' : "") +
+        '<a class="btn btn-ghost btn-block" href="index.html#courses">Explore SAP live batches</a></div>';
+    } else if (p.file) {
+      html = '<div class="dp-done"><div class="dp-done-ic">✅</div><h3>Your PDF is ready</h3>' +
+        "<p>Thanks" + who + "! Your download should start automatically.</p>" +
         '<a class="btn btn-primary btn-block" href="' + esc(p.file) + '" download id="dp-dl">Download PDF</a>' +
         '<a class="btn btn-ghost btn-block" href="index.html#courses">Explore SAP courses</a></div>';
     } else {
       html = '<div class="dp-done"><div class="dp-done-ic">📩</div><h3>You\'re on the list</h3>' +
-        "<p>Thanks " + esc(user.name) + "! We're sending <strong>" + esc(p.title) + "</strong> to your WhatsApp and email shortly.</p>" +
+        "<p>Thanks" + who + "! We're sending <strong>" + esc(p.title) + "</strong> to your WhatsApp and email shortly.</p>" +
         '<a class="btn btn-primary btn-block" href="' + waLink + '" target="_blank" rel="noopener">Get it now on WhatsApp</a></div>';
     }
     $("dp-modal-body").hidden = true;
@@ -189,10 +203,8 @@
     $("dp-preview-title").textContent = p.title;
     $("dp-preview-meta").textContent = catLabel[p.category] + " · " + p.format + " · " + p.pages + " pages · " + (p.price ? inr(p.price) : "FREE");
     $("dp-preview-list").innerHTML = p.preview.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
-    $("dp-preview-cta").innerHTML = p.link
-      ? '<a class="btn btn-primary btn-block" href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer" data-dp-open="' + esc(p.id) + '">Open free document ↗</a>'
-      : '<button type="button" class="btn btn-primary btn-block" data-dp-from-preview="' + esc(p.id) + '">' +
-        (p.price ? "Buy now — " + inr(p.price) : "Download free PDF") + "</button>";
+    $("dp-preview-cta").innerHTML = '<button type="button" class="btn btn-primary btn-block" data-dp-from-preview="' + esc(p.id) + '">' +
+      (p.price ? "Buy now — " + inr(p.price) : "Download free PDF") + "</button>";
     open(drawer);
   }
 

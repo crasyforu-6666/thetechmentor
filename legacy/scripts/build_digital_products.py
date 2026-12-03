@@ -52,11 +52,8 @@ def page_url(p):
 def product_card(p, cat_label):
     free = p["price"] == 0
     badge = '<span class="dp-badge dp-free">FREE</span>' if free else f'<span class="dp-badge dp-paid">{inr(p["price"])}</span>'
-    if p.get("link"):
-        # External document (e.g. Google Doc/Drive): open it directly, no form.
-        cta = (f'<a class="btn btn-primary" href="{e(p["link"])}" target="_blank" rel="noopener noreferrer" '
-               f'data-dp-open="{e(p["id"])}">Open Free Document ↗</a>')
-    elif free:
+    # Free items always go through the short email + phone form, then open the Drive link.
+    if free:
         cta = '<button type="button" class="btn btn-primary" data-dp-action="free">Download Free PDF</button>'
     else:
         cta = '<button type="button" class="btn btn-primary" data-dp-action="buy">Buy Now</button>'
@@ -80,13 +77,8 @@ def product_card(p, cat_label):
 
 def page_cta(p):
     """Primary action on a product's own page. Rule: every item must be reachable from its page."""
-    if p.get("link"):
-        return (f'<a class="btn btn-primary pp-cta" href="{e(p["link"])}" target="_blank" rel="noopener noreferrer" '
-                f'data-pp-download>Download free PDF ↗</a>')
-    if p.get("file"):
-        return f'<a class="btn btn-primary pp-cta" href="../{e(p["file"])}" download data-pp-download>Download free PDF</a>'
     if p["price"] == 0:
-        return f'<a class="btn btn-primary pp-cta" href="../digital-products?get={e(p["id"])}">Get this free PDF</a>'
+        return f'<a class="btn btn-primary pp-cta" href="../digital-products?get={e(p["id"])}" data-pp-download>Download free PDF</a>'
     return f'<a class="btn btn-primary pp-cta" href="../digital-products?buy={e(p["id"])}">Buy now — {inr(p["price"])}</a>'
 
 
@@ -374,7 +366,7 @@ def build():
         <h3 id="dp-modal-title"></h3>
         <div class="dp-summary-box" id="dp-modal-summary"></div>
         <form id="dp-form" novalidate>
-          <div class="form-row"><label for="dp-name">Full name *</label><input id="dp-name" name="name" required autocomplete="name" placeholder="Your name" /></div>
+          <div class="form-row"><label for="dp-name">Full name</label><input id="dp-name" name="name" autocomplete="name" placeholder="Your name (optional)" /></div>
           <div class="form-row"><label for="dp-email">Email *</label><input id="dp-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></div>
           <div class="form-row"><label for="dp-phone">WhatsApp number *</label><input id="dp-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[+0-9 ()-]{{8,}}" /></div>
           <button type="submit" class="btn btn-primary btn-block" id="dp-submit"></button>
