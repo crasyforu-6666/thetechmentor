@@ -818,5 +818,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-02",
     excerpt: "How credit management in S/4HANA (FSCM credit management) replaces OVA8 and FD32: credit segments, BP roles, check rules, SD blocks, release and common errors.",
     imageUrl: "https://youronementor.com/blog/covers/credit-management-s4hana-fscm-configuration-guide.svg"
+  },
+  {
+    id: "post_1796316040819",
+    title: "Predictive MRP and Demand-Driven Replenishment in S/4HANA: A Consultant's Guide",
+    slug: "predictive-mrp-demand-driven-replenishment-s4hana",
+    category: "Tutorial",
+    badge: "SAP MM PLANNING",
+    readTime: "10 min read",
+    date: "Dec 03, 2026",
+    isoDate: "2026-12-03",
+    excerpt: "Understand how predictive MRP and demand-driven replenishment extend MRP Live in S/4HANA: concepts, buffer maths, material master setup, errors and interview angles.",
+    imageUrl: "https://youronementor.com/blog/covers/predictive-mrp-demand-driven-replenishment-s4hana.svg"
   }
 ];

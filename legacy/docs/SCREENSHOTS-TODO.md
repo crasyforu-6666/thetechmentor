@@ -395,3 +395,11 @@ Folder: `images/blog/credit-management-s4hana-fscm-configuration-guide/`
 - [ ] 03: VA01: sales order showing credit block status after saving
 - [ ] 04: UKM_MY_DOCUMENTS: list of blocked documents with release option
 - [ ] 05: BP transaction: role UKM000 added to a customer business partner
+
+## Predictive MRP and Demand-Driven Replenishment in S/4HANA: A Consultant's Guide
+Folder: `images/blog/predictive-mrp-demand-driven-replenishment-s4hana/`
+- [ ] 01: MM03 MRP 1 view of a pilot material showing MRP type, MRP controller, lot size and planned delivery time
+- [ ] 02: MD04 stock/requirements list showing a shortage and receipt elements
+- [ ] 03: MD61 planned independent requirements screen with sample monthly values
+- [ ] 04: MD01N selection screen showing plant and planning scope
+- [ ] 05: Fiori demand-driven replenishment or buffer monitoring app showing red/yellow/green status for a material

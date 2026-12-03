@@ -1,0 +1,118 @@
+{
+ "seo_title": "Predictive MRP and Demand-Driven Replenishment in S/4HANA",
+ "h1": "Predictive MRP and Demand-Driven Replenishment in S/4HANA: A Consultant's Guide",
+ "meta_description": "Learn predictive MRP and demand-driven replenishment in S/4HANA: how they differ from classic MRP, setup logic, buffer zones and interview answers.",
+ "slug": "predictive-mrp-demand-driven-replenishment-s4hana",
+ "category": "Tutorial",
+ "module": "MM",
+ "level": "Consultant",
+ "badge": "SAP MM PLANNING",
+ "excerpt": "Understand how predictive MRP and demand-driven replenishment extend MRP Live in S/4HANA: concepts, buffer maths, material master setup, errors and interview angles.",
+ "intro_html": "<p>Most MRP problems in Indian plants are not about the MRP run itself. The real issues are a forecast nobody trusts, safety stock set once in 2019 and never touched, and planners who firefight shortages every morning in <code>MD04</code>. Classic MRP assumes demand and lead times are stable, and in practice they rarely are.</p><p>S/4HANA gives you two newer ways to plan around this: <strong>predictive MRP</strong> (pMRP), which simulates the future using forecasted demand, and <strong>demand-driven replenishment</strong>, which uses the DDMRP method of buffers and net-flow positions. This article explains predictive MRP and demand-driven replenishment in S/4HANA in practical terms. By the end you will know what each does, how it differs from the MRP Live you already know, what master data it needs, and how to answer the interview questions on it.</p><p>Both features depend on your S/4HANA release and licensing, and SAP has changed app names between releases. Treat the Fiori app names here as pointers and confirm them in the Fiori Apps Reference Library for your system.</p>",
+ "sections": [
+  {
+   "heading": "Why classic MRP struggles with volatility",
+   "html": "<p>Classic MRP, whether <code>MD01</code> or <code>MD01N</code>, is deterministic. It reads firm demand (sales orders, planned independent requirements, dependent requirements), nets it against stock and receipts, and creates planned orders or purchase requisitions. If the input is wrong, the output is precisely wrong.</p><p>Three weaknesses show up repeatedly in projects:</p><ul><li><strong>Nervous plans.</strong> A small change in a top-level demand ripples through every BOM level and reschedules hundreds of planned orders.</li><li><strong>Static buffers.</strong> Safety stock (<code>EISBE</code> in <code>MARC</code>) and reorder point (<code>MINBE</code>) are typed in by hand. They do not follow seasonality or lead-time changes.</li><li><strong>Late visibility.</strong> The planner sees a shortage only when demand is already firm, which is often too late for a long-lead-time import component.</li></ul><p>If you need a refresher on how the MRP run is executed in S/4HANA, read our article on <a href=\"sap-s4hana-mrp-live-classic-mrp-comparison.html\">MRP Live (MD01N) vs classic MRP</a> first. Everything below builds on that.</p><aside class=\"note\"><strong>ECC vs S/4HANA:</strong> In ECC you had forecast-based planning (<code>MP30</code>, <code>MPBT</code>) and reorder point planning, but nothing that simulated a full multi-level plan on predicted demand. MRP Live running on HANA is what makes simulation at scale practical in S/4HANA.</aside>"
+  },
+  {
+   "heading": "What predictive MRP (pMRP) actually does",
+   "html": "<p>Predictive MRP runs the planning logic on <em>predicted</em> demand, in a simulation, without touching your live plan. The point is early warning: you see what the supply chain looks like if the forecast comes true, long before sales orders exist.</p><h3>Key characteristics</h3><ul><li>It works in a <strong>simulative</strong> mode. Simulated requirements and receipts are stored separately from the operative plan, so real planned orders and requisitions are not created or changed.</li><li>It uses forecast or planned demand as input, such as forecast values, planned independent requirements (<code>MD61</code>, tables <code>PBIM</code> and <code>PBED</code>) or external statistical forecasts.</li><li>It is designed to highlight future <strong>bottlenecks</strong>: capacity overloads, material shortages and supplier constraints, with a view over a longer horizon than the normal planning horizon.</li><li>Results are consumed in Fiori analytical apps, not in the old list transactions.</li></ul><p>Think of it as <em>what-if MRP for the long horizon</em>. The planner reviews the simulated shortages, then decides whether to place a long-lead-time order, reserve supplier capacity, or change the forecast.</p><aside class=\"tip\"><strong>Tip:</strong> pMRP is only as good as the demand it reads. Before you pitch it to a client, check how many materials actually have a maintained forecast or planned independent requirement. If that number is low, fix demand data first.</aside><h3>pMRP vs normal MRP at a glance</h3><table><thead><tr><th>Aspect</th><th>Operative MRP (MD01N)</th><th>Predictive MRP</th></tr></thead><tbody><tr><td>Purpose</td><td>Create executable planned orders and PRs</td><td>Simulate future supply and demand to spot problems</td></tr><tr><td>Demand basis</td><td>Firm demand plus planned requirements</td><td>Forecasted or predicted demand</td></tr><tr><td>Impact on live data</td><td>Creates and changes documents</td><td>No change to operative documents</td></tr><tr><td>Typical user</td><td>MRP controller (daily)</td><td>Supply planner or planning lead (weekly or monthly)</td></tr><tr><td>Horizon</td><td>Planning horizon, usually weeks</td><td>Longer, often months</td></tr></tbody></table>"
+  },
+  {
+   "heading": "The DDMRP idea: buffers instead of forecasts",
+   "html": "<p>Demand-Driven MRP (DDMRP) takes a different philosophy. Instead of trusting a forecast and exploding it through the BOM, it places <strong>strategic buffers</strong> at selected points in the supply chain and replenishes them from <em>actual</em> consumption. Buffers absorb variability so it does not travel up and down the BOM.</p><h3>Core concepts</h3><ol><li><strong>Strategic decoupling points.</strong> You choose which materials get a buffer, usually finished goods, key semi-finished goods and long-lead-time purchased parts. Planning stops propagating through decoupled points.</li><li><strong>Average daily usage (ADU).</strong> Consumption over a defined period divided by days. This replaces the forecast as the driver.</li><li><strong>Decoupled lead time (DLT).</strong> The longest cumulative lead time between decoupling points, not the total BOM lead time.</li><li><strong>Buffer zones.</strong> Red, yellow and green zones, sized from ADU, DLT, variability and lead-time factors, and minimum order quantity.</li><li><strong>Net flow position.</strong> On-hand stock plus open supply minus qualified demand. This is compared with the zones to trigger replenishment.</li></ol><table><thead><tr><th>Zone</th><th>Role</th><th>Rough sizing logic</th></tr></thead><tbody><tr><td>Green</td><td>Sets the order size and frequency</td><td>Largest of: ADU x DLT x lead-time factor, minimum order quantity, or cycle-based quantity</td></tr><tr><td>Yellow</td><td>Covers demand during replenishment lead time</td><td>ADU x DLT</td></tr><tr><td>Red</td><td>Protects against variability and delay</td><td>Red base plus red safety, based on variability and lead-time factors</td></tr></tbody></table><p><strong>Worked example.</strong> A bearing has ADU = 40 pieces/day and DLT = 10 days. Yellow zone = 40 x 10 = 400. With a lead-time factor of 0.5 and a variability factor of 0.5, red base = 400 x 0.5 = 200 and red safety = 200 x 0.5 = 100, so red = 300. Green = max(400 x 0.5 = 200, MOQ of 250) = 250. Top of green = 300 + 400 + 250 = 950. If net flow position drops to 620, it is inside the yellow zone and, per the DDMRP rule, replenishment is triggered when net flow position is at or below top of yellow (700). The suggested order is top of green minus net flow position = 950 - 620 = 330 pieces, which the planner may round to a lot size.</p><aside class=\"note\"><strong>Background:</strong> The zone formulas above are the standard DDMRP method taught by the Demand Driven Institute. SAP's implementation follows the same concepts, but the exact parameter names and calculation options depend on the release. Always check the delivered configuration rather than assuming.</aside>"
+  },
+  {
+   "heading": "How demand-driven replenishment fits into S/4HANA",
+   "html": "<p>In S/4HANA, demand-driven replenishment is delivered as part of the planning stack, with its own buffer-related master data, calculation of ADU and zones, and Fiori apps to monitor and adjust buffers. It is available from specific releases onward, so confirm that your release and licence include it before designing a solution. The same method is also available in SAP's cloud supply chain planning offering, which is a separate decision from what runs in your S/4HANA core.</p><p>From a consultant's view, the build has four layers:</p><table><thead><tr><th>Layer</th><th>What you do</th><th>Where</th></tr></thead><tbody><tr><td>Material master</td><td>Assign the DDMRP-relevant planning setting in the MRP 1 view, plus lot size, planned delivery time and procurement type</td><td><code>MM02</code>, table <code>MARC</code></td></tr><tr><td>Buffer positioning</td><td>Decide which materials are decoupling points using BOM structure and lead-time analysis</td><td>Fiori analytical apps and design workshop</td></tr><tr><td>Buffer calculation</td><td>Maintain ADU settings, lead-time and variability factors, buffer profiles</td><td>Delivered DDR configuration and apps</td></tr><tr><td>Execution</td><td>Run MRP so net flow position drives planned orders or PRs; planners review colour-coded buffer status</td><td><code>MD01N</code>, <code>MD04</code>, Fiori apps</td></tr></tbody></table><p>Planning stays in the same MRP engine. Your PRs still convert to POs the usual way (see our <a href=\"configure-purchase-order-cycle-s4hana.html\">purchase order cycle guide</a>), and automatic conversion through <a href=\"sap-mm-automatic-po-creation-me59n-pr-automation.html\">ME59N</a> still applies for sourced items.</p><aside class=\"warning\"><strong>Warning:</strong> Do not buffer everything. A common failure is switching every material to demand-driven planning because it sounds modern. Buffers on low-value, stable, short-lead-time items simply create stock. Start with 5 to 10 percent of the items that cause most of the shortages."
+  },
+  {
+   "heading": "Material master and planning parameters that matter",
+   "html": "<p>Whichever method you use, the quality of the material master decides the result. Review these fields in the MRP 1, MRP 2 and MRP 3 views. For a field-by-field walkthrough see our <a href=\"material-master-views-s4hana-field-by-field-guide.html\">material master views guide</a>.</p><table><thead><tr><th>Field</th><th>Table-field</th><th>Why it matters for pMRP or DDMRP</th></tr></thead><tbody><tr><td>MRP type</td><td><code>MARC-DISMM</code></td><td>Decides how the material is planned. Wrong value means the material is skipped or planned the old way.</td></tr><tr><td>MRP controller</td><td><code>MARC-DISPO</code></td><td>Groups the planner worklist and exception monitoring.</td></tr><tr><td>Lot-sizing procedure</td><td><code>MARC-DISLS</code></td><td>Drives order quantity; affects the green zone.</td></tr><tr><td>Planned delivery time</td><td><code>MARC-PLIFZ</code></td><td>Feeds lead-time calculation; a stale value distorts DLT.</td></tr><tr><td>GR processing time</td><td><code>MARC-WEBAZ</code></td><td>Adds days after receipt before stock is usable.</td></tr><tr><td>Safety stock</td><td><code>MARC-EISBE</code></td><td>In DDMRP, red zone replaces manually typed safety stock. Avoid double buffering.</td></tr><tr><td>Reorder point</td><td><code>MARC-MINBE</code></td><td>Used by reorder point planning; do not mix it with buffer logic.</td></tr></tbody></table><p>Before activating either method, run a quick data clean-up. Check that source lists and info records have realistic lead times, that BOMs are current, and that stock in quality inspection or blocked status is not counted as available. Batch-managed or split-valuated materials need extra care, so review our notes on <a href=\"sap-mm-batch-management-s4hana-configuration.html\">batch management</a> if your plant uses them.</p><aside class=\"tip\"><strong>Tip:</strong> Export <code>MARC</code> for your plant and count materials by <code>DISMM</code>. That one pivot table tells you how many items are on manual planning (<code>PD</code> is MRP, <code>VB</code> is manual reorder point, <code>VM</code> is automatic reorder point, <code>VV</code> is forecast-based) and gives you a realistic pilot scope.</aside>"
+  },
+  {
+   "heading": "Implementation approach for a pilot",
+   "html": "<p>A sound pilot is small, measurable and reversible. This is the order we follow with learners on an S/4HANA sandbox.</p><ol><li><strong>Baseline the pain.</strong> Pull 12 months of data: stock-outs, expedited POs, inventory value, service level. Without a baseline you cannot prove benefit.</li><li><strong>Segment materials.</strong> Classify by value, demand variability and lead time. Stable, cheap items stay on normal MRP or reorder point. Volatile, long-lead-time items are candidates for buffers.</li><li><strong>Clean the data.</strong> Fix lead times, lot sizes and BOMs for the pilot items. Archive or flag obsolete demand.</li><li><strong>Enable predictive simulation first.</strong> It is read-only in effect, so it is a low-risk way to build planner trust in forecasted demand.</li><li><strong>Position buffers.</strong> Select decoupling points with the planning team, not by IT alone. Document why each material is buffered.</li><li><strong>Run in parallel for 4 to 8 weeks.</strong> Compare suggested orders from buffer logic with what planners actually ordered.</li><li><strong>Review weekly.</strong> Adjust ADU periods and factors. Buffers are living parameters, not one-time settings.</li></ol><p>If your warehouse runs EWM, remember that higher replenishment frequency in smaller lots changes inbound volume and putaway load. Check capacity of receiving docks and storage bins; our <a href=\"sap-ewm-storage-type-search-sequences-putaway-strategies.html\">putaway strategy guide</a> covers the warehouse side of this.</p>"
+  },
+  {
+   "heading": "Troubleshooting common problems",
+   "html": "<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>Simulation shows no shortages at all</td><td>Little or no forecast or planned independent requirement for the materials</td><td>Check <code>MD61</code>/<code>MD63</code> and forecast runs (<code>MP30</code>); load demand before simulating</td></tr><tr><td>Material not picked up by the planning run</td><td>MRP type <code>ND</code> or wrong <code>DISMM</code>, or plant not in the planning scope</td><td>Check <code>MM03</code> MRP 1 view and the planning scope in <code>MD01N</code> selection</td></tr><tr><td>Buffer too big, inventory rises</td><td>Unrealistic planned delivery time or high variability factor</td><td>Correct <code>PLIFZ</code> and info record lead time; reduce factors and recheck</td></tr><tr><td>Repeated red status despite orders</td><td>Open supply is late or lead time is understated</td><td>Review delivery dates in <code>MD04</code> and supplier performance; extend DLT</td></tr><tr><td>Double buffering</td><td>Manual <code>EISBE</code> kept in addition to red zone</td><td>Set <code>EISBE</code> to zero for buffered items after go-live</td></tr><tr><td>Planners override suggestions daily</td><td>No trust, or ADU based on a period that included one-off orders</td><td>Exclude outliers from ADU, train planners, explain net flow logic</td></tr></tbody></table><aside class=\"warning\"><strong>Common mistake:</strong> Treating ADU as a forecast. ADU is calculated from history and, if you include a one-time bulk order, the buffer will be oversized for months. Always cleanse consumption data first.</aside>"
+  },
+  {
+   "heading": "Interview questions on this topic",
+   "html": "<aside class=\"interview\"><strong>Q: How is predictive MRP different from a normal MRP run?</strong> Say that pMRP is simulative and does not create operative planned orders or PRs. It uses forecasted demand over a longer horizon to reveal future shortages and capacity problems. Then add that the planner acts on the insight manually.</aside><p><strong>Q: When would you choose DDMRP over forecast-based planning?</strong> Choose DDMRP when demand is volatile, lead times are long, and BOMs are deep so that forecast errors amplify. Prefer forecast-based or normal MRP for stable, low-value items where buffers add little.</p><p><strong>Q: What is net flow position?</strong> On-hand plus on-order minus qualified demand. It is compared with buffer zones to decide when and how much to replenish.</p><p><strong>Q: A client has high safety stock and still faces stock-outs. What do you check?</strong> Look at whether safety stock is static, whether planned delivery time is outdated, whether stock is blocked, and whether MRP type fits the demand pattern. Then propose segmenting items and piloting buffers.</p><p><strong>Q: Does predictive MRP change live orders?</strong> No. It works on simulated data, which is why it is a safe first step.</p><p>For wider preparation, practise with our <a href=\"top-30-sap-mm-interview-questions-2026.html\">top 30 SAP MM interview questions</a>, and see how AI-assisted planning is shaping this area in the <a href=\"autonomous-ai-sap-mm-ewm-2026-guide.html\">autonomous AI guide for MM and EWM</a>.</p>"
+  }
+ ],
+ "key_takeaways": [
+  "Predictive MRP is a simulation on forecasted demand that shows future shortages without changing live planned orders or requisitions.",
+  "Demand-driven replenishment uses buffers (red, yellow, green) and net flow position, driven by actual consumption (ADU) rather than forecasts.",
+  "Both methods depend on clean master data: MRP type (DISMM), planned delivery time (PLIFZ), lot size (DISLS) and realistic info record lead times.",
+  "Buffer only the materials that cause pain: volatile, long-lead-time or strategic items. Remove manual safety stock to avoid double buffering.",
+  "Availability depends on S/4HANA release and licence, so verify apps and configuration in your system before promising features to a client."
+ ],
+ "faqs": [
+  {
+   "question": "What is predictive MRP in SAP S/4HANA?",
+   "answer": "Predictive MRP (pMRP) runs MRP logic in a simulation on forecasted demand. It highlights future material and capacity bottlenecks without creating or changing real planned orders or purchase requisitions."
+  },
+  {
+   "question": "Is DDMRP the same as MRP Live?",
+   "answer": "No. MRP Live (MD01N) is the HANA-optimised planning run. DDMRP is a planning method using buffers and net flow position, and in S/4HANA it still executes through the planning engine."
+  },
+  {
+   "question": "Do I still need safety stock with demand-driven replenishment?",
+   "answer": "For buffered materials the red zone replaces manually maintained safety stock. Keeping both in MARC-EISBE and the red zone causes double buffering and excess inventory, so clear the manual value after go-live."
+  },
+  {
+   "question": "Which materials are good candidates for DDMRP?",
+   "answer": "Items with volatile demand, long or unreliable lead times, or positions where BOM explosion amplifies forecast error. Stable, cheap, short-lead-time items usually stay on normal MRP or reorder point planning."
+  },
+  {
+   "question": "Does predictive MRP replace forecast-based planning (MP30)?",
+   "answer": "Not directly. Forecast-based planning produces forecast values for a material, while pMRP uses demand like that as input to simulate the whole supply picture. They work together."
+  },
+  {
+   "question": "Can a fresher learn this without a live project?",
+   "answer": "Yes, start by mastering classic MRP, MD04 and material master planning fields, then calculate buffer zones by hand using sample ADU and lead times. Practising on an S/4HANA sandbox then makes the concepts concrete."
+  },
+  {
+   "question": "Will these features be available in my system?",
+   "answer": "It depends on your S/4HANA release, licence and activated business functions. Check the Fiori Apps Reference Library and your SAP contract, and test in a sandbox before committing to a design."
+  }
+ ],
+ "process_flow": [
+  {
+   "title": "Baseline and segment",
+   "detail": "Analyse stock-outs, lead times and variability to pick pilot materials."
+  },
+  {
+   "title": "Clean master data",
+   "detail": "Fix DISMM, PLIFZ, DISLS, BOMs and info record lead times in MM02."
+  },
+  {
+   "title": "Simulate with pMRP",
+   "detail": "Run predictive simulation on forecast demand and review future shortages."
+  },
+  {
+   "title": "Position and size buffers",
+   "detail": "Choose decoupling points and set ADU, DLT and zone factors."
+  },
+  {
+   "title": "Execute via MD01N",
+   "detail": "Let net flow position drive planned orders or PRs and monitor in MD04."
+  },
+  {
+   "title": "Review weekly",
+   "detail": "Tune buffers and compare against baseline service level and inventory."
+  }
+ ],
+ "screenshot_ideas": [
+  "MM03 MRP 1 view of a pilot material showing MRP type, MRP controller, lot size and planned delivery time",
+  "MD04 stock/requirements list showing a shortage and receipt elements",
+  "MD61 planned independent requirements screen with sample monthly values",
+  "MD01N selection screen showing plant and planning scope",
+  "Fiori demand-driven replenishment or buffer monitoring app showing red/yellow/green status for a material"
+ ],
+ "word_count": 2141,
+ "published": "2026-12-03"
+}

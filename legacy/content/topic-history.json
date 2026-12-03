@@ -292,5 +292,12 @@
   "slug": "credit-management-s4hana-fscm-configuration-guide",
   "title": "Credit Management in S/4HANA (FSCM Credit Management): Configuration and Process Guide",
   "date": "2026-12-02"
+ },
+ {
+  "topic": "Predictive MRP and demand-driven replenishment in S/4HANA",
+  "module": "AI",
+  "slug": "predictive-mrp-demand-driven-replenishment-s4hana",
+  "title": "Predictive MRP and Demand-Driven Replenishment in S/4HANA: A Consultant's Guide",
+  "date": "2026-12-03"
  }
 ]
