@@ -842,5 +842,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-04",
     excerpt: "A practical guide to purchasing info records in SAP MM: T-codes, EINA/EINE tables, the four info record types, conditions, source determination and common errors.",
     imageUrl: "https://youronementor.com/blog/covers/purchasing-info-records-standard-subcontracting-consignment-pipeline.svg"
+  },
+  {
+    id: "post_1796407518482",
+    title: "Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI",
+    slug: "fiscal-year-variants-posting-periods-sap-fi",
+    category: "Tutorial",
+    badge: "SAP FICO TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 04, 2026",
+    isoDate: "2026-12-04",
+    excerpt: "Master the core mechanics of fiscal year variants, posting periods, and period opening in SAP FI with this comprehensive S/4HANA configuration guide.",
+    imageUrl: "https://youronementor.com/blog/covers/fiscal-year-variants-posting-periods-sap-fi.svg"
   }
 ];

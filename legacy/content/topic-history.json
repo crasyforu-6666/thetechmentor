@@ -306,5 +306,12 @@
   "slug": "purchasing-info-records-standard-subcontracting-consignment-pipeline",
   "title": "Purchasing Info Records in SAP MM: Standard, Subcontracting, Consignment and Pipeline",
   "date": "2026-12-04"
+ },
+ {
+  "topic": "Fiscal year variants, posting periods and period opening in SAP FI",
+  "module": "FICO",
+  "slug": "fiscal-year-variants-posting-periods-sap-fi",
+  "title": "Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI",
+  "date": "2026-12-04"
  }
 ]

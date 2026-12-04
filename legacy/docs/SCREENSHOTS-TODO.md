@@ -411,3 +411,10 @@ Folder: `images/blog/purchasing-info-records-standard-subcontracting-consignment
 - [ ] 03: ME11 Conditions screen with PB00 price, validity dates and a scale.
 - [ ] 04: SE16N display of table EINA joined view with EINE showing ESOKZ values.
 - [ ] 05: ME21N item conditions tab with the detail of the info record condition selected.
+
+## Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI
+Folder: `images/blog/fiscal-year-variants-posting-periods-sap-fi/`
+- [ ] 01: SPRO path for maintaining fiscal year variants in transaction OB29
+- [ ] 02: Transaction code OB52 screen showing interval 1 and interval 2 ranges for posting period opening
+- [ ] 03: Company code assignment screen in transaction OB37
+- [ ] 04: MM-FI integration error message pop-up showing posting period closed for material movement
