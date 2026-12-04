@@ -830,5 +830,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-03",
     excerpt: "Understand how predictive MRP and demand-driven replenishment extend MRP Live in S/4HANA: concepts, buffer maths, material master setup, errors and interview angles.",
     imageUrl: "https://youronementor.com/blog/covers/predictive-mrp-demand-driven-replenishment-s4hana.svg"
+  },
+  {
+    id: "post_1796375605944",
+    title: "Purchasing Info Records in SAP MM: Standard, Subcontracting, Consignment and Pipeline",
+    slug: "purchasing-info-records-standard-subcontracting-consignment-pipeline",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 04, 2026",
+    isoDate: "2026-12-04",
+    excerpt: "A practical guide to purchasing info records in SAP MM: T-codes, EINA/EINE tables, the four info record types, conditions, source determination and common errors.",
+    imageUrl: "https://youronementor.com/blog/covers/purchasing-info-records-standard-subcontracting-consignment-pipeline.svg"
   }
 ];

@@ -403,3 +403,11 @@ Folder: `images/blog/predictive-mrp-demand-driven-replenishment-s4hana/`
 - [ ] 03: MD61 planned independent requirements screen with sample monthly values
 - [ ] 04: MD01N selection screen showing plant and planning scope
 - [ ] 05: Fiori demand-driven replenishment or buffer monitoring app showing red/yellow/green status for a material
+
+## Purchasing Info Records in SAP MM: Standard, Subcontracting, Consignment and Pipeline
+Folder: `images/blog/purchasing-info-records-standard-subcontracting-consignment-pipeline/`
+- [ ] 01: ME11 initial screen showing vendor, material, purchasing org, plant and the info category radio buttons.
+- [ ] 02: ME11 Purchasing Org Data 1 tab with planned delivery time, standard quantity and tolerances filled.
+- [ ] 03: ME11 Conditions screen with PB00 price, validity dates and a scale.
+- [ ] 04: SE16N display of table EINA joined view with EINE showing ESOKZ values.
+- [ ] 05: ME21N item conditions tab with the detail of the info record condition selected.

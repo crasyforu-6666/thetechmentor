@@ -299,5 +299,12 @@
   "slug": "predictive-mrp-demand-driven-replenishment-s4hana",
   "title": "Predictive MRP and Demand-Driven Replenishment in S/4HANA: A Consultant's Guide",
   "date": "2026-12-03"
+ },
+ {
+  "topic": "Purchasing info records: standard, subcontracting, consignment and pipeline",
+  "module": "MM",
+  "slug": "purchasing-info-records-standard-subcontracting-consignment-pipeline",
+  "title": "Purchasing Info Records in SAP MM: Standard, Subcontracting, Consignment and Pipeline",
+  "date": "2026-12-04"
  }
 ]
