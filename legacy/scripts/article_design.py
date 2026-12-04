@@ -238,6 +238,33 @@ def related_cards(related: list) -> str:
 # Full page
 # --------------------------------------------------------------------------- #
 
+BATCH_CTA = {
+    "MM": ("SAP MM", "/batch/sap-mm"),
+    "SD": ("SAP SD", "/batch/sap-sd"),
+    "FICO": ("SAP FICO", "/batch/sap-fico"),
+    "BASIS": ("SAP BASIS", "/batch/sap-basis"),
+    "EWM": ("SAP EWM", "/?module=ewm#top"),
+    "ABAP": ("SAP ABAP", "/?module=abap#top"),
+    "TM": ("SAP EWM & Logistics", "/?module=ewm#top"),
+    "LOG": ("SAP MM", "/batch/sap-mm"),
+}
+
+
+def batch_cta(article: dict, where: str) -> str:
+    """Live-batch call to action shown in every article (top: after intro, end: before FAQs)."""
+    name, href = BATCH_CTA.get((article.get("module") or "").upper(), ("SAP", "/#live"))
+    sep = "&" if "?" in href.split("#")[0] else "?"
+    base, _, frag = href.partition("#")
+    link = f"{base}{sep}utm_source=blog&utm_medium=article_cta&utm_campaign={where}&utm_content={article['slug']}" + (f"#{frag}" if frag else "")
+    if where == "top":
+        return (f'<aside class="ai-batch-cta"><div><strong>Learning {_e(name)}?</strong> '
+                f'Join our live mentored batch — free demo class first, real S/4HANA server, max 8 seats.</div>'
+                f'<a class="btn btn-primary" href="{_e(link)}">See batch &amp; free demo →</a></aside>')
+    return (f'<aside class="ai-batch-cta ai-batch-cta-end"><div><strong>Ready to go from reading to doing?</strong> '
+            f'Practise everything in this guide on a live S/4HANA system in our {_e(name)} batch — weekday &amp; weekend options, free demo first.</div>'
+            f'<a class="btn btn-primary" href="{_e(link)}">Join the free {_e(name)} demo →</a></aside>')
+
+
 def render(article: dict, related: list, word_count: int, published_iso: str = None) -> str:
     today = datetime.date.today()
     published_iso = published_iso or today.isoformat()
@@ -360,6 +387,8 @@ def render(article: dict, related: list, word_count: int, published_iso: str = N
 
       <div class="ai-intro">{article['intro_html']}</div>
 
+      {batch_cta(article, "top")}
+
       <div class="ai-box ai-takeaways"><div class="box-label">⚡ Key takeaways</div><ul>{takeaways}</ul></div>
 
       {flow_html(article.get('process_flow') or [])}
@@ -382,6 +411,8 @@ def render(article: dict, related: list, word_count: int, published_iso: str = N
         </form>
         <div class="ttm-optin-done" hidden></div>
       </div>
+
+      {batch_cta(article, "end")}
 
       <h2 id="faqs"><span class="h2-n">?</span>Frequently asked questions</h2>
       {faqs}

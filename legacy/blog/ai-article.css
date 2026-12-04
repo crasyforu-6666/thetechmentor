@@ -164,3 +164,13 @@
 .flow { padding: 1rem; }
 .h2-n { width: 2rem; height: 2rem; border-radius: 10px; font-size: .82rem; }
 }
+
+/* Live batch call-to-action inside articles */
+.ai-batch-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; margin: 1.6rem 0;
+  padding: 1rem 1.2rem; border-radius: 14px; background: linear-gradient(135deg, #eef2ff, #f5f3ff); border: 1px solid #c7d2fe; }
+.ai-batch-cta div { flex: 1 1 260px; color: #1e293b; font-size: .98rem; line-height: 1.5; }
+.ai-batch-cta strong { color: #4c1d95; }
+.ai-batch-cta .btn { white-space: nowrap; }
+.ai-batch-cta-end { background: linear-gradient(135deg, #4c1d95, #7c3aed); border-color: transparent; }
+.ai-batch-cta-end div, .ai-batch-cta-end strong { color: #fff; }
+.ai-batch-cta-end .btn { background: #fff; color: #4c1d95; }
