@@ -368,7 +368,7 @@ def build():
         <form id="dp-form" novalidate>
           <div class="form-row"><label for="dp-name">Full name</label><input id="dp-name" name="name" autocomplete="name" placeholder="Your name (optional)" /></div>
           <div class="form-row"><label for="dp-email">Email *</label><input id="dp-email" name="email" type="email" required autocomplete="email" placeholder="you@email.com" /></div>
-          <div class="form-row"><label for="dp-phone">WhatsApp number *</label><input id="dp-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[+0-9 ()-]{{8,}}" /></div>
+          <div class="form-row"><label for="dp-phone">WhatsApp number *</label><input id="dp-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" pattern="[0-9+ \\-]{{10,20}}" /></div>
           <button type="submit" class="btn btn-primary btn-block" id="dp-submit"></button>
           <p class="fineprint" id="dp-fineprint"></p>
         </form>

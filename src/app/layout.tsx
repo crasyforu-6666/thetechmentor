@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
   alternates: { canonical: meta.canonical },
-  icons: { icon: { url: meta.icon, type: "image/svg+xml" } },
+  icons: { icon: [{ url: meta.icon, type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "any" }], apple: "/apple-touch-icon.png" },
   openGraph: {
     type: meta.og.type,
     url: meta.og.url,

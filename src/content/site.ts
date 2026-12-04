@@ -582,6 +582,7 @@ export const footer = {
         { label: "Privacy policy", href: links.privacy },
         { label: "Terms", href: links.terms },
         { label: "Refunds", href: links.refund },
+        { label: "Cookie settings", href: "/privacy.html#cookies" },
       ],
     },
   ] as { title: string; links: { label: string; href?: string; jump?: string; external?: boolean }[] }[],
@@ -702,4 +703,19 @@ export const batchPages = {
     fico: ["Enterprise structure: company code, controlling area, chart of accounts", "Universal Journal (ACDOCA) & General Ledger", "Accounts payable & accounts receivable", "Asset accounting", "Cost center & profit center accounting", "Integration with MM/SD + month-end close scenarios"],
     sd: ["SD organisational structure & master data", "Order-to-Cash: inquiry, quotation, sales order, delivery, billing", "Pricing procedure & condition technique", "Credit management & output determination", "Revenue account determination (VKOA) & FI integration", "Real project scenarios + capstone"],
   } as Record<string, string[]>,
+};
+
+/* ---------- 404 page ---------- */
+export const notFoundPage = {
+  title: "Page not found | theTechMentor",
+  code: "404",
+  heading: "This page took a wrong turn",
+  text: "The link may be old or mistyped. Here are the places most people are looking for:",
+  links: [
+    { label: "Home", href: "/" },
+    { label: "SAP courses & live batches", href: "/#courses" },
+    { label: "Free SAP guides (blog)", href: "/blog/index.html" },
+    { label: "Free PDFs & digital products", href: "/digital-products" },
+  ],
+  helpText: "Still stuck? Message us on WhatsApp",
 };

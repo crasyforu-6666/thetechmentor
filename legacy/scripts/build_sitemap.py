@@ -60,8 +60,15 @@ def url_for(rel):
     return BASE + "/" + rel
 
 
+# Pages built by Next.js (not present as .html under legacy/)
+NEXT_ROUTES = ["batch/sap-mm", "batch/sap-basis", "batch/sap-fico", "batch/sap-sd"]
+
+
 def main():
     entries = []
+    today = datetime.date.today().isoformat()
+    for r in NEXT_ROUTES:
+        entries.append("  <url><loc>%s/%s</loc><lastmod>%s</lastmod><priority>0.9</priority></url>" % (BASE, r, today))
     for rel in collect():
         if rel == "index.html":
             prio = "1.0"
@@ -87,7 +94,8 @@ def main():
     robots = (
         "User-agent: *\n"
         "Allow: /\n"
-        "Disallow: /admin/\n"
+        "Disallow: /admin\n"
+        "Disallow: /api/\n"
         "Disallow: /thank-you.html\n\n"
         "Sitemap: %s/sitemap.xml\n" % BASE
     )

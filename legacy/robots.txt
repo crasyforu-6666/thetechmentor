@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /admin
+Disallow: /api/
 Disallow: /thank-you.html
 
 Sitemap: https://youronementor.com/sitemap.xml

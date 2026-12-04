@@ -5,6 +5,17 @@
   "outputDirectory": "out",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.youronementor.com"
+        }
+      ],
+      "destination": "https://youronementor.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/blog/top-sap-mm-interview-questions-2026-scenario-based.html",
       "destination": "/blog/top-30-sap-mm-interview-questions-2026.html",
       "permanent": true
@@ -28,6 +39,26 @@
       "source": "/blog/ewm-wave-management-explained.html",
       "destination": "/blog/sap-ewm-wave-management-wocr-configuration.html",
       "permanent": true
+    },
+    {
+      "source": "/blog/mastering-end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html",
+      "destination": "/blog/end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/mastering-material-master-views-s4hana-field-by-field-guide.html",
+      "destination": "/blog/material-master-views-s4hana-field-by-field-guide.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sap-s4hana-system-architecture-basis-begginers.html",
+      "destination": "/blog/sap-s4hana-system-architecture-basis-beginners.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sap-sap-ewm-wave-management-wocr-configuration.html",
+      "destination": "/blog/sap-ewm-wave-management-wocr-configuration.html",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -49,6 +80,31 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
     {
       "source": "/admin(.*)",
       "headers": [
