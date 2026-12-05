@@ -1,0 +1,100 @@
+{
+ "seo_title": "Inbound Delivery Process in EWM End to End: S/4HANA Guide",
+ "h1": "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
+ "meta_description": "Learn the complete inbound delivery process in ewm end to end on SAP S/4HANA, covering configuration, goods receipt, and putaway execution.",
+ "slug": "inbound-delivery-process-in-ewm-end-to-end",
+ "category": "Tutorial",
+ "module": "EWM",
+ "level": "Intermediate",
+ "process_flow": [
+  {
+   "title": "Create PO (ME21N)",
+   "detail": "Procurement initiates the purchase order in MM."
+  },
+  {
+   "title": "Inbound Delivery (VL31N)",
+   "detail": "Vendor notification creates the ERP inbound delivery document."
+  },
+  {
+   "title": "EWM Replication (/SCWM/PRDI)",
+   "detail": "ERP delivery replicates to Extended Warehouse Management as an inbound delivery."
+  },
+  {
+   "title": "Yard Check-In (/SCWM/TU)",
+   "detail": "Truck arrives at the warehouse gate and checks in."
+  },
+  {
+   "title": "Unloading & GR (/SCWM/GR)",
+   "detail": "Goods are unloaded from the transport unit and Goods Receipt is posted."
+  },
+  {
+   "title": "Putaway Warehouse Task (/SCWM/TO)",
+   "detail": "Warehouse tasks are created and confirmed to move stock to final storage bins."
+  }
+ ],
+ "screenshot_ideas": [
+  "Transaction /SCWM/PRDI displaying inbound delivery notification details in S/4HANA embedded EWM.",
+  "Warehouse monitor (/SCWM/MON) showing inbound delivery items awaiting putaway task creation.",
+  "SPRO screen showing Warehouse Process Type configuration for inbound goods receipt."
+ ],
+ "badge": "SAP EWM TUTORIAL",
+ "excerpt": "Master the complete inbound delivery process in ewm end to end, from purchase order creation and ERP delivery replication to EWM yard check-in, goods receipt, and final bin putaway.",
+ "intro_html": "<p>When working on SAP S/4HANA logistics implementations, mastering the <strong>inbound delivery process in ewm end to end</strong> is non-negotiable for any functional consultant. Whether you are automating warehouse operations for a massive automotive plant in Pune or setting up a high-throughput distribution center in Chennai, inbound logistics forms the bedrock of supply chain execution. When a truck arrives at your warehouse gate, the seamless transition of data and physical inventory from SAP MM to Extended Warehouse Management (EWM) determines whether your operations run smoothly or grind to a halt.</p><p>As lead mentors at theTechMentor, we often see freshers and even experienced MM consultants struggle to connect the dots between classic inventory management goods receipts and advanced EWM warehouse task creation. In this comprehensive guide, we will break down every single transaction code, SPRO configuration node, integration touchpoint, and table involved in an end-to-end EWM inbound cycle. By the time you finish reading, you will understand not just what configuration steps to execute in your S/4HANA sandbox, but the architectural <em>why</em> behind every document split and queue message.</p>",
+ "sections": [
+  {
+   "heading": "Architectural Foundation: MM, ERP Delivery, and EWM Integration",
+   "html": "<p>Before diving into transaction codes, let us establish how the inbound process bridges SAP MM and EWM. In SAP S/4HANA Embedded EWM, the process begins in materials management with a standard purchase order created via <code>ME21N</code>. When the supplier confirms the shipment, your inbound logistics team creates an inbound delivery in ERP using <code>VL31N</code> or <code>VL60</code>. This document acts as the bridge between core logistics and warehouse management.</p><p>Upon saving the inbound delivery in ERP, the system triggers the outbound Queued Remote Function Call (qRFC) mechanism. This message pushes an IDoc or a direct service call to the EWM layer, creating two distinct documents: the <strong>Inbound Delivery Notification</strong> (IDN) and subsequently the <strong>Inbound Delivery</strong> (ID) in EWM. You can view these documents using transaction <code>/SCWM/PRDI</code>. Understanding this handoff is vital because any failure in qRFC queue monitoring via <code>SMQ2</code> will stall your inbound process right at the starting line.</p><aside class=\"note\"><strong>ECC vs S/4HANA Note:</strong> In decentralized EWM (versions prior to S/4HANA 1809 or standalone landscapes), communication happened strictly via CIF (Core Interface) and ALE IDocs. In modern embedded S/4HANA deployments, master data like materials, vendors, and plants are shared natively, while transactional documents communicate via local service interfaces and qRFC queues within the same physical ABAP stack.</aside><p>To explore how other supply chain modules interact within this overarching architecture, you can review our guide on <a href=\"end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html\">Mastering End-to-End SAP Logistics: MM, SD, EWM, and TM Integration in S/4HANA</a>. For architects planning their deployment strategy, our analysis in <a href=\"s4hana-2026-embedded-ewm-vs-decentral-ewm-matrix.html\">Embedded EWM vs Decentralized EWM on S/4HANA: A Practical Decision Matrix</a> provides deep architectural clarity.</p>"
+  },
+  {
+   "heading": "Prerequisite SPRO Configurations for Inbound Delivery Processing",
+   "html": "<p>Without proper configuration, your inbound delivery will fail during inbound mapping or document creation. Configuration for EWM inbound processing spans both ERP and EWM IMG paths. First, you must ensure that your warehouse number is correctly linked to your plant and storage location combination. Navigate to SPRO via <code>SPRO</code> &gt; <em>Enterprise Structure</em> &gt; <em>Assignment</em> &gt; <em>Logistics Execution</em> &gt; <em>Assign warehouse number to plant/storage location</em>.</p><p>Next, you must configure the inbound delivery document types and item types in EWM. This ensures that the system knows how to handle different procurement categories, such as standard purchases, returns, or subcontracting receipts. The core configuration table governing EWM delivery document types is <code>/SCWM/TDOCCAT</code>.</p><table><thead><tr><th>Configuration Step</th><th>SPRO Path / T-Code</th><th>Purpose</th></tr></thead><tbody><tr><td>Define EWM Warehouse Number</td><td>SPRO &gt; SCM Extended Warehouse Management &gt; Master Data &gt; Define Warehouse Number</td><td>Creates the physical and logical container for all warehouse bins and structures.</td></tr><tr><td>Assign ERP Plant/SLOC to EWM Warehouse</td><td>SPRO &gt; SCM Extended Warehouse Management &gt; Interfaces &gt; ERP Integration &gt; Basic Settings &gt; Assign Warehouse Number</td><td>Connects standard MM inventory locations to EWM structural units.</td></tr><tr><td>Configure Warehouse Process Types</td><td>SPRO &gt; SCM Extended Warehouse Management &gt; Cross-Process Settings &gt; Warehouse Task &gt; Define Warehouse Process Type</td><td>Determines control parameters for putaway, stock removal, and internal movements.</td></tr><tr><td>Check qRFC Monitor</td><td><code>SMQ2</code> (Inbound Queues)</td><td>Monitors and debugs communication errors between ERP and EWM delivery layers.</td></tr></tbody></table><aside class=\"tip\"><strong>Consultant Tip:</strong> Always verify your number ranges for EWM inbound deliveries before testing in your sandbox. Missing internal or external number range assignments in transaction <code>SNRO</code> for object <code>/SCWM/DLV</code> is the #1 cause of dump errors during delivery replication.</aside>"
+  },
+  {
+   "heading": "Step-by-Step Execution: From Yard Check-In to Goods Receipt",
+   "html": "<p>Once the inbound delivery is successfully replicated to EWM, physical execution begins at the gates of your distribution center. Follow this sequential procedure to execute an inbound delivery in your SAP S/4HANA training sandbox:</p><ol><li><strong>Inspect and Review Inbound Delivery:</strong> Open transaction <code>/SCWM/PRDI</code>, enter your EWM inbound delivery number, and verify that the expected quantities, batch numbers, and packaging details match the vendor ASN (Advanced Shipping Notification).</li><li><strong>Perform Yard Check-In:</strong> If your warehouse utilizes Yard Management, create a Transportation Unit (TU) in transaction <code>/SCWM/TU</code> linked to your inbound delivery. Check in the truck at the gate to record arrival time.</li><li><strong>Unload Goods at Door:</strong> Assign the TU to a specific dock door using the warehouse monitor (<code>/SCWM/MON</code>). Create an ad-hoc warehouse task for unloading if required, moving goods from the door bin to an interim receiving area.</li><li><strong>Post Goods Receipt (GR):</strong> In EWM, posting Goods Receipt updates both the EWM stock ledger and the ERP inventory ledger simultaneously. Execute this in transaction <code>/SCWM/GR</code> or directly from the inbound delivery screen <code>/SCWM/PRDI</code>. This triggers the material document generation in MM (table <code>MSEG</code> / <code>MKPF</code>).</li></ol><aside class=\"interview\"><strong>Interview Angle:</strong> Interviewers frequently ask: <em>\"When does the legal ownership and financial inventory update occur in S/4HANA Embedded EWM—at GR posting in EWM or at warehouse task confirmation?\"</em> The correct answer is that the financial Goods Receipt and accounting posting happen simultaneously when GR is posted in EWM. Putaway confirmation only moves stock within physical warehouse bins and does not affect financial stock values.</aside>"
+  },
+  {
+   "heading": "Putaway Strategies, Warehouse Process Types, and Task Creation",
+   "html": "<p>After posting the goods receipt, the inventory sits in your receiving or staging storage type (typically storage type <code>9010</code> or a custom receiving staging area). The next major phase of the inbound delivery process in ewm end to end is executing the putaway process to move goods into high-rack or bulk storage bins.</p><p>Putaway is governed by the <strong>Warehouse Process Type</strong> (WPT), which you configure via transaction <code>/SCWM/WPT</code>. The WPT dictates whether warehouse tasks are created automatically upon GR or manually, which stock removal or putaway rule applies, and which control indicators are active. EWM evaluates the material master settings (maintained in views created via transactions like <code>MM01</code>) and the storage type search sequence to determine the optimal bin.</p><p>To understand how material master attributes directly feed into warehouse optimization and storage placement, refer to our detailed reference on <a href=\"material-master-views-s4hana-field-by-field-guide.html\">Mastering Material Master Views in S/4HANA: A Field-by-Field Deep Dive for MM &amp; EWM Consultants</a>. Furthermore, for complex warehouse layouts requiring multi-step putaway, study our guide on <a href=\"sap-ewm-storage-type-search-sequences-putaway-strategies.html\">Mastering SAP EWM Storage Type Search Sequences and Putaway Strategies</a>.</p><aside class=\"warning\"><strong>Common Mistake:</strong> A common configuration oversight is forgetting to maintain the EWM Warehouse Management 2 view in the material master for the newly extended warehouse number. If this view is missing, EWM will fail to determine a putaway control indicator, resulting in warehouse tasks failing with error log message <code>/SCWM/L3 001: Storage type search was not successful</code>.</aside>"
+  },
+  {
+   "heading": "Warehouse Task Confirmation and Final Stock Placement",
+   "html": "<p>The final operational milestone of the inbound flow is the confirmation of Warehouse Tasks (WT). Once the warehouse operative moves the pallet from the staging zone to the target high-rack bin (for example, bin <code>01-02-03</code> in storage type <code>0020</code>), the task must be confirmed to update the system of record.</p><p>You can confirm warehouse tasks individually using transaction <code>/SCWM/TO_CONF</code> or in the RF (Radio Frequency) environment using standard SAP ITSmobile screens. During confirmation, operators can report differences—such as damaged goods or quantity discrepancies—which automatically trigger exception handling codes (like <code>DIFF</code>), prompting a split or adjustment in the delivery quantity.</p><p>Let us examine the core SAP tables involved in tracking inbound deliveries and warehouse tasks:</p><table><thead><tr><th>Table Name</th><th>Description</th><th>Key Fields</th></tr></thead><tbody><tr><td><code>/SCWM/IM_HDR</code></td><td>EWM Inbound Delivery Header</td><td><code>DOCID</code>, <code>DOCNO</code>, <code>WHNO</code>, <code>PARTNER</code></td></tr><tr><td><code>/SCWM/IM_ITEM</code></td><td>EWM Inbound Delivery Item</td><td><code>DOCID</code>, <code>ITEMNO</code>, <code>MATID</code>, <code>QTY</code></td></tr><tr><td><code>/SCWM/TO_HDR</code></td><td>EWM Warehouse Task Header</td><td><code>WHO</code>, <code>TANUM</code>, <code>WHNO</code>, <code>SRT</code></td></tr><tr><td><code>/SCWM/TO_ITEM</code></td><td>EWM Warehouse Task Item</td><td><code>TANUM</code>, <code>TAPOS</code>, <code>MATID</code>, <code>DEST_BIN</code></td></tr></tbody></table><aside class=\"tip\"><strong>Practical Tip:</strong> When troubleshooting stuck inventory or discrepancies during audits, always cross-reference the ERP delivery item (table <code>LIPV</code> / <code>LIPS</code>) with the EWM delivery item table <code>/SCWM/IM_ITEM</code> using the document ID mapping stored in table <code>/SCWM/DLV_MAP</code>.</aside>"
+  },
+  {
+   "heading": "Troubleshooting Common Inbound Errors and Exception Handling",
+   "html": "<p>Even seasoned consultants encounter roadblocks during inbound delivery execution. Knowing how to diagnose and resolve these errors efficiently separates a junior consultant from an expert implementation lead.</p><p><strong>Error 1: qRFC Queue Stalled in SMQ2 with Status SYSFAIL</strong><br><em>Cause:</em> Master data mismatch between ERP and EWM, such as an inactive unit of measure conversion or missing business partner profile.<br><em>Fix:</em> Check the specific error text in <code>SMQ2</code>, correct the missing master data in ERP or EWM, and restart the queue using transaction <code>SMQ2</code> or <code>/SCWM/MON</code>.</p><p><strong>Error 2: Goods Receipt Posting Fails with Accounting Error (F5702)</strong><br><em>Cause:</em> Automatic account determination in MM (OBYC settings, e.g., transaction key <code>WRX</code> or <code>BSX</code>) is missing for the valuation class of the incoming material.<br><em>Fix:</em> Configure the correct GL accounts in transaction <code>OBYC</code> or coordinate with your FICO team to ensure posting periods are open for the current fiscal year.</p><p>To ensure your financial periods and account determinations are robustly set up, review our guides on <a href=\"sap-mm-obyc-account-determination-s4hana-masterclass.html\">SAP MM OBYC Account Determination: S/4HANA Automatic Posting Masterclass</a> and <a href=\"fiscal-year-variants-posting-periods-sap-fi.html\">Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI</a>.</p>"
+  }
+ ],
+ "key_takeaways": [
+  "The inbound delivery process bridges SAP MM and S/4HANA Embedded EWM via qRFC replication, creating Inbound Delivery Notifications (IDN) and Deliveries (ID).",
+  "Prerequisite configurations include defining warehouse numbers, assigning plants and storage locations, and setting up Warehouse Process Types.",
+  "Physical execution follows a structured path: ERP delivery creation (VL31N) -> EWM replication (/SCWM/PRDI) -> Yard Check-In -> Unloading -> Goods Receipt (/SCWM/GR).",
+  "Putaway execution relies on material master warehouse views and storage type search sequences to generate and assign warehouse tasks.",
+  "Warehouse task confirmation (/SCWM/TO_CONF) completes physical stock placement, updating final bin inventory while handling discrepancies via exception codes."
+ ],
+ "faqs": [
+  {
+   "question": "What triggers the creation of an inbound delivery in SAP EWM?",
+   "answer": "The inbound delivery in EWM is triggered automatically when an inbound delivery document is created and saved in the ERP system (using transaction VL31N or via an inbound ASN). This document is replicated to EWM via qRFC communication, generating an Inbound Delivery Notification and an Inbound Delivery in EWM."
+  },
+  {
+   "question": "What is the difference between posting Goods Receipt in EWM and confirming a Warehouse Task?",
+   "answer": "Posting Goods Receipt (GR) updates both the physical and financial inventory ledgers, creating the material document in MM and taking ownership of the stock. Confirming a Warehouse Task only moves the inventory between physical storage locations and bins within the warehouse structure without altering financial accounting values."
+  },
+  {
+   "question": "How do I troubleshoot an inbound delivery stuck in the qRFC queue?",
+   "answer": "You should check transaction SMQ2 in the EWM system to inspect the failing queue. Review the error log for specific messages regarding missing master data, unit of measure mismatches, or locked periods, resolve the underlying master data issue, and activate the queue for reprocessing."
+  },
+  {
+   "question": "Which SAP tables store EWM inbound delivery header and item details?",
+   "answer": "EWM inbound delivery header data is stored in table /SCWM/IM_HDR, while inbound delivery item details are stored in table /SCWM/IM_ITEM. You can link these to ERP delivery tables (like LIPS) using the document mapping table /SCWM/DLV_MAP."
+  },
+  {
+   "question": "Why does putaway task creation fail with a storage type search error?",
+   "answer": "This error typically occurs when the material master lacks the necessary EWM Warehouse Management views, or when the storage type search sequence and putaway control indicators are incorrectly configured in SPRO for the assigned Warehouse Process Type."
+  }
+ ],
+ "word_count": 1590,
+ "published": "2026-12-05"
+}

@@ -418,3 +418,9 @@ Folder: `images/blog/fiscal-year-variants-posting-periods-sap-fi/`
 - [ ] 02: Transaction code OB52 screen showing interval 1 and interval 2 ranges for posting period opening
 - [ ] 03: Company code assignment screen in transaction OB37
 - [ ] 04: MM-FI integration error message pop-up showing posting period closed for material movement
+
+## Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA
+Folder: `images/blog/inbound-delivery-process-in-ewm-end-to-end/`
+- [ ] 01: Transaction /SCWM/PRDI displaying inbound delivery notification details in S/4HANA embedded EWM.
+- [ ] 02: Warehouse monitor (/SCWM/MON) showing inbound delivery items awaiting putaway task creation.
+- [ ] 03: SPRO screen showing Warehouse Process Type configuration for inbound goods receipt.

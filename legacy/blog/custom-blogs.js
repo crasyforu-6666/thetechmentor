@@ -854,5 +854,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-04",
     excerpt: "Master the core mechanics of fiscal year variants, posting periods, and period opening in SAP FI with this comprehensive S/4HANA configuration guide.",
     imageUrl: "https://youronementor.com/blog/covers/fiscal-year-variants-posting-periods-sap-fi.svg"
+  },
+  {
+    id: "post_1796493996682",
+    title: "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
+    slug: "inbound-delivery-process-in-ewm-end-to-end",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 05, 2026",
+    isoDate: "2026-12-05",
+    excerpt: "Master the complete inbound delivery process in ewm end to end, from purchase order creation and ERP delivery replication to EWM yard check-in, goods receipt, and final bin putaway.",
+    imageUrl: "https://youronementor.com/blog/covers/inbound-delivery-process-in-ewm-end-to-end.svg"
   }
 ];

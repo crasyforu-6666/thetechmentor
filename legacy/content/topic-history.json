@@ -313,5 +313,12 @@
   "slug": "fiscal-year-variants-posting-periods-sap-fi",
   "title": "Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI",
   "date": "2026-12-04"
+ },
+ {
+  "topic": "Inbound delivery process in EWM end to end",
+  "module": "EWM",
+  "slug": "inbound-delivery-process-in-ewm-end-to-end",
+  "title": "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
+  "date": "2026-12-05"
  }
 ]
