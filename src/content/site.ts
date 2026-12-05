@@ -101,6 +101,7 @@ export const nav = {
     { label: "Digital Products", href: links.digitalProducts },
     { label: "Career paths", href: "#paths" },
     { label: "Blog", href: links.blog },
+    { label: "AI Mock Interview", href: "/mock-interview" },
     { label: "Log in", href: "/login" },
   ],
   cta: { label: "Free counselling", href: "#enroll-form" },
@@ -872,4 +873,31 @@ export const accounts = {
   search: "Search name, email or phone",
   exportCsv: "Download CSV",
   leadCols: ["When", "Type", "Name", "Email", "Phone", "Interested in", "Came from"],
+};
+
+/* ---------- AI Mock Interview (/mock-interview) ---------- */
+export const mockInterview = {
+  /** Interview backend (FastAPI). Override with NEXT_PUBLIC_INTERVIEW_API at build time. */
+  api: process.env.NEXT_PUBLIC_INTERVIEW_API || "https://interview.youronementor.com/api/v1",
+  title: "AI SAP Mock Interview",
+  lead: "A real-panel style SAP interview with Anshuman, Principal SAP Consultant. Answer by typing or speaking; get a scored Readiness Scorecard with what to study next.",
+  points: [
+    "8 modules: MM, EWM, SD, FICO, PP, TM, ABAP, BASIS",
+    "5 levels from fresher to solution architect, with level-up questions when you do well",
+    "Scored on concept, SAP artifacts (T-codes, tables, entries) and project examples",
+  ],
+  freeNote: "Free: a 2-question interview with the full review, 3 times a month. Log in to start.",
+  modules: [
+    ["SAP_MM", "SAP MM"], ["SAP_EWM", "SAP EWM"], ["SAP_SD", "SAP SD"], ["SAP_FICO", "SAP FICO"],
+    ["SAP_PP", "SAP PP"], ["SAP_TM", "SAP TM"], ["SAP_ABAP", "SAP ABAP"], ["SAP_BASIS", "SAP BASIS"],
+  ] as [string, string][],
+  tiers: [
+    ["0-2_years", "0–2 yrs"], ["2-5_years", "2–5 yrs"], ["5-7_years", "5–7 yrs"], ["7-10_years", "7–10 yrs"], ["10+_years", "10+ yrs"],
+  ] as [string, string][],
+  /** Shown when the backend price list cannot be loaded. Must match the backend's plan settings. */
+  plans: [
+    { tier: "pro", name: "Pro", interviews: 10, monthly: 699, yearly: 499 },
+    { tier: "unlimited", name: "Unlimited", interviews: 30, monthly: 1199, yearly: 999 },
+  ],
+  disclaimer: "AI-generated questions and feedback, for practice only.",
 };

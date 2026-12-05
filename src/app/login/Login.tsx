@@ -6,7 +6,15 @@ import { isAdminRole, myProfile, sb } from "@/lib/supabase";
 
 type Mode = "login" | "signup" | "verify" | "forgot" | "reset";
 
+/** Same-site path from ?next=, e.g. /login?next=/mock-interview. Anything else is ignored. */
+function nextPath(): string | null {
+  const n = new URLSearchParams(window.location.search).get("next");
+  return n && /^\/[a-z0-9\-/]*$/i.test(n) && !n.startsWith("//") ? n : null;
+}
+
 async function goHome() {
+  const next = nextPath();
+  if (next) return window.location.replace(next);
   const p = await myProfile();
   window.location.replace(isAdminRole(p?.role) ? "/admin" : "/dashboard");
 }
