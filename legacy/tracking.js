@@ -153,8 +153,59 @@
   // Map our event names to Meta standard events / GA4 recommended events.
   var META_MAP = { lead: "Lead", begin_checkout: "InitiateCheckout", purchase: "Purchase", contact: "Contact" };
 
+  // ---- First-party analytics + leads (Supabase; feeds the admin panel at /admin) ----
+  var SB_URL = cfg.SUPABASE_URL, SB_KEY = cfg.SUPABASE_KEY;
+  function rid() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+  function store(k, s, make) { try { var v = s.getItem(k); if (!v) { v = make(); s.setItem(k, v); } return v; } catch (e) { return make(); } }
+  var sessionId = store("ttm_sid", window.sessionStorage, rid);
+  // Anonymous visitor id is kept only if the visitor didn't reject cookies.
+  var visitorId = consent === "denied" ? null : store("ttm_vid", window.localStorage, rid);
+  function trafficSource() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("ttm_src") || "null"); } catch (e) {}
+    if (saved) return saved;
+    var src = { source: utm.utm_source || "", medium: utm.utm_medium || "", campaign: utm.utm_campaign || "" };
+    if (!src.source && utm.fbclid) { src.source = "facebook"; src.medium = "paid_social"; }
+    if (!src.source && document.referrer) {
+      try {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (h && h !== window.location.hostname.replace(/^www\./, "")) {
+          src.source = h;
+          src.medium = /google|bing|yahoo|duckduckgo|yandex|ecosia/.test(h) ? "organic" : /facebook|instagram|linkedin|t\.co|twitter|youtube|whatsapp|reddit/.test(h) ? "social" : "referral";
+        }
+      } catch (e) {}
+    }
+    if (!src.source) src.source = "direct";
+    try { sessionStorage.setItem("ttm_src", JSON.stringify(src)); } catch (e) {}
+    return src;
+  }
+  var traffic = trafficSource();
+  var bot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse/i.test(navigator.userAgent);
+  function sbInsert(table, row) {
+    if (!SB_URL || !SB_KEY || isAdmin || bot) return Promise.resolve(false);
+    return fetch(SB_URL + "/rest/v1/" + table, {
+      method: "POST", keepalive: true,
+      headers: { apikey: SB_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function clip(v, n) { return v == null ? null : String(v).slice(0, n); }
+  function logEvent(name, props) {
+    var w = window.innerWidth || 0;
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return sbInsert("events", {
+      name: clip(name, 60), path: clip(window.location.pathname, 500),
+      referrer: clip(document.referrer, 500), source: clip(traffic.source, 120), medium: clip(traffic.medium, 120), campaign: clip(traffic.campaign, 200),
+      visitor_id: visitorId, session_id: sessionId, device: w < 768 ? "mobile" : w < 1100 ? "tablet" : "desktop", tz: clip(tz, 64),
+      props: props || {},
+    });
+  }
+  window.ttmLog = logEvent;
+  logEvent("page_view");
+
   window.ttmTrack = function (eventName, params) {
     params = params || {};
+    try { logEvent(eventName, params); } catch (e) {}
     try {
       if (window.fbq && META_MAP[eventName]) {
         var metaParams = {};
@@ -175,7 +226,14 @@
       var why = spamReason();
       if (why) { if (window.console) console.warn("[ttm] lead not sent:", why); return Promise.resolve(false); }
     }
-    if (!cfg.LEAD_WEBHOOK_URL) return Promise.resolve(false);
+    var p = payload || {};
+    var saved = sbInsert("leads", {
+      type: clip(p.type || "lead", 40), name: clip(p.name, 120), email: clip(p.email, 200), phone: clip(p.phone || p.whatsapp, 30),
+      interest: clip(p.program || p.product || p.interest || p.module, 200), message: clip(p.message || p.notes, 2000),
+      page: clip(window.location.href, 500), source: clip(traffic.source, 120), medium: clip(traffic.medium, 120), campaign: clip(traffic.campaign, 200),
+      data: p,
+    });
+    if (!cfg.LEAD_WEBHOOK_URL) return saved;
     var body = JSON.stringify(Object.assign({
       page: window.location.href,
       submitted_at: new Date().toISOString(),

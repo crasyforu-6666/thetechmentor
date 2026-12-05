@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { admin } from "@/content/site";
+import { accounts } from "@/content/site";
 import Dashboard from "./Dashboard";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: admin.title,
+  title: `${accounts.adminTitle} | theTechMentor`,
   robots: { index: false, follow: false },
 };
 

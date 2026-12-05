@@ -16,4 +16,8 @@ window.TTM_CONFIG = {
 
   // WhatsApp number (country code, no +) used for follow-up buttons.
   WHATSAPP_NUMBER: "917848942021",
+
+  // Supabase (login, admin panel, first-party analytics + leads). Publishable key: safe in the browser.
+  SUPABASE_URL: "https://wvlivgyvuvtjejlxxllv.supabase.co",
+  SUPABASE_KEY: "sb_publishable_jJk1Jro0dGCTcf2AcEMkAA_Xx21PAOO",
 };

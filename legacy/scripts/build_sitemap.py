@@ -95,6 +95,8 @@ def main():
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /admin\n"
+        "Disallow: /login\n"
+        "Disallow: /dashboard\n"
         "Disallow: /api/\n"
         "Disallow: /thank-you.html\n\n"
         "Sitemap: %s/sitemap.xml\n" % BASE

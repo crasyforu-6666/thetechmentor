@@ -23,6 +23,8 @@ export const trackingConfig = {
   META_PIXEL_ID: "",
   GA4_ID: "G-PGHCC7DJXE",
   WHATSAPP_NUMBER: contact.whatsappNumber,
+  SUPABASE_URL: "https://wvlivgyvuvtjejlxxllv.supabase.co",
+  SUPABASE_KEY: "sb_publishable_jJk1Jro0dGCTcf2AcEMkAA_Xx21PAOO",
 };
 
 export const links = {
@@ -99,6 +101,7 @@ export const nav = {
     { label: "Digital Products", href: links.digitalProducts },
     { label: "Career paths", href: "#paths" },
     { label: "Blog", href: links.blog },
+    { label: "Log in", href: "/login" },
   ],
   cta: { label: "Free counselling", href: "#enroll-form" },
 };
@@ -787,4 +790,79 @@ export const adminV2 = {
   leadsError: "Leads couldn't be loaded:",
   networkError: "Couldn't reach the dashboard backend. Check your connection and try again.",
   noData: "No data for this period yet.",
+};
+
+/* ---------- Accounts: login, learner dashboard, admin panel (Supabase) ---------- */
+/** Public by design: the browser key only allows what the database's row-level security permits. */
+export const supabaseConfig = { url: trackingConfig.SUPABASE_URL, anonKey: trackingConfig.SUPABASE_KEY };
+
+export const accounts = {
+  loginTitle: "Log in to theTechMentor",
+  loginText: "Learners see their batches and free PDFs. Admins also get the admin panel.",
+  signupTitle: "Create your free account",
+  signupText: "Get batch dates, WhatsApp groups and free SAP PDFs in one place.",
+  forgotTitle: "Forgot your password?",
+  forgotText: "Enter your email and we'll send you a reset link.",
+  recoverTitle: "Set a new password",
+  name: "Full name",
+  email: "Email",
+  phone: "WhatsApp number",
+  password: "Password (min. 8 characters)",
+  newPassword: "New password (min. 8 characters)",
+  loginButton: "Log in",
+  signupButton: "Create account",
+  forgotButton: "Send reset link",
+  saveButton: "Save new password",
+  toSignup: "New here? Create an account",
+  toLogin: "Already have an account? Log in",
+  toForgot: "Forgot password?",
+  resetSent: "If that email has an account, a reset link is on its way. Check inbox and spam.",
+  saved: "Password saved. Opening your dashboard…",
+  resetHelp: "No email? Message us on WhatsApp and we'll reset it for you.",
+  resetHelpLink: "https://wa.me/917848942021?text=Hi%2C%20please%20reset%20my%20theTechMentor%20login%20password",
+  logout: "Log out",
+  backHome: "← Back to website",
+  roles: { super_admin: "Super admin", admin: "Admin", user: "Learner" } as Record<string, string>,
+  /* learner dashboard */
+  hello: (name: string) => `Hi ${name || "there"} 👋`,
+  dashText: "Your SAP learning hub: upcoming live batches, WhatsApp groups and free study material.",
+  openAdmin: "Open admin panel →",
+  batchesTitle: "Upcoming live batches",
+  joinGroup: "Join WhatsApp group",
+  startsOn: "Starts",
+  freeTitle: "Free PDFs & guides",
+  openPdf: "Open",
+  moreTitle: "Keep learning",
+  more: [
+    { label: "Read SAP blog articles", href: "/blog/index.html" },
+    { label: "All digital products (resumes, interview Q&A, notes)", href: "/digital-products" },
+    { label: "Watch free YouTube lessons", href: "https://www.youtube.com/playlist?list=PL71i23QiQd9VSrHTuXQyiOlLsi8NnGbSp" },
+    { label: "Talk to the mentor on WhatsApp", href: "https://wa.me/917848942021?text=Hi%2C%20I%20want%20to%20know%20about%20the%20SAP%20batches" },
+  ],
+  /* admin panel */
+  adminTitle: "Admin panel",
+  noAccess: "This area is for admins only.",
+  toDashboard: "Go to my learning dashboard",
+  tabs: { performance: "Website performance", leads: "Enquiries", users: "Users & roles" },
+  firstParty: "Counted by the website itself (no Google setup needed). Tracking started on 5 Dec 2026, so older visits aren't included.",
+  cards: {
+    visitors: "Visitors",
+    visits: "Visits",
+    views: "Page views",
+    leads: "Enquiries (forms)",
+    whatsapp: "WhatsApp batch joins",
+    downloads: "Free PDF opens",
+    signups: "New sign-ups",
+  } as Record<string, string>,
+  locations: "Visitor time zones",
+  usersText: "You're the super admin. Make someone an admin to give them the admin panel; everyone else is a learner.",
+  userCols: ["Name", "Email", "Phone", "Role", "Joined", "Last login", ""],
+  makeAdmin: "Make admin",
+  makeUser: "Remove admin",
+  resetPw: "Set password",
+  resetPrompt: (email: string) => `New password for ${email} (min. 8 characters). Share it with them on WhatsApp:`,
+  pwDone: "Password updated.",
+  search: "Search name, email or phone",
+  exportCsv: "Download CSV",
+  leadCols: ["When", "Type", "Name", "Email", "Phone", "Interested in", "Came from"],
 };
