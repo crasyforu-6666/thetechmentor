@@ -4,11 +4,19 @@ import { useEffect, useState } from "react";
 import { accounts as t, brand } from "@/content/site";
 import { isAdminRole, myProfile, sb } from "@/lib/supabase";
 
-type Mode = "login" | "signup" | "forgot" | "recover";
+type Mode = "login" | "signup" | "verify" | "forgot" | "reset";
 
 async function goHome() {
   const p = await myProfile();
   window.location.replace(isAdminRole(p?.role) ? "/admin" : "/dashboard");
+}
+
+/** Server-side accounts API (Supabase edge function "account"): sign-up, email code, reset. */
+async function api(body: Record<string, string>) {
+  const { data, error } = await sb().functions.invoke("account", { body });
+  if (error) throw new Error("Couldn't reach the server. Check your connection and try again.");
+  if (!data?.ok) throw new Error(data?.error || "Something went wrong. Please try again.");
+  return data as { ok: true; verified?: boolean; emailEnabled?: boolean };
 }
 
 export default function Login() {
@@ -17,57 +25,70 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [pw, setPw] = useState("");
+  const [code, setCode] = useState("");
   const [err, setErr] = useState("");
   const [ok, setOk] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const recovering = /type=recovery/.test(window.location.hash + window.location.search);
-    if (recovering) setMode("recover");
     if (/mode=signup/.test(window.location.search)) setMode("signup");
-    const { data: sub } = sb().auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setMode("recover");
-    });
-    if (!recovering) sb().auth.getSession().then(({ data }) => { if (data.session) goHome(); });
-    return () => sub.subscription.unsubscribe();
+    sb().auth.getSession().then(({ data }) => { if (data.session) goHome(); });
   }, []);
 
-  const switchTo = (m: Mode) => { setMode(m); setErr(""); setOk(""); };
+  const switchTo = (m: Mode) => { setMode(m); setErr(""); setOk(""); setCode(""); };
+  const signIn = async () => {
+    const { error } = await sb().auth.signInWithPassword({ email: email.trim(), password: pw });
+    if (error) throw error;
+    await goHome();
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true); setErr(""); setOk("");
-    const auth = sb().auth;
-    const back = `${window.location.origin}/login`;
+    const em = email.trim().toLowerCase();
     try {
       if (mode === "login") {
-        const { error } = await auth.signInWithPassword({ email: email.trim(), password: pw });
-        if (error) throw error;
-        await goHome();
+        try { await signIn(); }
+        catch (x) {
+          if (/confirm/i.test((x as Error).message)) {
+            await api({ action: "resend", email: em });
+            setMode("verify"); setOk(t.codeSent(em));
+          } else throw x;
+        }
       } else if (mode === "signup") {
-        const { error } = await sb().rpc("register_user", { p_email: email.trim(), p_password: pw, p_full_name: name.trim(), p_phone: phone.trim() });
-        if (error) throw error;
-        const { error: e2 } = await auth.signInWithPassword({ email: email.trim(), password: pw });
-        if (e2) throw e2;
-        await goHome();
+        const r = await api({ action: "signup", email: em, password: pw, full_name: name.trim(), phone: phone.trim() });
+        if (r.verified) await signIn();
+        else { setMode("verify"); setOk(t.codeSent(em)); }
+      } else if (mode === "verify") {
+        await api({ action: "verify", email: em, code });
+        if (pw) await signIn();
+        else { setMode("login"); setOk(t.verifiedLogin); }
       } else if (mode === "forgot") {
-        const { error } = await auth.resetPasswordForEmail(email.trim(), { redirectTo: back });
-        if (error) throw error;
-        setOk(t.resetSent);
+        const r = await api({ action: "forgot", email: em });
+        if (r.emailEnabled === false) setOk(t.resetHelp);
+        else { setMode("reset"); setOk(t.resetSent); }
       } else {
-        const { error } = await auth.updateUser({ password: pw });
-        if (error) throw error;
+        await api({ action: "reset", email: em, code, password: pw });
         setOk(t.saved);
-        await goHome();
+        await signIn();
       }
     } catch (x) {
       setErr((x as Error).message || "Something went wrong. Please try again.");
     } finally { setBusy(false); }
   };
 
-  const title = { login: t.loginTitle, signup: t.signupTitle, forgot: t.forgotTitle, recover: t.recoverTitle }[mode];
-  const text = { login: t.loginText, signup: t.signupText, forgot: t.forgotText, recover: "" }[mode];
-  const button = { login: t.loginButton, signup: t.signupButton, forgot: t.forgotButton, recover: t.saveButton }[mode];
+  const resend = async () => {
+    setBusy(true); setErr(""); setOk("");
+    try {
+      await api(mode === "reset" ? { action: "forgot", email: email.trim().toLowerCase() } : { action: "resend", email: email.trim().toLowerCase() });
+      setOk(t.codeSent(email.trim()));
+    } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
+  };
+
+  const title = { login: t.loginTitle, signup: t.signupTitle, verify: t.verifyTitle, forgot: t.forgotTitle, reset: t.recoverTitle }[mode];
+  const text = { login: t.loginText, signup: t.signupText, verify: t.verifyText(email.trim()), forgot: t.forgotText, reset: t.verifyText(email.trim()) }[mode];
+  const button = { login: t.loginButton, signup: t.signupButton, verify: t.verifyButton, forgot: t.forgotButton, reset: t.saveButton }[mode];
+  const needsCode = mode === "verify" || mode === "reset";
 
   return (
     <div className="adm adm-login-wrap">
@@ -82,7 +103,7 @@ export default function Login() {
               <input id="acc-name" autoComplete="name" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} />
             </>
           )}
-          {mode !== "recover" && (
+          {!needsCode && (
             <>
               <label htmlFor="acc-email">{t.email}</label>
               <input id="acc-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -94,9 +115,15 @@ export default function Login() {
               <input id="acc-phone" type="tel" autoComplete="tel" inputMode="tel" required pattern="[0-9+ \-]{10,20}" value={phone} onChange={(e) => setPhone(e.target.value)} />
             </>
           )}
-          {mode !== "forgot" && (
+          {needsCode && (
             <>
-              <label htmlFor="acc-pw">{mode === "recover" ? t.newPassword : t.password}</label>
+              <label htmlFor="acc-code">{t.codeLabel}</label>
+              <input id="acc-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required autoFocus value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} />
+            </>
+          )}
+          {(mode === "login" || mode === "signup" || mode === "reset") && (
+            <>
+              <label htmlFor="acc-pw">{mode === "reset" ? t.newPassword : t.password}</label>
               <input id="acc-pw" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "login" ? 1 : 8} value={pw} onChange={(e) => setPw(e.target.value)} />
             </>
           )}
@@ -104,10 +131,11 @@ export default function Login() {
         </form>
         {err && <p className="adm-err" role="alert">{err}</p>}
         {ok && <p className="adm-ok" role="status">{ok}</p>}
+        {needsCode && <button type="button" className="adm-link" onClick={resend} disabled={busy}>{t.resend}</button>}
         {mode === "login" && <button type="button" className="adm-link" onClick={() => switchTo("forgot")}>{t.toForgot}</button>}
         {mode === "login" && <button type="button" className="adm-link" onClick={() => switchTo("signup")}>{t.toSignup}</button>}
-        {(mode === "signup" || mode === "forgot") && <button type="button" className="adm-link" onClick={() => switchTo("login")}>{t.toLogin}</button>}
-        {mode === "forgot" && <a className="adm-link" href={t.resetHelpLink} target="_blank" rel="noopener noreferrer">{t.resetHelp}</a>}
+        {mode !== "login" && <button type="button" className="adm-link" onClick={() => switchTo("login")}>{t.toLogin}</button>}
+        {(mode === "forgot" || mode === "reset") && <a className="adm-link" href={t.resetHelpLink} target="_blank" rel="noopener noreferrer">{t.resetHelp}</a>}
         <a className="adm-link" href="/">{t.backHome}</a>
       </div>
     </div>
