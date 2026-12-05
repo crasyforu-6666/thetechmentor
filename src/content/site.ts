@@ -877,8 +877,8 @@ export const accounts = {
 
 /* ---------- AI Mock Interview (/mock-interview) ---------- */
 export const mockInterview = {
-  /** Interview backend (FastAPI). Override with NEXT_PUBLIC_INTERVIEW_API at build time. */
-  api: process.env.NEXT_PUBLIC_INTERVIEW_API || "https://interview.youronementor.com/api/v1",
+  /** Interview API: the Supabase Edge Function `interview` (supabase/functions/interview). Override with NEXT_PUBLIC_INTERVIEW_API at build time. */
+  api: process.env.NEXT_PUBLIC_INTERVIEW_API || "https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/interview",
   title: "AI SAP Mock Interview",
   lead: "A real-panel style SAP interview with Anshuman, Principal SAP Consultant. Answer by typing or speaking; get a scored Readiness Scorecard with what to study next.",
   points: [

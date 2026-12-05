@@ -1,0 +1,27 @@
+# `interview` Edge Function: AI SAP Mock Interview API
+
+TypeScript port of the FastAPI backend (`crasyforu-6666/AI-IMPLEMENTATION-INTERNSHIP`, `backend/`), with the same
+routes and payloads. Tables live in the private `interview` schema (`supabase/migrations/005_interview_schema.sql`),
+which is not exposed through the Data API; the function reaches it over `SUPABASE_DB_URL`.
+
+## Deploy
+
+1. Apply `supabase/migrations/005_interview_schema.sql`, then every file in `supabase/seed/interview/` (the 400-question bank).
+   Re-run a seed file after editing questions: it upserts by `question_code`.
+2. Secrets (Supabase dashboard > Edge Functions > Secrets): `ANTHROPIC_API_KEY` (required), and for payments
+   `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_PRO_MONTHLY`,
+   `RAZORPAY_PLAN_PRO_YEARLY`, `RAZORPAY_PLAN_UNLIMITED_MONTHLY`, `RAZORPAY_PLAN_UNLIMITED_YEARLY`.
+   Optional: `MODEL_TURN`, `MODEL_GRADER` (default `claude-sonnet-5-5`), `MODEL_FAST` (default `claude-haiku-5-5`),
+   `DAILY_BUDGET_USD`, `FREE_DAILY_BUDGET_USD`, and the plan limits in `config.ts`.
+3. `supabase functions deploy interview --no-verify-jwt` (the function verifies Supabase tokens itself; `/plans`,
+   `/health` and the Razorpay webhook are public).
+4. Razorpay webhook URL: `https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/interview/billing/webhook`
+   (events: `subscription.*`).
+
+## Test locally
+
+Needs a Postgres with an `auth.users` table, the migration and the seeds:
+
+```bash
+TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55432/postgres deno test --allow-all --config supabase/functions/interview/deno.json supabase/functions/tests/interview-test.ts
+```
