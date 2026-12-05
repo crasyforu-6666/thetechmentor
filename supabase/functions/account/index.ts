@@ -32,11 +32,19 @@ async function findUser(email: string) {
 let senderCache: { email: string; name: string } | null = null;
 async function sender() {
   if (senderCache) return senderCache;
-  const r = await fetch("https://api.brevo.com/v3/senders", { headers: { "api-key": BREVO, accept: "application/json" } });
-  const j = await r.json();
+  const hdr = { "api-key": BREVO, accept: "application/json" };
+  const r = await fetch("https://api.brevo.com/v3/senders", { headers: hdr });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) throw new Error("Email service key is not valid (Brevo 401).");
   const s = (j.senders || []).find((x: { active: boolean }) => x.active) || (j.senders || [])[0];
-  if (!s) throw new Error("No verified sender in Brevo");
-  senderCache = { email: s.email, name: "theTechMentor" };
+  let email = s?.email as string | undefined;
+  if (!email) {
+    const a = await fetch("https://api.brevo.com/v3/account", { headers: hdr });
+    const aj = await a.json().catch(() => ({}));
+    email = aj.email;
+    if (!email) { console.error("brevo sender lookup", r.status, a.status, aj.message || j.message); email = Deno.env.get("BREVO_SENDER") || "crasyforu@gmail.com"; }
+  }
+  senderCache = { email, name: "theTechMentor" };
   return senderCache;
 }
 
@@ -59,7 +67,7 @@ async function sendCode(email: string, purpose: "verify" | "reset") {
     method: "POST", headers: { "api-key": BREVO, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({ sender: await sender(), to: [{ email }], subject: `${code} is your theTechMentor code`, htmlContent: html }),
   });
-  if (!r.ok) throw new Error("We couldn't send the email right now. Please try again or WhatsApp us.");
+  if (!r.ok) { const t = await r.text(); console.error("brevo send", r.status, t); throw new Error(`We couldn't send the email right now (${r.status}: ${t.slice(0, 160)}). Please try again or WhatsApp us.`); }
 }
 
 async function checkCode(email: string, purpose: string, code: string) {
