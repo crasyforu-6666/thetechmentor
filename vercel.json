@@ -85,6 +85,10 @@
     {
       "source": "/dashboard",
       "destination": "/dashboard.html"
+    },
+    {
+      "source": "/server",
+      "destination": "/server.html"
     }
   ],
   "headers": [

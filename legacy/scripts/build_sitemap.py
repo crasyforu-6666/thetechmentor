@@ -61,7 +61,7 @@ def url_for(rel):
 
 
 # Pages built by Next.js (not present as .html under legacy/)
-NEXT_ROUTES = ["batch/sap-mm", "batch/sap-basis", "batch/sap-fico", "batch/sap-sd"]
+NEXT_ROUTES = ["batch/sap-mm", "batch/sap-basis", "batch/sap-fico", "batch/sap-sd", "server"]
 
 
 def main():

@@ -682,7 +682,7 @@ export const batchPages = {
   demoCta: "Join the FREE demo class →",
   demoNote: "Join the WhatsApp group to get the demo link and timings. No payment needed to attend the demo.",
   askCta: "Ask a question on WhatsApp",
-  askText: (name: string) => `Hi, I saw the ${name} live batch starting 5 Dec. I have a question.`,
+  askText: (name: string) => `Hi, I saw the ${name} live batch. I have a question.`,
   learnTitle: "What you'll learn",
   includesTitle: "Every live batch includes",
   includes: [
@@ -872,4 +872,26 @@ export const accounts = {
   search: "Search name, email or phone",
   exportCsv: "Download CSV",
   leadCols: ["When", "Type", "Name", "Email", "Phone", "Interested in", "Came from"],
+};
+
+/* ---------- SAP S/4HANA practice server offer (ad landing page /server) ---------- */
+export const serverOffer = {
+  title: "SAP S/4HANA Practice Server — December offer | theTechMentor",
+  description: "Hands-on SAP S/4HANA functional server access with Fiori. December offer: 1 month ₹800, 3 months ₹1,700.",
+  eyebrow: "December special offer · Limited subscriptions",
+  heading: "SAP S/4HANA Functional Server",
+  lead: "Get hands-on SAP experience anytime: real-time system access with the Fiori UI, for practice, interviews and project work.",
+  plans: [
+    { id: "1m", label: "1 Month", price: 800, regular: 999 },
+    { id: "3m", label: "3 Months", price: 1700, regular: 2199 },
+  ],
+  regularLabel: "Regular",
+  subscribeCta: (label: string) => `Subscribe — ${label}`,
+  waText: (label: string, price: string) => `Hi, I want the SAP S/4HANA practice server — ${label} plan (${price}, December offer).`,
+  askCta: "Ask a question on WhatsApp",
+  askText: "Hi, I have a question about the SAP S/4HANA practice server offer.",
+  whyTitle: "Why choose our SAP S/4HANA server?",
+  why: ["Real-time SAP system access", "Fiori UI experience", "Perfect for learning & practice (MM, SD, FICO, PP, EWM)", "Ideal for students & working professionals"],
+  note: "After you message us, we share payment details and your login within the same day.",
+  image: "/ads/sap-server-offer.jpg",
 };

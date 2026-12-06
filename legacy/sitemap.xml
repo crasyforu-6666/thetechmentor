@@ -4,6 +4,7 @@
   <url><loc>https://youronementor.com/batch/sap-basis</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/batch/sap-fico</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/batch/sap-sd</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/server</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/digital-products</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
   <url><loc>https://youronementor.com/privacy.html</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
@@ -11,7 +12,7 @@
   <url><loc>https://youronementor.com/terms.html</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/blog/abap-managed-database-procedures-amdp-step-by-step.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/abap-on-hana-code-pushdown-examples.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/autonomous-ai-sap-mm-ewm-2026-guide.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/autonomous-ai-sap-mm-ewm-2026-guide.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/availability-check-atp-s4hana-sd-consultants.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/business-partner-vendors-s4hana-roles-grouping-number-ranges.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/cds-view-annotations-associations-access-control-dcl.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
@@ -21,7 +22,7 @@
   <url><loc>https://youronementor.com/blog/embedded-ewm-s4hana-setup-walkthrough.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/fiscal-year-variants-posting-periods-sap-fi.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/how-to-master-sap-mm-in-3-months.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/how-to-master-sap-mm-in-3-months.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/inbound-delivery-process-in-ewm-end-to-end.html</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/blog/material-master-views-s4hana-field-by-field-guide.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
@@ -42,8 +43,8 @@
   <url><loc>https://youronementor.com/blog/sap-ewm-yard-management-tu-dock-door-check-in-guide.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-fico-organisational-structure-s4hana-guide.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-hana-database-administration-basics.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/sap-joule-ai-s4hana-logistics-procurement-blueprint.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/sap-joule-copilot-financial-close-variance-analysis-guide.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-joule-ai-s4hana-logistics-procurement-blueprint.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-joule-copilot-financial-close-variance-analysis-guide.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-mm-automatic-po-creation-me59n-pr-automation.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-mm-batch-management-s4hana-configuration.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-mm-consignment-procurement-mrko-settlement-411k.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
@@ -55,20 +56,20 @@
   <url><loc>https://youronementor.com/blog/sap-mm-subcontracting-process-s4hana-special-stock-o.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-purchase-requisition-release-strategy-classification.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-s4hana-2025-release-mm-ewm-changes.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/sap-s4hana-material-ledger-actual-costing-valuation-guide.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-s4hana-material-ledger-actual-costing-valuation-guide.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-s4hana-mrp-live-classic-mrp-comparison.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-s4hana-o2c-process-fi-vkoa.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-s4hana-system-architecture-basis-beginners.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/sap-s4hana-universal-journal-acdoca-guide.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-s4hana-universal-journal-acdoca-guide.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-sd-organisational-structure-s4hana-guide.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/sap-sd-pricing-procedure-condition-technique-guide.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-sd-pricing-procedure-condition-technique-guide.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-sd-sales-document-types-item-categories-configuration.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-tm-organisational-structure-master-data.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-tm-s4hana-embedded-vs-standalone.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/switching-warehouse-operations-sap-ewm-career.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/top-25-sap-ewm-interview-questions-2026.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/top-30-sap-mm-interview-questions-2026.html</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/top-5-sap-modules-to-learn-in-2026-for-20-lpa-salary.html</loc><lastmod>2026-11-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/top-5-sap-modules-to-learn-in-2026-for-20-lpa-salary.html</loc><lastmod>2026-11-21</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/products/discovering-joule-studio</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/products/iq-ewm-tm-bank</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/products/iq-fico-abap</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
