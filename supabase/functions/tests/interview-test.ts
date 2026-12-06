@@ -16,7 +16,7 @@ Object.entries({
   RAZORPAY_PLAN_UNLIMITED_MONTHLY: "plan_unl_m", RAZORPAY_PLAN_UNLIMITED_YEARLY: "plan_unl_y",
 }).forEach(([k, v]) => Deno.env.set(k, v));
 
-const { handle } = await import("../interview/index.ts");
+const { handle } = await import("../interview/handler.ts");
 const { sql } = await import("../interview/db.ts");
 const { drainBackground } = await import("../interview/engine.ts");
 
@@ -277,9 +277,10 @@ Deno.test({
 
         // webhook: signed renewal for a new user's subscription
         const w = await newUser();
+        const hookId = `sub_hook_${crypto.randomUUID().slice(0, 8)}`;
         const event = JSON.stringify({
           event: "subscription.activated",
-          payload: { subscription: { entity: { id: "sub_hook1", plan_id: "plan_unl_y", status: "active", current_end: Math.floor(Date.now() / 1000) + 30 * 86400, notes: { user_id: w.id } } } },
+          payload: { subscription: { entity: { id: hookId, plan_id: "plan_unl_y", status: "active", current_end: Math.floor(Date.now() / 1000) + 30 * 86400, notes: { user_id: w.id } } } },
         });
         assertEquals((await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": "bad" })).status, 400);
         const ok = await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": await hmac("whsec_test", event) });
@@ -289,7 +290,7 @@ Deno.test({
         assertEquals(wp.body.plan, "unlimited");
         assertEquals(wp.body.plan_key, "unlimited_yearly");
         // a late "authenticated" event must not undo the paid status
-        const late = JSON.stringify({ event: "subscription.authenticated", payload: { subscription: { entity: { id: "sub_hook1", status: "authenticated", notes: { user_id: w.id } } } } });
+        const late = JSON.stringify({ event: "subscription.authenticated", payload: { subscription: { entity: { id: hookId, status: "authenticated", notes: { user_id: w.id } } } } });
         const lr = await call("POST", "/billing/webhook", undefined, late, { "x-razorpay-signature": await hmac("whsec_test", late) });
         await lr.body?.cancel();
         assertEquals((await getJson("GET", "/me/plan", w.tok)).body.subscription_status, "active");

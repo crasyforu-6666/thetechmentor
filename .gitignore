@@ -16,3 +16,4 @@ next-env.d.ts
 /public/*.css
 /public/robots.txt
 /public/sitemap.xml
+supabase/functions/interview/deno.lock
