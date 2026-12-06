@@ -15,6 +15,9 @@ which is not exposed through the Data API; the function reaches it over `SUPABAS
    `DAILY_BUDGET_USD`, `FREE_DAILY_BUDGET_USD`, and the plan limits in `config.ts`.
 3. `supabase functions deploy interview --no-verify-jwt` (the function verifies Supabase tokens itself; `/plans`,
    `/health` and the Razorpay webhook are public).
+   Live version 1 was deployed through the Supabase API with a two-file bundle: `deno.json` and an `index.ts`
+   that imports `handler.ts` from this repo at commit `b07010f` (raw.githubusercontent.com, pinned by full SHA).
+   Either way works; a CLI deploy from this folder uploads the local files instead.
 4. Razorpay webhook URL: `https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/interview/billing/webhook`
    (events: `subscription.*`).
 
