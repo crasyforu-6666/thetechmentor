@@ -186,7 +186,7 @@ export const formatLabels: Record<CourseFormat, string> = {
 /** Prices in INR per format and course. */
 export const prices: Record<string, Record<string, number>> = {
   "Recorded Session": { "SAP MM": 4999, "SAP SD": 4999, "SAP FICO": 4999, "SAP ABAP": 4999, "SAP BASIS": 4999, "SAP EWM": 6999, "SAP TM": 6999, "SAP Logistics": 6999 },
-  "Live Mentored Session": { "SAP MM": 29999, "SAP SD": 29999, "SAP ABAP": 29999, "SAP FICO": 34999, "SAP BASIS": 34999, "SAP EWM": 34999, "SAP TM": 34999, "SAP Logistics": 34999 },
+  "Live Mentored Session": { "SAP MM": 29999, "SAP SD": 34999, "SAP ABAP": 29999, "SAP FICO": 34999, "SAP BASIS": 34999, "SAP EWM": 34999, "SAP TM": 34999, "SAP Logistics": 34999 },
 };
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 export const priceFor = (course: string, format: string) => prices[format]?.[course] ?? null;
@@ -302,7 +302,7 @@ export const catalog = {
       id: "live" as CourseFormat,
       title: "Live Mentored Sessions — Weekday & Weekend Batches",
       sub: "Instructor-led live classes in weekday and weekend batches, with 24/7 S/4HANA practice server access, real-time project scenarios, and mock interviews.",
-      price: "₹29,999 MM, SD, ABAP · ₹34,999 FICO, BASIS, EWM, TM & Logistics",
+      price: "₹29,999 MM, ABAP · ₹34,999 SD, FICO, BASIS, EWM, TM & Logistics",
       courses: buildCourses("live"),
     },
   ],
@@ -395,7 +395,7 @@ export const formats = {
     {
       title: "Live Mentored Sessions",
       price: "Starting at ₹29,999",
-      split: "₹29,999 MM, SD, ABAP | ₹34,999 FICO, BASIS, EWM, TM & Logistics",
+      split: "₹29,999 MM, ABAP | ₹34,999 SD, FICO, BASIS, EWM, TM & Logistics",
       points: ["Live classes in weekday or weekend batches + recordings within 24 hours", "6 months S/4HANA practice server access", "Capstone implementation project", "Resume & LinkedIn review + mock interviews", "EMI available"],
       cta: { label: "See live batches", href: "#live", jump: "live" },
       featured: true,
@@ -894,4 +894,18 @@ export const serverOffer = {
   why: ["Real-time SAP system access", "Fiori UI experience", "Perfect for learning & practice (MM, SD, FICO, PP, EWM)", "Ideal for students & working professionals"],
   note: "After you message us, we share payment details and your login within the same day.",
   image: "/ads/sap-server-offer.jpg",
+};
+
+/* ---------- Lead form on ad landing pages (/batch/*, /server) ---------- */
+export const leadForm = {
+  title: "Get the free demo link on WhatsApp",
+  name: "Your name",
+  phone: "WhatsApp number",
+  note: "We'll add you to the batch WhatsApp group. No spam, no payment needed for the demo.",
+  thanks: (name: string) => `Thanks${name ? `, ${name}` : ""}! WhatsApp is opening — tap "Join group" to get the demo link.`,
+  openAgain: "Open WhatsApp again →",
+  plan: "Plan",
+  serverTitle: "Get the S/4HANA server on WhatsApp",
+  serverNote: "We'll message you the payment details and your login the same day.",
+  serverThanks: "Thanks! WhatsApp is opening — send the message and we'll reply with payment details.",
 };

@@ -98,7 +98,7 @@
         {
           "@type": "Offer",
           "category": "Live Mentored Session",
-          "price": "29999",
+          "price": "34999",
           "priceCurrency": "INR",
           "availability": "https://schema.org/InStock",
           "url": "https://youronementor.com/#live"
