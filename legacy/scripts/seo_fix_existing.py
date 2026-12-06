@@ -130,7 +130,7 @@ def fix_page(path, slug):
         page = page.replace("</head>", '  <link rel="stylesheet" href="ai-article.css" />\n</head>', 1)
     if "site-config.js" not in page:
         page = page.replace("</head>",
-                            '  <script src="../site-config.js"></script>\n  <script src="../tracking.js"></script>\n</head>', 1)
+                            '  <script src="../site-config.js"></script>\n  <script src="../tracking.js"></script>\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>\n</head>', 1)
     if "ttm-optin-form" not in page:
         block = OPTIN.replace("{slug}", slug)
         if '<div class="blog-course-cta"' in page:

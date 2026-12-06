@@ -3,6 +3,7 @@ import { brand, contact, inr, leadForm, meta, serverOffer as t, whatsappLink } f
 import LeadForm from "../batch/[slug]/LeadForm";
 import BatchTrack from "../batch/[slug]/BatchTrack";
 import "../batch/[slug]/batch.css";
+import AdSense from "@/components/shared/AdSense";
 
 const url = `${meta.siteUrl}/server`;
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function ServerPage() {
   const ctas = t.plans.map((p) => ({ ...p, href: whatsappLink(t.waText(p.label, inr(p.price))) }));
   return (
     <div className="bp">
+      <AdSense />
       <BatchTrack moduleId="server" moduleName="SAP S/4HANA server" />
       <header className="bp-top wrap">
         <a href="/" className="bp-brand" aria-label={brand.homeLabel}>

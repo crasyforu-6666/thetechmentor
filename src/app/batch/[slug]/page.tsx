@@ -4,6 +4,7 @@ import { batches, batchPages as t, brand, catalog, contact, inr, mentor, meta, p
 import BatchTrack from "./BatchTrack";
 import LeadForm from "./LeadForm";
 import "./batch.css";
+import AdSense from "@/components/shared/AdSense";
 
 type Params = { slug: string };
 
@@ -47,6 +48,7 @@ export default async function BatchPage({ params }: { params: Promise<Params> })
   const askHref = whatsappLink(t.askText(batch.name));
   return (
     <div className="bp">
+      <AdSense />
       <BatchTrack moduleId={batch.id} moduleName={batch.name} />
       <header className="bp-top wrap">
         <a href="/" className="bp-brand" aria-label={brand.homeLabel}>
