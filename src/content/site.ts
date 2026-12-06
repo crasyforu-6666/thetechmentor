@@ -909,6 +909,3 @@ export const leadForm = {
   serverNote: "We'll message you the payment details and your login the same day.",
   serverThanks: "Thanks! WhatsApp is opening — send the message and we'll reply with payment details.",
 };
-
-/** Google AdSense publisher ID (auto ads). Also listed in legacy/ads.txt. */
-export const adsense = { client: "ca-pub-5507559082677326" };

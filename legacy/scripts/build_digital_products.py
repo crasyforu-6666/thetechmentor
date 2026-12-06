@@ -139,7 +139,6 @@ def product_page(p, cat_label):
   <script type="application/ld+json">{ld}</script>
   <script src="../site-config.js"></script>
   <script src="../tracking.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>
 </head>
 <body class="dp-page pp-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -268,7 +267,6 @@ def build():
   <script type="application/ld+json">{ld_json}</script>
   <script src="site-config.js"></script>
   <script src="tracking.js"></script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>
 </head>
 <body class="dp-page">
   <a class="skip-link" href="#main">Skip to content</a>

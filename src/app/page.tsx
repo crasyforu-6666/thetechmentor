@@ -17,12 +17,10 @@ import CounsellingForm from "@/components/sections/CounsellingForm";
 import FAQ from "@/components/sections/FAQ";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import Footer from "@/components/sections/Footer";
-import AdSense from "@/components/shared/AdSense";
 
 export default function HomePage() {
   return (
     <HomeStateProvider>
-      <AdSense />
       <Motion />
       <Header />
       <main id="main">
