@@ -424,3 +424,11 @@ Folder: `images/blog/inbound-delivery-process-in-ewm-end-to-end/`
 - [ ] 01: Transaction /SCWM/PRDI displaying inbound delivery notification details in S/4HANA embedded EWM.
 - [ ] 02: Warehouse monitor (/SCWM/MON) showing inbound delivery items awaiting putaway task creation.
 - [ ] 03: SPRO screen showing Warehouse Process Type configuration for inbound goods receipt.
+
+## Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide
+Folder: `images/blog/building-odata-services-segw-cds/`
+- [ ] 01: SEGW project tree showing Data Model, Entity Set POItemSet and the Service Implementation node
+- [ ] 02: DPC_EXT class with the POITEMSET_GET_ENTITYSET method open in the editor
+- [ ] 03: /IWFND/MAINT_SERVICE Add Service screen with system alias LOCAL and the service selected
+- [ ] 04: /IWFND/GW_CLIENT response showing JSON for POItemSet?$top=5
+- [ ] 05: ADT service binding editor (OData V2 - UI) with the Publish button and entity preview

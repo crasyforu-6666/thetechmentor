@@ -866,5 +866,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-05",
     excerpt: "Master the complete inbound delivery process in ewm end to end, from purchase order creation and ERP delivery replication to EWM yard check-in, goods receipt, and final bin putaway.",
     imageUrl: "https://youronementor.com/blog/covers/inbound-delivery-process-in-ewm-end-to-end.svg"
+  },
+  {
+    id: "post_1796717867128",
+    title: "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
+    slug: "building-odata-services-segw-cds",
+    category: "Tutorial",
+    badge: "SAP ABAP ODATA TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 08, 2026",
+    isoDate: "2026-12-08",
+    excerpt: "Build an OData service two ways, with the SEGW Service Builder and with CDS views, then register, test and debug it. Includes code, T-codes, errors and interview angles.",
+    imageUrl: "https://youronementor.com/blog/covers/building-odata-services-segw-cds.svg"
   }
 ];

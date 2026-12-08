@@ -1,0 +1,122 @@
+{
+ "seo_title": "Building OData Services with SEGW and CDS: Practical Guide",
+ "h1": "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
+ "meta_description": "Learn building OData services with SEGW and CDS: entity sets, DPC_EXT code, service binding, /IWFND/MAINT_SERVICE and errors. Pick the right approach.",
+ "slug": "building-odata-services-segw-cds",
+ "category": "Tutorial",
+ "module": "ABAP",
+ "level": "Intermediate",
+ "badge": "SAP ABAP ODATA TUTORIAL",
+ "excerpt": "Build an OData service two ways, with the SEGW Service Builder and with CDS views, then register, test and debug it. Includes code, T-codes, errors and interview angles.",
+ "intro_html": "<p>A warehouse supervisor wants a Fiori tile that lists open purchase order items for a plant. A mobile app needs the same data as JSON. Both requests end in the same place: an OData service. In S/4HANA projects, MM and EWM consultants are often asked to explain, specify or even build one.</p><p>This guide covers <strong>building OData services with SEGW and CDS</strong>, the two approaches you will meet in real projects. You will build a small purchase order item service both ways, register and test it, and fix the usual errors. You will also learn which approach to pick, and how to answer the interview questions on it.</p>",
+ "sections": [
+  {
+   "heading": "What an OData service is and where it sits",
+   "html": "<p>OData is a REST-style protocol. Each entity set has a URL, and the query options (<code>$filter</code>, <code>$top</code>, <code>$select</code>, <code>$expand</code>) shape the result. In SAP, the SAP Gateway components publish these services to Fiori apps, SAP Build apps and external systems. Most S/4HANA on-premise Fiori apps use <strong>OData V2</strong>. OData V4 is used mainly with newer RAP-based apps.</p><p>There are two ways to produce a service:</p><ul><li><strong>SEGW (SAP Gateway Service Builder)</strong>: you model entities and write ABAP code in the data provider class. You control everything, and you also write everything.</li><li><strong>CDS-based</strong>: you define a CDS view with annotations and expose it. The database does the work and the framework generates the runtime. This fits read-only and analytical scenarios well.</li></ul><p>Before you go further, be comfortable with CDS basics. Our guides on <a href=\"core-data-services-cds-views-beginners-s4hana.html\">CDS views for beginners</a> and <a href=\"cds-view-annotations-associations-access-control-dcl.html\">CDS annotations, associations and DCL</a> cover the groundwork.</p><aside class=\"note\"><strong>ECC vs S/4HANA:</strong> SEGW exists in both. CDS-based services need an ABAP stack that supports CDS (NetWeaver 7.40 SP08 or later for basic CDS). The newer service definition and service binding approach needs a recent S/4HANA release and ADT (ABAP Development Tools in Eclipse). On a hub deployment the Gateway runs on a separate front-end server. On embedded deployment, which is common in S/4HANA, it runs in the same system as the business logic.</aside>"
+  },
+  {
+   "heading": "SEGW versus CDS: choosing the approach",
+   "html": "<p>Do not pick by habit. Pick by the requirement.</p><table><thead><tr><th>Criteria</th><th>SEGW (code-based)</th><th>CDS-based service</th></tr></thead><tbody><tr><td>Tool</td><td>SAP GUI, <code>SEGW</code></td><td>ADT in Eclipse</td></tr><tr><td>Data logic</td><td>ABAP in <code>DPC_EXT</code> methods</td><td>CDS view (SQL pushed to HANA)</td></tr><tr><td>Create / update / delete</td><td>Full control, you code each method</td><td>Not for plain CDS; needs RAP or BOPF</td></tr><tr><td>Effort for a read-only list</td><td>High</td><td>Low</td></tr><tr><td>Paging, filter, sort</td><td>You implement or call helper classes</td><td>Handled by the framework</td></tr><tr><td>Function imports, custom actions</td><td>Yes</td><td>Via RAP actions</td></tr><tr><td>Best for</td><td>Legacy apps, BAPI wrappers, complex writes</td><td>Read apps, Fiori list reports, analytics</td></tr></tbody></table><p>A good rule: if the data already exists in tables and you only read it, use CDS. If you must call a BAPI (for example to post a goods movement) or run custom validation, use SEGW or RAP. This matches the code pushdown thinking in <a href=\"abap-on-hana-code-pushdown-examples.html\">ABAP on HANA code pushdown</a>.</p><aside class=\"interview\"><strong>Interview angle:</strong> \"When would you not use CDS for an OData service?\" A strong answer: when you need non-trivial write logic, BAPI calls or function imports and you are not using RAP. Name the trade-off, not just the tool.</aside>"
+  },
+  {
+   "heading": "Building the service in SEGW step by step",
+   "html": "<p>We will expose purchase order items from <code>EKKO</code> and <code>EKPO</code>. First create a DDIC structure <code>ZST_PO_ITEM</code> in <code>SE11</code> with fields <code>EBELN</code>, <code>EBELP</code>, <code>LIFNR</code>, <code>MATNR</code>, <code>WERKS</code>, <code>MENGE</code>, <code>MEINS</code>.</p><ol><li>Run <code>SEGW</code> and create a project, for example <code>ZPO_ITEMS</code>, type <em>Entity Data Model</em>, with a package and a transport request.</li><li>Right-click <strong>Data Model</strong> and choose <strong>Import &rarr; DDIC Structure</strong>. Enter <code>ZST_PO_ITEM</code>, select the fields and mark <code>EBELN</code> and <code>EBELP</code> as keys. Name the entity type <code>POItem</code>.</li><li>Under <strong>Entity Sets</strong>, create <code>POItemSet</code> for entity type <code>POItem</code>. If you need the entity to be read-only, clear the Creatable, Updatable and Deletable flags.</li><li>Click <strong>Generate Runtime Objects</strong>. This creates the model provider classes <code>ZCL_ZPO_ITEMS_MPC</code> and <code>_MPC_EXT</code>, the data provider classes <code>ZCL_ZPO_ITEMS_DPC</code> and <code>_DPC_EXT</code>, and the service registration entries. Both <code>_EXT</code> classes are yours to edit; the base classes are regenerated.</li><li>Expand <strong>Service Implementation &rarr; POItemSet</strong>, right-click <strong>GetEntitySet (Query)</strong> and choose <strong>Go to ABAP Workbench</strong>. This opens the redefinition of <code>POITEMSET_GET_ENTITYSET</code> in the <code>_DPC_EXT</code> class.</li></ol><aside class=\"warning\"><strong>Never edit the base <code>_DPC</code> or <code>_MPC</code> classes.</strong> Regenerating the runtime objects overwrites them. All your code belongs in the <code>_EXT</code> classes.</aside>"
+  },
+  {
+   "heading": "Coding the data provider with filter and paging",
+   "html": "<p>A bare <code>SELECT</code> without filtering returns the full table to the browser. That is the most common SEGW performance bug. Handle filters and paging explicitly.</p><pre><code>METHOD poitemset_get_entityset.\n  DATA: lt_ebeln TYPE RANGE OF ebeln,\n        lt_werks TYPE RANGE OF werks_d.\n\n  \" Read $filter conditions\n  LOOP AT it_filter_select_options INTO DATA(ls_filter).\n    CASE ls_filter-property.\n      WHEN 'Ebeln'.\n        lt_ebeln = CORRESPONDING #( ls_filter-select_options ).\n      WHEN 'Werks'.\n        lt_werks = CORRESPONDING #( ls_filter-select_options ).\n    ENDCASE.\n  ENDLOOP.\n\n  SELECT p~ebeln, p~ebelp, h~lifnr, p~matnr, p~werks, p~menge, p~meins\n    FROM ekpo AS p\n    INNER JOIN ekko AS h ON h~ebeln = p~ebeln\n    WHERE p~ebeln IN @lt_ebeln\n      AND p~werks IN @lt_werks\n      AND p~loekz = @space\n    ORDER BY p~ebeln, p~ebelp\n    INTO CORRESPONDING FIELDS OF TABLE @et_entityset.\n\n  \" Apply $skip and $top\n  /iwbep/cl_mgw_data_util=&gt;paging(\n    EXPORTING is_paging = is_paging\n    CHANGING  ct_data   = et_entityset ).\nENDMETHOD.</code></pre><p>The property names in <code>it_filter_select_options</code> are the entity type property names (camel case such as <code>Ebeln</code>), not the DDIC field names. Check the spelling in SEGW. For single-record reads, redefine <code>POITEMSET_GET_ENTITY</code> and read the keys from <code>it_key_tab</code>.</p><aside class=\"tip\"><strong>Tip:</strong> Put the business logic in a separate class and call it from the DPC_EXT method. This keeps the method thin, makes it unit-testable and lets you reuse it across services.</aside><p>Note that this paging helper trims the data after selection. For large tables, push <code>UP TO ... ROWS OFFSET</code> into the SQL or use a CDS view. Fetching a million rows and then trimming is not real paging.</p>"
+  },
+  {
+   "heading": "Building the same service with a CDS view",
+   "html": "<p>Now the CDS route. In ADT, create a data definition. This example uses a view entity, available on newer S/4HANA releases. On older releases, use <code>define view</code> with <code>@AbapCatalog.sqlViewName</code> instead.</p><pre><code>@AccessControl.authorizationCheck: #CHECK\n@EndUserText.label: 'PO Items for OData'\ndefine view entity ZC_PO_Item\n  as select from ekpo\n    inner join ekko on ekko.ebeln = ekpo.ebeln\n{\n  key ekpo.ebeln as PurchaseOrder,\n  key ekpo.ebelp as PurchaseOrderItem,\n      ekko.lifnr as Supplier,\n      ekpo.matnr as Material,\n      ekpo.werks as Plant,\n      @Semantics.quantity.unitOfMeasure: 'OrderUnit'\n      ekpo.menge as OrderQuantity,\n      ekpo.meins as OrderUnit\n}\nwhere ekpo.loekz = ''</code></pre><p>With <code>@AccessControl.authorizationCheck: #CHECK</code> you must supply a DCL role, otherwise users see no data. Learn this in the <a href=\"cds-view-annotations-associations-access-control-dcl.html\">DCL guide</a>. For real projects, prefer SAP's released I_ views (for example the purchase order item interface views) over raw tables where available, because they are upgrade-safe.</p><h3>Option A: the service definition and binding (recommended)</h3><ol><li>Create a <strong>Service Definition</strong> in ADT: <code>define service ZUI_PO_ITEM { expose ZC_PO_Item as POItem; }</code></li><li>Create a <strong>Service Binding</strong> of type <strong>OData V2 - UI</strong> (or Web API) that points to the definition.</li><li>Activate it and click <strong>Publish</strong> for the local service endpoint.</li><li>Use <strong>Preview</strong> or the service URL to test.</li></ol><h3>Option B: the <code>@OData.publish</code> annotation (older)</h3><p>Add <code>@OData.publish: true</code> above the view (works on classic <code>define view</code>). Activation generates a service named like <code>ZC_PO_ITEM_CDS</code>, which you register in <code>/IWFND/MAINT_SERVICE</code>. It still works in many systems, but SAP steers new developments towards service definitions and bindings.</p><aside class=\"note\">A plain CDS service is read-only. For create, update and delete you move to RAP (behavior definitions). RAP is a separate topic, but the CDS knowledge you build here carries straight over.</aside>"
+  },
+  {
+   "heading": "Registering, testing and debugging the service",
+   "html": "<p>A SEGW service is not callable until it is activated. Services published through a service binding are activated on publishing, but classic ones need registration.</p><table><thead><tr><th>Step</th><th>T-code</th><th>What to do</th></tr></thead><tbody><tr><td>Register (SEGW or CDS annotation)</td><td><code>/IWFND/MAINT_SERVICE</code></td><td>Add Service, select system alias <code>LOCAL</code> (embedded), choose the service, assign the package or <code>$TMP</code></td></tr><tr><td>Test</td><td><code>/IWFND/GW_CLIENT</code></td><td>Call <code>/sap/opu/odata/sap/ZPO_ITEMS_SRV/POItemSet?$top=5&amp;$format=json</code></td></tr><tr><td>Check model</td><td>Browser</td><td>Append <code>/$metadata</code> to the service root URL</td></tr><tr><td>Clear stale metadata</td><td><code>/IWFND/CACHE_CLEANUP</code>, <code>/IWBEP/CACHE_CLEANUP</code></td><td>Run after changing the model</td></tr><tr><td>Find runtime errors</td><td><code>/IWFND/ERROR_LOG</code>, <code>/IWBEP/ERROR_LOG</code></td><td>Open the entry with the failing request</td></tr></tbody></table><p>Useful test URLs:</p><ul><li><code>.../POItemSet?$filter=Werks eq '1000'&amp;$top=10</code></li><li><code>.../POItemSet(Ebeln='4500000010',Ebelp='00010')</code></li><li><code>.../POItemSet?$select=Ebeln,Matnr&amp;$orderby=Ebeln desc</code></li><li><code>.../POItemSet/$count</code></li></ul><p>To debug, set an external breakpoint in the <code>_DPC_EXT</code> method in ADT or SE24 and fire the request from <code>/IWFND/GW_CLIENT</code>. You can also use the Gateway trace in <code>/IWFND/TRACES</code>.</p><aside class=\"tip\">Practise this on an S/4HANA sandbox, not only in theory. Building the service once and seeing the JSON come back teaches more than reading about it.</aside>"
+  },
+  {
+   "heading": "Common errors and how to fix them",
+   "html": "<table><thead><tr><th>Symptom or message</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>No service found for namespace '', name 'ZPO_ITEMS_SRV', version '0001'</code></td><td>Service not registered or the wrong alias was used</td><td>Add it in <code>/IWFND/MAINT_SERVICE</code>; check the name and the ICF node status</td></tr><tr><td>HTTP 403 Forbidden</td><td>The user lacks authorization object <code>S_SERVICE</code> for the service, or the ICF node is inactive</td><td>Add the service to the role (start authorizations); check with <code>SU53</code>/<code>ST01</code></td></tr><tr><td>Old fields still show after the change</td><td>Cached metadata</td><td>Run both cache cleanup transactions</td></tr><tr><td>Empty result from a CDS service</td><td>The DCL restricts the data, or no DCL exists with #CHECK</td><td>Create or fix the access control; test with an authorized user</td></tr><tr><td>Filter ignored in SEGW</td><td>Wrong property name used in the filter loop</td><td>Use the entity property name from SEGW, not the DDIC name</td></tr><tr><td><code>CSRF token validation failed</code> on POST/PUT</td><td>The client did not fetch a token first</td><td>Send a GET with header <code>x-csrf-token: fetch</code>, then reuse the token</td></tr><tr><td>Slow response</td><td>Full table read with paging applied afterwards</td><td>Push filters and paging into the SQL or use CDS</td></tr></tbody></table><aside class=\"warning\"><strong>Common mistake:</strong> editing the model in SEGW and forgetting to regenerate. The change stays in the project but the runtime does not know about it, so the test shows the old structure.</aside>"
+  },
+  {
+   "heading": "Where this matters for MM and EWM consultants",
+   "html": "<p>You may not write the code, but you will write the specification. For an MM requirement, state the entity (for example purchase order item), keys, filter fields, required authorizations and the expected volume. Check the process fit against the standard <a href=\"configure-purchase-order-cycle-s4hana.html\">purchase order cycle</a> first, because a released standard API often already exists.</p><p>For EWM, many warehouse Fiori apps and RF-like mobile scenarios read the same kind of data through CDS-based services. If you work in embedded EWM, the Gateway components sit in the same system, which simplifies the registration; see the <a href=\"embedded-ewm-s4hana-setup-walkthrough.html\">embedded EWM walkthrough</a>. Before building a custom service, search for SAP's standard released OData API or CDS view. Custom objects add upgrade effort, and a good consultant avoids them when standard exists.</p>"
+  },
+  {
+   "heading": "Interview questions on this topic",
+   "html": "<ol><li><strong>What are the main steps to create an OData service in SEGW?</strong> Create a project, import or define entity types, create entity sets, generate runtime objects, implement the methods in <code>DPC_EXT</code>, register the service in <code>/IWFND/MAINT_SERVICE</code> and test in <code>/IWFND/GW_CLIENT</code>.</li><li><strong>What is the difference between MPC and DPC?</strong> The model provider class holds the metadata (entity types, properties, associations). The data provider class holds the runtime logic that reads and writes data.</li><li><strong>How do you expose a CDS view as OData?</strong> Use a service definition and binding, or the older <code>@OData.publish: true</code> annotation followed by registration.</li><li><strong>Why is the metadata cache a problem?</strong> The Gateway caches <code>$metadata</code>, so a changed model may not appear until the caches are cleaned.</li><li><strong>How does paging work?</strong> The client sends <code>$top</code> and <code>$skip</code>. In SEGW you apply them yourself; CDS-based services handle them in the framework.</li></ol><aside class=\"interview\">Expect a follow-up like \"How would you improve a slow OData service?\". Answer: push filters to the database, remove <code>SELECT *</code>, apply real paging, and move the logic into a CDS view or an AMDP. See <a href=\"abap-managed-database-procedures-amdp-step-by-step.html\">AMDP step by step</a> for the latter.</aside>"
+  }
+ ],
+ "key_takeaways": [
+  "SEGW gives full control with ABAP code in DPC_EXT; CDS gives fast, database-pushed read services with little code.",
+  "Never edit the base MPC or DPC classes; put all logic in the _EXT classes and regenerate after model changes.",
+  "Register classic services in /IWFND/MAINT_SERVICE and test them in /IWFND/GW_CLIENT with $metadata, $filter, $top and $count.",
+  "Plain CDS services are read-only; for write operations use SEGW or RAP.",
+  "Most issues are caching, authorization (S_SERVICE), DCL or wrong property names, so check these first."
+ ],
+ "faqs": [
+  {
+   "question": "What is the difference between SEGW and CDS for OData?",
+   "answer": "SEGW is a code-based tool where you model entities and write ABAP in the data provider class. CDS exposes a database view with annotations, and the framework generates the service. CDS suits read scenarios, while SEGW suits custom logic and BAPI-based writes."
+  },
+  {
+   "question": "Which T-code is used to create an OData service in SAP?",
+   "answer": "SEGW (SAP Gateway Service Builder) is used for code-based services. Registration and activation happen in /IWFND/MAINT_SERVICE, and testing is done in /IWFND/GW_CLIENT. CDS-based services are created in ADT, not through a T-code."
+  },
+  {
+   "question": "Is @OData.publish still supported?",
+   "answer": "It still works on many S/4HANA systems for classic CDS views. SAP recommends service definitions and service bindings for new developments, so prefer those in new projects."
+  },
+  {
+   "question": "Can a CDS-based OData service create or update data?",
+   "answer": "Not a plain CDS view, which is read-only. For create, update and delete you need RAP with a behavior definition, or you build the service in SEGW."
+  },
+  {
+   "question": "Why does my OData service show old fields after changes?",
+   "answer": "The Gateway caches metadata on both the front-end and back-end side. Run /IWFND/CACHE_CLEANUP and /IWBEP/CACHE_CLEANUP, and regenerate the runtime objects in SEGW if you changed the model."
+  },
+  {
+   "question": "Do MM and EWM consultants need to learn OData?",
+   "answer": "You do not need to be an expert coder, but you should understand entities, filters and authorizations to write good specifications and debug Fiori issues. Knowing the basics also helps in discussions with ABAP and Fiori developers."
+  },
+  {
+   "question": "How do I fix a 403 error when calling an OData service?",
+   "answer": "Check that the ICF node is active and that the user has authorization object S_SERVICE for the service. Use SU53 or an ST01 trace to see the failing check, then add the service to the user's role."
+  }
+ ],
+ "process_flow": [
+  {
+   "title": "Model data",
+   "detail": "Define a DDIC structure in SE11 or a CDS view in ADT."
+  },
+  {
+   "title": "Create service",
+   "detail": "Build entity sets in SEGW, or create a service definition and binding for CDS."
+  },
+  {
+   "title": "Implement logic",
+   "detail": "Code the DPC_EXT methods, or add CDS annotations and a DCL."
+  },
+  {
+   "title": "Register: /IWFND/MAINT_SERVICE",
+   "detail": "Add the service with system alias LOCAL and a package."
+  },
+  {
+   "title": "Test: /IWFND/GW_CLIENT",
+   "detail": "Call $metadata, $filter, $top and $count and check the JSON."
+  },
+  {
+   "title": "Debug and clean cache",
+   "detail": "Use the error logs and run the cache cleanup transactions."
+  }
+ ],
+ "screenshot_ideas": [
+  "SEGW project tree showing Data Model, Entity Set POItemSet and the Service Implementation node",
+  "DPC_EXT class with the POITEMSET_GET_ENTITYSET method open in the editor",
+  "/IWFND/MAINT_SERVICE Add Service screen with system alias LOCAL and the service selected",
+  "/IWFND/GW_CLIENT response showing JSON for POItemSet?$top=5",
+  "ADT service binding editor (OData V2 - UI) with the Publish button and entity preview"
+ ],
+ "word_count": 1902,
+ "published": "2026-12-08"
+}

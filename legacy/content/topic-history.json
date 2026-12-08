@@ -320,5 +320,12 @@
   "slug": "inbound-delivery-process-in-ewm-end-to-end",
   "title": "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
   "date": "2026-12-05"
+ },
+ {
+  "topic": "Building OData services with SEGW and CDS",
+  "module": "ABAP",
+  "slug": "building-odata-services-segw-cds",
+  "title": "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
+  "date": "2026-12-08"
  }
 ]
