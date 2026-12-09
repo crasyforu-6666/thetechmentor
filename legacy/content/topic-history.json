@@ -327,5 +327,12 @@
   "slug": "building-odata-services-segw-cds",
   "title": "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
   "date": "2026-12-08"
+ },
+ {
+  "topic": "Billing types and copy control in SAP SD",
+  "module": "SD",
+  "slug": "billing-types-copy-control-sap-sd-guide",
+  "title": "Mastering Billing Types and Copy Control in SAP S/4HANA SD",
+  "date": "2026-12-09"
  }
 ]

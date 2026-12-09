@@ -432,3 +432,10 @@ Folder: `images/blog/building-odata-services-segw-cds/`
 - [ ] 03: /IWFND/MAINT_SERVICE Add Service screen with system alias LOCAL and the service selected
 - [ ] 04: /IWFND/GW_CLIENT response showing JSON for POItemSet?$top=5
 - [ ] 05: ADT service binding editor (OData V2 - UI) with the Publish button and entity preview
+
+## Mastering Billing Types and Copy Control in SAP S/4HANA SD
+Folder: `images/blog/billing-types-copy-control-sap-sd-guide/`
+- [ ] 01: SPRO screen showing Billing Type definition under Sales and Distribution > Billing > Billing Documents
+- [ ] 02: Transaction VTFA copy control overview showing Header, Item, and Field levels
+- [ ] 03: Transaction VTFL item level routine settings for quantity check and pricing type
+- [ ] 04: Log analysis screen in VF01 showing copy control error messages

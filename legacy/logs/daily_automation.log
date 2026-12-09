@@ -731,3 +731,14 @@
 [2026-12-08 08:17:47] ✅ Updated homepage index.html with new blog card
 [2026-12-08 08:17:47] ✅ Updated blog/index.html hub with new blog card
 [2026-12-08 08:17:47] 🎉 Successfully published article 'Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide'!
+[2026-12-09 05:53:26] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-09 05:53:26] 🎯 Target SAP Domain : [MM] SAP MM / Sourcing & Procurement
+[2026-12-09 05:53:26] 📌 Selected Trending Topic: Billing types and copy control in SAP SD
+[2026-12-09 05:53:26] 📌 Primary SEO Keyword : billing types and copy control in sap sd
+[2026-12-09 05:53:26] 📌 Target Article Slug  : billing-types-and-copy-control-in-sap-sd
+[2026-12-09 05:54:08] ✍️ Article written: Mastering Billing Types and Copy Control in SAP S/4HANA SD (1598 words)
+[2026-12-09 05:54:08] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/billing-types-copy-control-sap-sd-guide.html
+[2026-12-09 05:54:08] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-09 05:54:08] ✅ Updated homepage index.html with new blog card
+[2026-12-09 05:54:08] ✅ Updated blog/index.html hub with new blog card
+[2026-12-09 05:54:08] 🎉 Successfully published article 'Mastering Billing Types and Copy Control in SAP S/4HANA SD'!

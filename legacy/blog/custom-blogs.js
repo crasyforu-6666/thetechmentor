@@ -878,5 +878,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-08",
     excerpt: "Build an OData service two ways, with the SEGW Service Builder and with CDS views, then register, test and debug it. Includes code, T-codes, errors and interview angles.",
     imageUrl: "https://youronementor.com/blog/covers/building-odata-services-segw-cds.svg"
+  },
+  {
+    id: "post_1796795648374",
+    title: "Mastering Billing Types and Copy Control in SAP S/4HANA SD",
+    slug: "billing-types-copy-control-sap-sd-guide",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 09, 2026",
+    isoDate: "2026-12-09",
+    excerpt: "Master SAP SD billing types and copy control rules. Learn how data flows from sales and delivery documents to accounting in S/4HANA.",
+    imageUrl: "https://youronementor.com/blog/covers/billing-types-copy-control-sap-sd-guide.svg"
   }
 ];
