@@ -334,5 +334,12 @@
   "slug": "billing-types-copy-control-sap-sd-guide",
   "title": "Mastering Billing Types and Copy Control in SAP S/4HANA SD",
   "date": "2026-12-09"
+ },
+ {
+  "topic": "HANA backup and recovery strategies",
+  "module": "BASIS",
+  "slug": "hana-backup-and-recovery-strategies",
+  "title": "HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants",
+  "date": "2026-12-10"
  }
 ]

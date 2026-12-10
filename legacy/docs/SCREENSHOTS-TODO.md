@@ -439,3 +439,11 @@ Folder: `images/blog/billing-types-copy-control-sap-sd-guide/`
 - [ ] 02: Transaction VTFA copy control overview showing Header, Item, and Field levels
 - [ ] 03: Transaction VTFL item level routine settings for quantity check and pricing type
 - [ ] 04: Log analysis screen in VF01 showing copy control error messages
+
+## HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants
+Folder: `images/blog/hana-backup-and-recovery-strategies/`
+- [ ] 01: SAP HANA Cockpit: Backup Management card showing the backup catalog with full, differential and log backups
+- [ ] 02: SQL console result of SELECT from M_BACKUP_CATALOG showing BACKUP_ID, ENTRY_TYPE_NAME and STATE_NAME
+- [ ] 03: DBACOCKPIT: Backup and recovery overview with job history and status
+- [ ] 04: HANA Cockpit recovery wizard: recovery type selection screen with point-in-time option
+- [ ] 05: global.ini editor showing the [persistence] section with log_backup_timeout_s

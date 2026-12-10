@@ -890,5 +890,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-09",
     excerpt: "Master SAP SD billing types and copy control rules. Learn how data flows from sales and delivery documents to accounting in S/4HANA.",
     imageUrl: "https://youronementor.com/blog/covers/billing-types-copy-control-sap-sd-guide.svg"
+  },
+  {
+    id: "post_1796895989103",
+    title: "HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants",
+    slug: "hana-backup-and-recovery-strategies",
+    category: "Tutorial",
+    badge: "SAP HANA BASIS TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 10, 2026",
+    isoDate: "2026-12-10",
+    excerpt: "How SAP HANA data backups, log backups, snapshots and recovery work, how to design a strategy, and what MM and EWM consultants must know before a cutover or system copy.",
+    imageUrl: "https://youronementor.com/blog/covers/hana-backup-and-recovery-strategies.svg"
   }
 ];
