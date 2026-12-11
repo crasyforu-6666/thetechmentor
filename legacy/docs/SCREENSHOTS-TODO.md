@@ -447,3 +447,10 @@ Folder: `images/blog/hana-backup-and-recovery-strategies/`
 - [ ] 03: DBACOCKPIT: Backup and recovery overview with job history and status
 - [ ] 04: HANA Cockpit recovery wizard: recovery type selection screen with point-in-time option
 - [ ] 05: global.ini editor showing the [persistence] section with log_backup_timeout_s
+
+## Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM
+Folder: `images/blog/freight-units-and-freight-unit-building-rules-sap-tm/`
+- [ ] 01: SPRO transaction showing Define Freight Unit Building Rule path under Transportation Management
+- [ ] 02: FUBR definition screen highlighting incompatibility profiles and quantity splitting parameters
+- [ ] 03: Freight unit workspace (/SCMTMS/FU) showing stages, source locations, and item hierarchies
+- [ ] 04: Forwarding order document showing created freight units in the document flow tab

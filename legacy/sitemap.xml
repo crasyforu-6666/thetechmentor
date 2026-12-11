@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://youronementor.com/batch/sap-mm</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://youronementor.com/batch/sap-basis</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://youronementor.com/batch/sap-fico</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://youronementor.com/batch/sap-sd</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
-  <url><loc>https://youronementor.com/server</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/batch/sap-mm</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/batch/sap-basis</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/batch/sap-fico</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/batch/sap-sd</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://youronementor.com/server</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/digital-products</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
+  <url><loc>https://youronementor.com/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
   <url><loc>https://youronementor.com/privacy.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/refund.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/terms.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
@@ -24,10 +24,11 @@
   <url><loc>https://youronementor.com/blog/embedded-ewm-s4hana-setup-walkthrough.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/fiscal-year-variants-posting-periods-sap-fi.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/freight-units-and-freight-unit-building-rules-sap-tm.html</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/hana-backup-and-recovery-strategies.html</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/how-to-master-sap-mm-in-3-months.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/inbound-delivery-process-in-ewm-end-to-end.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/blog/</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/blog/material-master-views-s4hana-field-by-field-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/new-general-ledger-s4hana-ledgers-groups-parallel-accounting.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/predictive-mrp-demand-driven-replenishment-s4hana.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>

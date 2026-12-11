@@ -902,5 +902,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-10",
     excerpt: "How SAP HANA data backups, log backups, snapshots and recovery work, how to design a strategy, and what MM and EWM consultants must know before a cutover or system copy.",
     imageUrl: "https://youronementor.com/blog/covers/hana-backup-and-recovery-strategies.svg"
+  },
+  {
+    id: "post_1796960140882",
+    title: "Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM",
+    slug: "freight-units-and-freight-unit-building-rules-sap-tm",
+    category: "Tutorial",
+    badge: "SAP TM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 11, 2026",
+    isoDate: "2026-12-11",
+    excerpt: "Master freight units and freight unit building rules (FUBR) in SAP S/4HANA Transportation Management with this deep-dive configuration guide.",
+    imageUrl: "https://youronementor.com/blog/covers/freight-units-and-freight-unit-building-rules-sap-tm.svg"
   }
 ];

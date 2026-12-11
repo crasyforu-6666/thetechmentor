@@ -341,5 +341,12 @@
   "slug": "hana-backup-and-recovery-strategies",
   "title": "HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants",
   "date": "2026-12-10"
+ },
+ {
+  "topic": "Freight units and freight unit building rules",
+  "module": "TM",
+  "slug": "freight-units-and-freight-unit-building-rules-sap-tm",
+  "title": "Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM",
+  "date": "2026-12-11"
  }
 ]
