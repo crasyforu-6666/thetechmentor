@@ -15,6 +15,9 @@ export const contact = {
   email: "info@youronementor.com",
   emailUrl: "mailto:info@youronementor.com",
   hours: "Mon–Sat, 10 AM – 7 PM IST",
+  /** Short link (vercel.json redirect) to the Google review form; also used by the review QR code. */
+  reviewUrl: "https://youronementor.com/review",
+  reviewLabel: "⭐ Review us on Google",
 };
 
 /** Values injected as window.TTM_CONFIG for /tracking.js. Leave "" to keep a feature off. */
@@ -577,6 +580,7 @@ export const footer = {
         { label: contact.email, href: contact.emailUrl },
         { label: contact.whatsappLabel, href: contact.whatsappUrl, external: true },
         { label: contact.hours },
+        { label: contact.reviewLabel, href: contact.reviewUrl, external: true },
       ],
     },
     {
@@ -841,6 +845,7 @@ export const accounts = {
   openPdf: "Open",
   moreTitle: "Keep learning",
   more: [
+    { label: "⭐ Liked the training? Review us on Google", href: "https://youronementor.com/review" },
     { label: "Read SAP blog articles", href: "/blog/index.html" },
     { label: "All digital products (resumes, interview Q&A, notes)", href: "/digital-products" },
     { label: "Watch free YouTube lessons", href: "https://www.youtube.com/playlist?list=PL71i23QiQd9VSrHTuXQyiOlLsi8NnGbSp" },

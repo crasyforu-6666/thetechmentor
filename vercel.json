@@ -5,6 +5,11 @@
   "outputDirectory": "out",
   "redirects": [
     {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJ8Qa4vDMJGToRj3RE1KBqcNQ",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
