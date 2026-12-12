@@ -914,5 +914,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-11",
     excerpt: "Master freight units and freight unit building rules (FUBR) in SAP S/4HANA Transportation Management with this deep-dive configuration guide.",
     imageUrl: "https://youronementor.com/blog/covers/freight-units-and-freight-unit-building-rules-sap-tm.svg"
+  },
+  {
+    id: "post_1797074084690",
+    title: "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step",
+    slug: "inbound-logistics-s4hana-po-to-goods-receipt-ewm",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 12, 2026",
+    isoDate: "2026-12-12",
+    excerpt: "Follow one purchase order from ME21N to goods receipt in embedded EWM. See which document is created where, who owns each step, and where the process breaks.",
+    imageUrl: "https://youronementor.com/blog/covers/inbound-logistics-s4hana-po-to-goods-receipt-ewm.svg"
   }
 ];

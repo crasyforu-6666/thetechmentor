@@ -348,5 +348,12 @@
   "slug": "freight-units-and-freight-unit-building-rules-sap-tm",
   "title": "Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM",
   "date": "2026-12-11"
+ },
+ {
+  "topic": "Inbound logistics in S/4HANA: PO to goods receipt in EWM",
+  "module": "LOG",
+  "slug": "inbound-logistics-s4hana-po-to-goods-receipt-ewm",
+  "title": "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step",
+  "date": "2026-12-12"
  }
 ]

@@ -454,3 +454,11 @@ Folder: `images/blog/freight-units-and-freight-unit-building-rules-sap-tm/`
 - [ ] 02: FUBR definition screen highlighting incompatibility profiles and quantity splitting parameters
 - [ ] 03: Freight unit workspace (/SCMTMS/FU) showing stages, source locations, and item hierarchies
 - [ ] 04: Forwarding order document showing created freight units in the document flow tab
+
+## Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step
+Folder: `images/blog/inbound-logistics-s4hana-po-to-goods-receipt-ewm/`
+- [ ] 01: ME22N PO item with the Confirmations tab and confirmation control key visible
+- [ ] 02: VL31N inbound delivery creation screen with PO reference and vendor delivery note
+- [ ] 03: /SCWM/PRDI inbound delivery header showing GR and putaway statuses
+- [ ] 04: /SCWM/MON monitor with the Inbound Delivery node expanded
+- [ ] 05: MB03 material document with movement type 101 for the PO item
