@@ -461,15 +461,26 @@ def write_article(topic: dict, mode: str = "new", fixed_slug: str = None, old_te
         )
     user = (
         f"{task}\nToday's date: {datetime.date.today().isoformat()}.\n"
-        f"Minimum {MIN_WORDS} words in intro + sections (aim for 1,800-2,500), "
+        f"Minimum {MIN_WORDS} words in intro + sections (aim for 2,000-2,500; every section 250+ words), "
         f"{MIN_SECTIONS}+ H2 sections, {MIN_FAQS}-8 FAQs, 4-6 key takeaways.\n\n"
         f"Existing articles you may link to (use the exact href):\n{post_list}\n"
     )
 
     last_problems = []
-    for attempt in range(3):
+    prev = None
+    for attempt in range(4):
         prompt = user
-        if last_problems:
+        if last_problems and prev and all(p.startswith("Body has") for p in last_problems):
+            # Only too short: expand the previous draft instead of rewriting it from scratch
+            # (Gemini tends to land at ~1,200-1,400 words again on a fresh rewrite).
+            prompt += (
+                f"\n\nYour previous draft (JSON below) was good but too short: {last_problems[0]} "
+                f"EXPAND it to 2,000+ words: keep every existing section, make each one deeper "
+                f"(real T-codes, config paths, step-by-step examples, a worked business scenario) and "
+                f"add 2-3 NEW H2 sections. Return the full expanded article.\n\n"
+                + json.dumps(prev, ensure_ascii=False)[:60000]
+            )
+        elif last_problems:
             prompt += "\n\nYour previous draft failed these checks. Fix all of them:\n- " + "\n- ".join(last_problems)
         article = None
         for b in [backend] + [x for x in available_backends() if x != backend]:
@@ -497,6 +508,7 @@ def write_article(topic: dict, mode: str = "new", fixed_slug: str = None, old_te
             s["html"] = sanitize(s["html"])
         normalize_lengths(article)
         last_problems = quality_problems(article, taken, fixed_slug)
+        prev = article
         if not last_problems:
             article["word_count"] = word_count(article)
             return article
