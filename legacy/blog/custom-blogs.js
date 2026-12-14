@@ -926,5 +926,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-12",
     excerpt: "Follow one purchase order from ME21N to goods receipt in embedded EWM. See which document is created where, who owns each step, and where the process breaks.",
     imageUrl: "https://youronementor.com/blog/covers/inbound-logistics-s4hana-po-to-goods-receipt-ewm.svg"
+  },
+  {
+    id: "post_1797270466816",
+    title: "Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide",
+    slug: "source-list-quota-arrangement-configuration-sap-mm",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 14, 2026",
+    isoDate: "2026-12-14",
+    excerpt: "How to control vendor selection with source lists and quota arrangements in SAP MM: configuration, master data, MRP behaviour, errors and interview questions.",
+    imageUrl: "https://youronementor.com/blog/covers/source-list-quota-arrangement-configuration-sap-mm.svg"
   }
 ];

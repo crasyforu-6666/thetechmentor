@@ -462,3 +462,11 @@ Folder: `images/blog/inbound-logistics-s4hana-po-to-goods-receipt-ewm/`
 - [ ] 03: /SCWM/PRDI inbound delivery header showing GR and putaway statuses
 - [ ] 04: /SCWM/MON monitor with the Inbound Delivery node expanded
 - [ ] 05: MB03 material document with movement type 101 for the PO item
+
+## Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide
+Folder: `images/blog/source-list-quota-arrangement-configuration-sap-mm/`
+- [ ] 01: ME01 source list screen for material RM-1001 plant 1000 showing two vendor lines with validity dates and fixed indicator
+- [ ] 02: MM02 MRP 2 view showing Quota arr. usage field and Purchasing view source list indicator
+- [ ] 03: MEQ1 quota arrangement screen with quotas 70 and 30 and max quantity columns
+- [ ] 04: SPRO path Define Quota Arrangement Usage showing processes selected
+- [ ] 05: ME57 result list showing PRs with automatically assigned sources
