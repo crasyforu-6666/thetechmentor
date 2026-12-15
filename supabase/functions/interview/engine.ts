@@ -265,6 +265,7 @@ async function gradeTurn(sessionId: string, position: number, force = false): Pr
       module: shortName(sess.module), tier: turn.experience_tier, category: turn.category, difficulty: turn.q.difficulty_score,
       question: turn.q.question_text, expected: turn.q.expected_answer, answer: turn.answer_text, probe: turn.probe_text,
       probeAnswer: turn.probe_answer_text, usage,
+      model: sess.access === "free" ? settings.modelGraderFree : settings.modelGrader,
     });
   } catch (e) {
     console.error(`grading failed for ${sessionId} #${position}`, e); // recorded as ungraded; /finish retries once

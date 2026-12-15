@@ -11,7 +11,8 @@ which is not exposed through the Data API; the function reaches it over `SUPABAS
 2. Secrets (Supabase dashboard > Edge Functions > Secrets): `ANTHROPIC_API_KEY` (required), and for payments
    `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_PRO_MONTHLY`,
    `RAZORPAY_PLAN_PRO_YEARLY`, `RAZORPAY_PLAN_UNLIMITED_MONTHLY`, `RAZORPAY_PLAN_UNLIMITED_YEARLY`.
-   Optional: `MODEL_TURN`, `MODEL_GRADER` (default `claude-sonnet-5-5`), `MODEL_FAST` (default `claude-haiku-5-5`),
+   Optional: `MODEL_TURN`, `MODEL_GRADER` (default `claude-sonnet-5-5`, Pro/Unlimited grading),
+   `MODEL_GRADER_FREE` (default `claude-haiku-5-5`, Free-plan grading), `MODEL_FAST` (default `claude-haiku-5-5`),
    `DAILY_BUDGET_USD`, `FREE_DAILY_BUDGET_USD`, and the plan limits in `config.ts`.
 3. `supabase functions deploy interview --no-verify-jwt` (the function verifies Supabase tokens itself; `/plans`,
    `/health` and the Razorpay webhook are public).

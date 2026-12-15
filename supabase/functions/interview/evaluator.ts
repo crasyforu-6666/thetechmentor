@@ -108,7 +108,7 @@ export async function decideProbe(o: {
 /** Returns a clamped grade with total_score. Throws if the grader fails twice. */
 export async function gradeAnswer(o: {
   module: string; tier: string; category: string; difficulty: number; question: string; expected: Json;
-  answer: string | null; probe: string | null; probeAnswer: string | null; usage: Usage;
+  answer: string | null; probe: string | null; probeAnswer: string | null; usage: Usage; model?: string;
 }): Promise<Grade> {
   const main = trim(o.answer), extra = trim(o.probeAnswer);
   if (isNonAnswer(main) && (!o.probe || isNonAnswer(extra))) return zeroGrade("No substantive answer given.");
@@ -133,7 +133,7 @@ export async function gradeAnswer(o: {
   const a = artifactsOf(o.expected);
   const probeBlock = o.probe ? fill(PROBE_BLOCK, { probe: o.probe, probe_answer: extra || "(no answer)" }) : "";
   const g = await structured({
-    model: settings.modelGrader, system: GRADER_SYSTEM,
+    model: o.model ?? settings.modelGrader, system: GRADER_SYSTEM,
     user: fill(GRADER_USER, {
       module: o.module, tier_label: TIER_LABELS[o.tier] ?? o.tier, category: o.category, difficulty: o.difficulty,
       question: o.question, part_1: String(o.expected.part_1_technical ?? ""),

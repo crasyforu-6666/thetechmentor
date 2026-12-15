@@ -27,6 +27,7 @@ export const settings = {
   // AI (ANTHROPIC_API_KEY is read by the SDK)
   modelTurn: env("MODEL_TURN", "claude-sonnet-5-5"),
   modelGrader: env("MODEL_GRADER", "claude-sonnet-5-5"),
+  modelGraderFree: env("MODEL_GRADER_FREE", "claude-haiku-5-5"), // grades Free-plan answers (cheaper)
   modelFast: env("MODEL_FAST", "claude-haiku-5-5"),
   mockLlm: bool("MOCK_LLM", false),
 
