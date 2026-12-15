@@ -9,11 +9,18 @@ type PaidPlan = {
   key: string; name: string; tier: string; billing: "monthly" | "yearly"; price_per_month_inr: number;
   billed_inr: number; billed_every: string; save_percent: number; interviews_per_month: number; available: boolean;
 };
-type Offer = { headline: string; benefits: string[]; plans: PaidPlan[]; payments_enabled: boolean };
+type PassOffer = { key: string; name: string; price_inr: number; interviews: number; valid_for: string; available?: boolean };
+type Offer = {
+  headline: string; benefits: string[]; plans: PaidPlan[]; payments_enabled: boolean;
+  passes?: PassOffer[]; passes_enabled?: boolean;
+};
+type Buyable = PaidPlan | PassOffer;
+const isPass = (p: Buyable): p is PassOffer => "price_inr" in p;
 type Plan = {
   plan: "free" | "pro" | "unlimited"; plan_name: string; plan_key: string | null; billing: string | null;
   pro_until: string | null; interviews_per_month: number; interviews_left: number; resets_at: string | null;
   free_questions: number; full_interview_questions: number; upgrade: Offer | null;
+  pass?: { key: string; name: string; interviews: number; valid_until: string | null } | null;
 };
 type Pillar = { label: string; score: number; max: number };
 type Card = {
@@ -68,7 +75,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 }
 
 /* ---------- Razorpay Checkout ---------- */
-type RzpResponse = { razorpay_payment_id: string; razorpay_subscription_id: string; razorpay_signature: string };
+type RzpResponse = { razorpay_payment_id: string; razorpay_signature: string; razorpay_subscription_id?: string; razorpay_order_id?: string };
 declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open(): void } } }
 function loadCheckout(): Promise<void> {
   if (window.Razorpay) return Promise.resolve();
@@ -78,6 +85,8 @@ function loadCheckout(): Promise<void> {
     document.head.append(s);
   });
 }
+const waPass = (p: PassOffer, email?: string) =>
+  `${contact.whatsappUrl}?text=${encodeURIComponent(`Hi Anshuman, I${email ? ` (${email})` : ""} want the AI Mock Interview ${p.name} (${inr(p.price_inr)}, ${p.interviews} interviews in ${p.valid_for}).`)}`;
 const waPlan = (p: PaidPlan, email?: string) =>
   `${contact.whatsappUrl}?text=${encodeURIComponent(`Hi Anshuman, I${email ? ` (${email})` : ""} want the AI Mock Interview ${p.name} plan (${inr(p.price_per_month_inr)}/month${p.billing === "yearly" ? `, ${inr(p.billed_inr)} billed yearly` : ""}).`)}`;
 
@@ -93,7 +102,8 @@ function makeRecog(): Recog | null {
 }
 
 /* ---------- plan picker ---------- */
-function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: string; onBuy?: (p: PaidPlan) => void; busyKey?: string | null }) {
+function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: string; onBuy?: (p: Buyable) => void; busyKey?: string | null }) {
+  const passes: PassOffer[] = offer?.passes?.length ? offer.passes : t.passes;
   const [cycle, setCycle] = useState<"yearly" | "monthly">("yearly");
   const plans = (offer?.plans?.length ? offer.plans : fallbackPlans).filter((p) => p.billing === cycle);
   const maxSave = Math.max(0, ...(offer?.plans?.length ? offer.plans : fallbackPlans).map((p) => p.save_percent));
@@ -125,6 +135,30 @@ function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: 
                 </button>
               ) : (
                 <a className="mi-btn" href={waPlan(p, email)} target="_blank" rel="noopener noreferrer">Choose {p.tier === "pro" ? "Pro" : "Unlimited"}</a>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <h3 className="mi-pass-head">Interview soon? Take a one-time pass</h3>
+      <div className="mi-plans">
+        {passes.map((p) => {
+          const pay = Boolean(onBuy && offer?.passes_enabled && p.available);
+          return (
+            <div key={p.key} className="mi-plan">
+              <h3>{p.name}</h3>
+              <div className="mi-price">{inr(p.price_inr)}<small> one-time</small></div>
+              <div className="mi-bill">No auto-renewal · valid {p.valid_for} from payment</div>
+              <ul>
+                <li>{p.interviews} full interviews</li>
+                <li>All 8 SAP modules, full scorecard</li>
+              </ul>
+              {pay ? (
+                <button type="button" className="mi-btn" disabled={busyKey === p.key} onClick={() => onBuy?.(p)}>
+                  {busyKey === p.key ? "Opening…" : `Buy ${p.name}`}
+                </button>
+              ) : (
+                <a className="mi-btn" href={waPass(p, email)} target="_blank" rel="noopener noreferrer">Buy {p.name}</a>
               )}
             </div>
           );
@@ -326,17 +360,20 @@ export default function MockInterview() {
   }
   function stopMic() { recog.current?.stop(); recog.current = null; setListening(false); }
 
-  async function buy(p: PaidPlan) {
+  async function buy(p: Buyable) {
     setBuying(p.key); setErr("");
+    const pass = isPass(p);
     try {
       await loadCheckout();
-      const sub = await (await api("/billing/subscribe", { method: "POST", body: JSON.stringify({ plan: p.key }) })).json();
+      const started = pass
+        ? await (await api("/billing/pass", { method: "POST", body: JSON.stringify({ pass: p.key }) })).json()
+        : await (await api("/billing/subscribe", { method: "POST", body: JSON.stringify({ plan: p.key }) })).json();
       const rzp = new window.Razorpay!({
-        ...sub.checkout,
+        ...started.checkout,
         theme: { color: "#1f4fd8" },
         handler: async (resp: RzpResponse) => {
           try {
-            const after = (await (await api("/billing/verify", { method: "POST", body: JSON.stringify(resp) })).json()) as Plan;
+            const after = (await (await api(pass ? "/billing/pass/verify" : "/billing/verify", { method: "POST", body: JSON.stringify(resp) })).json()) as Plan;
             setPlan(after); setCard(null); setStage("setup");
           } catch (e) { setErr((e as Error).message); }
         },
@@ -404,7 +441,10 @@ export default function MockInterview() {
             <p className="mi-muted mi-planline">
               {plan.plan === "free"
                 ? `Free plan: ${plan.free_questions}-question interview with the full review · ${plan.interviews_left} of ${plan.interviews_per_month} left this month.`
-                : `${plan.plan_name} plan: full ${plan.full_interview_questions}-question interviews · ${plan.interviews_left} of ${plan.interviews_per_month} left this month.`}
+                : plan.pass
+                  ? `${plan.plan_name}: full ${plan.full_interview_questions}-question interviews · ${plan.interviews_left} of ${plan.interviews_per_month} left` +
+                    (plan.pass.valid_until ? ` · valid till ${new Date(plan.pass.valid_until).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}.` : ".")
+                  : `${plan.plan_name} plan: full ${plan.full_interview_questions}-question interviews · ${plan.interviews_left} of ${plan.interviews_per_month} left this month.`}
             </p>
             <button type="button" className="mi-btn" disabled={busy} onClick={start}>{busy ? "Starting…" : "Start interview"}</button>
             {err && <p className="mi-err" role="alert">{err}</p>}
@@ -481,7 +521,7 @@ export default function MockInterview() {
 }
 
 function Report({ card: c, email, onBuy, buying, onAgain, err }:
-  { card: Card; email: string; onBuy: (p: PaidPlan) => void; buying: string | null; onAgain: () => void; err: string }) {
+  { card: Card; email: string; onBuy: (p: Buyable) => void; buying: string | null; onAgain: () => void; err: string }) {
   const color = c.overall_score >= 7 ? "var(--mi-good)" : c.overall_score >= 5 ? "var(--mi-warn)" : "var(--mi-bad)";
   const pct = (s: number, m: number) => Math.max(0, Math.min(100, Math.round((s / m) * 100)));
   return (

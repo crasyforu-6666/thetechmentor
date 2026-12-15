@@ -4,6 +4,8 @@
 // Pro: full interviews, 10 per rolling 30 days. ₹699/month monthly, or ₹499/month billed yearly.
 // Unlimited: 30 per rolling 30 days (fair use). ₹1,199/month monthly, or ₹999/month billed yearly.
 // Razorpay Subscriptions: /billing/subscribe -> Checkout -> /billing/verify; the webhook keeps renewals in sync.
+// Day / Week pass: one-time Razorpay Order. /billing/pass -> Checkout -> /billing/pass/verify (webhook: order.paid).
+// A pass gives full interviews (Pro grading) up to its count until it expires; validity starts at payment.
 
 import { settings } from "./config.ts";
 import { sql } from "./db.ts";
@@ -23,6 +25,20 @@ export const PLANS: Record<string, PaidPlan> = Object.fromEntries(([
   ["pro_yearly", "pro", "yearly"], ["pro_monthly", "pro", "monthly"],
   ["unlimited_yearly", "unlimited", "yearly"], ["unlimited_monthly", "unlimited", "monthly"],
 ] as const).map(([key, tier, billing]) => [key, { key, tier, billing }]));
+
+type PassDef = { key: string; name: string; inr: number; interviews: number; hours: number };
+export const PASSES: Record<string, PassDef> = {
+  day_pass: { key: "day_pass", name: "Day Pass", inr: settings.dayPassInr, interviews: settings.dayPassInterviews, hours: settings.dayPassHours },
+  week_pass: { key: "week_pass", name: "Week Pass", inr: settings.weekPassInr, interviews: settings.weekPassInterviews, hours: settings.weekPassHours },
+};
+const validLabel = (h: number) => (h % 24 === 0 ? (h === 24 ? "24 hours" : `${h / 24} days`) : `${h} hours`);
+
+function passView(p: PassDef) {
+  return {
+    key: p.key, name: p.name, price_inr: p.inr, interviews: p.interviews, valid_hours: p.hours,
+    valid_for: validLabel(p.hours), available: settings.razorpayReady,
+  };
+}
 
 const months = (p: PaidPlan) => (p.billing === "yearly" ? 12 : 1);
 const razorpayPlanId = (p: PaidPlan) => settings.razorpayPlans[p.key] ?? "";
@@ -69,8 +85,11 @@ export function upgradeOffer(current = "free") {
       "All 8 SAP modules, complete scorecard and course recommendations after every interview",
     ],
     plans,
+    passes: Object.values(PASSES).map(passView),
     payments_enabled: settings.paymentsEnabled,
+    passes_enabled: settings.razorpayReady,
     subscribe_endpoint: "/billing/subscribe",
+    pass_endpoint: "/billing/pass",
   };
 }
 
@@ -100,7 +119,8 @@ async function usage(userId: string, free: boolean): Promise<[number, Date | nul
   const since = new Date(Date.now() - WINDOW_MS);
   const [r] = await sql<{ n: number; oldest: Date | null }[]>`
     select count(*)::int as n, min(created_at) as oldest from interview.sessions
-    where user_id = ${userId} and created_at >= ${since} and ${free ? sql`access = 'free'` : sql`access <> 'free'`}`;
+    where user_id = ${userId} and created_at >= ${since}
+      and ${free ? sql`access = 'free'` : sql`access <> 'free' and pass_id is null`}`;
   return [r.n, r.oldest ? new Date(r.oldest.getTime() + WINDOW_MS) : null];
 }
 
@@ -112,23 +132,42 @@ export type PlanInfo = {
   subscriptionStatus: string | null;
   used: number;
   resetsAt: Date | null;
+  limit: number; // interviews allowed in this plan's window (or on this pass)
+  pass: PassRow | null; // set when interviews currently come from a Day / Week pass
 };
+
+type PassRow = {
+  id: bigint; user_id: string; pass_key: string; interviews: number; valid_hours: number; amount_inr: number;
+  provider_order_id: string; provider_payment_id: string | null; status: string; paid_at: Date | null;
+  valid_until: Date | null; used: number;
+};
+
+/** The paid, unexpired pass with interviews left that runs out first. */
+async function activePass(userId: string): Promise<PassRow | null> {
+  const rows = await sql<PassRow[]>`
+    select p.*, (select count(*)::int from interview.sessions s where s.pass_id = p.id) as used
+    from interview.passes p
+    where p.user_id = ${userId} and p.status = 'paid' and p.valid_until > now()
+    order by p.valid_until asc`;
+  return rows.find((r) => r.used < r.interviews) ?? null;
+}
 
 export const isPaid = (p: PlanInfo) => p.plan !== "free";
 
 export function planInfoView(p: PlanInfo) {
   const paid = p.planKey ? PLANS[p.planKey] : undefined;
-  const left = Math.max(quota(p.plan) - p.used, 0);
+  const pass = p.pass ? PASSES[p.pass.pass_key] : undefined;
+  const left = Math.max(p.limit - p.used, 0);
   const free = p.plan === "free";
   return {
     plan: p.plan,
-    plan_name: TIER_NAME[p.plan],
+    plan_name: pass?.name ?? TIER_NAME[p.plan],
     plan_key: p.planKey,
     billing: paid?.billing ?? null,
     source: p.source,
     pro_until: p.proUntil?.toISOString() ?? null,
     subscription_status: p.subscriptionStatus,
-    interviews_per_month: quota(p.plan),
+    interviews_per_month: p.limit,
     interviews_used: p.used,
     interviews_left: left,
     resets_at: p.resetsAt?.toISOString() ?? null,
@@ -137,7 +176,10 @@ export function planInfoView(p: PlanInfo) {
     free_interviews_left: free ? left : 0,
     free_resets_at: free ? p.resetsAt?.toISOString() ?? null : null,
     full_interview_questions: settings.defaultNumQuestions,
-    upgrade: p.plan !== "unlimited" ? upgradeOffer(p.plan) : null,
+    pass: p.pass && pass
+      ? { key: pass.key, name: pass.name, interviews: p.pass.interviews, valid_until: p.pass.valid_until?.toISOString() ?? null }
+      : null,
+    upgrade: p.plan !== "unlimited" ? upgradeOffer(p.pass ? "free" : p.plan) : null,
   };
 }
 
@@ -147,24 +189,34 @@ export async function userPlan(user: User): Promise<PlanInfo> {
     : null;
   const sub = await activeSubscription(user.id);
   const subTier = sub ? PLANS[subPlanKey(sub)].tier : null;
+  let tiered: PlanInfo | null = null;
   if (siteTier || subTier) {
     const [used, resetsAt] = await usage(user.id, false);
-    if (sub && subTier && TIER_RANK[subTier] >= TIER_RANK[siteTier ?? "free"]) {
-      return { plan: subTier, source: "subscription", planKey: subPlanKey(sub), proUntil: sub.current_period_end,
-        subscriptionStatus: sub.status, used, resetsAt };
-    }
-    return { plan: siteTier!, source: "site", planKey: null, proUntil: null, subscriptionStatus: null, used, resetsAt };
+    tiered = sub && subTier && TIER_RANK[subTier] >= TIER_RANK[siteTier ?? "free"]
+      ? { plan: subTier, source: "subscription", planKey: subPlanKey(sub), proUntil: sub.current_period_end,
+        subscriptionStatus: sub.status, used, resetsAt, limit: quota(subTier), pass: null }
+      : { plan: siteTier!, source: "site", planKey: null, proUntil: null, subscriptionStatus: null, used, resetsAt,
+        limit: quota(siteTier!), pass: null };
+    if (tiered.used < tiered.limit) return tiered;
   }
+  // No plan, or its monthly interviews are used up: a Day / Week pass with interviews left comes next.
+  const pass = await activePass(user.id);
+  if (pass) {
+    return { plan: "pro", source: "pass", planKey: pass.pass_key, proUntil: pass.valid_until, subscriptionStatus: null,
+      used: pass.used, resetsAt: pass.valid_until, limit: pass.interviews, pass };
+  }
+  if (tiered) return tiered;
   const [used, resetsAt] = await usage(user.id, true);
   const [latest] = await sql<{ status: string }[]>`
     select status from interview.subscriptions where user_id = ${user.id} order by updated_at desc limit 1`;
-  return { plan: "free", source: null, planKey: null, proUntil: null, subscriptionStatus: latest?.status ?? null, used, resetsAt };
+  return { plan: "free", source: null, planKey: null, proUntil: null, subscriptionStatus: latest?.status ?? null, used, resetsAt,
+    limit: settings.freeInterviewsPerMonth, pass: null };
 }
 
 // ------------------------------------------------------------------ Razorpay
 
 async function razorpay(method: string, path: string, body?: unknown): Promise<Record<string, unknown>> {
-  if (!settings.paymentsEnabled) throw new HttpError(503, "Payments are not set up yet");
+  if (!settings.razorpayReady) throw new HttpError(503, "Payments are not set up yet");
   let r: Response;
   try {
     r = await fetch(settings.razorpayApiUrl + path, {
@@ -200,10 +252,18 @@ function safeEqual(a: string, b: string): boolean {
   return d === 0;
 }
 
-export async function validCheckoutSignature(paymentId: string, subscriptionId: string, signature: string) {
+async function validSignature(message: string, signature: string) {
   const secret = settings.razorpayKeySecret;
-  return Boolean(secret) && safeEqual(await hmacHex(secret, new TextEncoder().encode(`${paymentId}|${subscriptionId}`)), signature);
+  return Boolean(secret) && safeEqual(await hmacHex(secret, new TextEncoder().encode(message)), signature);
 }
+
+/** Subscription Checkout signs `payment_id|subscription_id`. */
+export const validCheckoutSignature = (paymentId: string, subscriptionId: string, signature: string) =>
+  validSignature(`${paymentId}|${subscriptionId}`, signature);
+
+/** Order Checkout (passes) signs `order_id|payment_id`. */
+export const validOrderSignature = (orderId: string, paymentId: string, signature: string) =>
+  validSignature(`${orderId}|${paymentId}`, signature);
 
 export async function validWebhookSignature(body: Uint8Array<ArrayBuffer>, signature: string) {
   const secret = settings.razorpayWebhookSecret;
@@ -261,7 +321,8 @@ export async function subscribe(user: User, planKey: string) {
   const plan = PLANS[planKey];
   if (!plan) throw new HttpError(422, "plan must be one of pro_monthly, pro_yearly, unlimited_monthly, unlimited_yearly");
   const current = await userPlan(user);
-  if (TIER_RANK[current.plan] >= TIER_RANK[plan.tier]) throw new HttpError(409, `You already have ${TIER_NAME[current.plan]}`);
+  const currentTier = current.source === "pass" ? "free" : current.plan; // a pass does not block buying a plan
+  if (TIER_RANK[currentTier] >= TIER_RANK[plan.tier]) throw new HttpError(409, `You already have ${TIER_NAME[currentTier]}`);
   if (!settings.paymentsEnabled) throw new HttpError(503, "Payments are not set up yet");
   if (!razorpayPlanId(plan)) throw new HttpError(503, "That plan is not available yet");
   const entity = await razorpay("POST", "/subscriptions", {
@@ -316,6 +377,60 @@ export async function cancel(user: User) {
   return planInfoView(await userPlan(user));
 }
 
+// ------------------------------------------------------------------ Day / Week pass
+
+/** Unlocks a pass once its order is paid. Idempotent: a second call (verify + webhook) changes nothing. */
+async function markPassPaid(orderId: string, paymentId: string, userId?: string): Promise<boolean> {
+  const rows = await sql`
+    update interview.passes set status = 'paid', provider_payment_id = ${paymentId}, paid_at = now(),
+      valid_until = now() + make_interval(hours => valid_hours)
+    where provider_order_id = ${orderId} and status = 'created' ${userId ? sql`and user_id = ${userId}` : sql``}
+    returning id`;
+  return rows.length > 0;
+}
+
+export async function buyPass(user: User, passKey: string) {
+  const def = PASSES[passKey];
+  if (!def) throw new HttpError(422, `pass must be one of ${Object.keys(PASSES).join(", ")}`);
+  if (!settings.razorpayReady) throw new HttpError(503, "Payments are not set up yet");
+  const current = await userPlan(user);
+  if (current.plan === "unlimited") throw new HttpError(409, "You already have Unlimited");
+  const amount = def.inr * 100; // paise
+  const order = await razorpay("POST", "/orders", {
+    amount, currency: "INR", receipt: `pass_${crypto.randomUUID().slice(0, 12)}`,
+    notes: { user_id: user.id, pass: def.key, product: "youronementor.com/mock-interview" },
+  });
+  const orderId = String(order.id ?? "");
+  if (!orderId) throw new HttpError(502, "Payment service refused the request, please try again");
+  await sql`
+    insert into interview.passes (user_id, pass_key, interviews, valid_hours, amount_inr, provider_order_id)
+    values (${user.id}, ${def.key}, ${def.interviews}, ${def.hours}, ${def.inr}, ${orderId})`;
+  return {
+    order_id: orderId,
+    checkout: {
+      key: settings.razorpayKeyId,
+      order_id: orderId,
+      amount,
+      currency: "INR",
+      name: "YourOneMentor",
+      description: `AI Mock Interview ${def.name} · ${def.interviews} full interviews in ${validLabel(def.hours)}`,
+      prefill: { name: user.name ?? "", email: user.email ?? "" },
+      notes: { user_id: user.id },
+    },
+  };
+}
+
+export async function verifyPass(user: User, body: Record<string, unknown>) {
+  const pid = String(body.razorpay_payment_id ?? "").slice(0, 64);
+  const oid = String(body.razorpay_order_id ?? "").slice(0, 64);
+  const sig = String(body.razorpay_signature ?? "").slice(0, 256);
+  if (!pid || !oid || !sig || !(await validOrderSignature(oid, pid, sig))) throw new HttpError(400, "Payment could not be verified");
+  const [row] = await sql<{ user_id: string }[]>`select user_id from interview.passes where provider_order_id = ${oid}`;
+  if (!row || row.user_id !== user.id) throw new HttpError(404, "Pass not found");
+  await markPassPaid(oid, pid, user.id);
+  return planInfoView(await userPlan(user));
+}
+
 export async function webhook(req: Request) {
   const body = new Uint8Array(await req.arrayBuffer());
   if (!(await validWebhookSignature(body, req.headers.get("x-razorpay-signature") ?? ""))) throw new HttpError(400, "Bad signature");
@@ -329,6 +444,14 @@ export async function webhook(req: Request) {
     // deno-lint-ignore no-explicit-any
     const entity = (event.payload as any)?.subscription?.entity ?? {};
     await upsertSubscription(entity);
+  } else if (event.event === "order.paid") {
+    // A pass paid while the browser closed before /billing/pass/verify.
+    // deno-lint-ignore no-explicit-any
+    const p = event.payload as any;
+    const order = p?.order?.entity ?? {}, payment = p?.payment?.entity ?? {};
+    if (order.id && payment.id && Number(order.amount_paid ?? 0) >= Number(order.amount ?? Infinity)) {
+      await markPassPaid(String(order.id), String(payment.id));
+    }
   }
   return { ok: true };
 }

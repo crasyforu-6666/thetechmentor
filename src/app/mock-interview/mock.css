@@ -73,6 +73,7 @@ body:has(.mi) { --mi-bg: #f6f7fb; }
 .mi-cycle button.on { background: var(--mi-brand); color: #fff; }
 .mi-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-top: .7rem; }
 @media (max-width: 520px) { .mi-plans { grid-template-columns: 1fr; } }
+.mi-pass-head { margin: 1.1rem 0 0; font-size: 1rem; }
 .mi-plan { background: var(--mi-card); border: 1px solid var(--mi-line); border-radius: 12px; padding: .9rem; display: flex; flex-direction: column; }
 .mi-plan.best { border: 2px solid var(--mi-brand); }
 .mi-plan h3 { margin: 0; font-size: 1.05rem; }

@@ -299,6 +299,93 @@ Deno.test({
       }
     });
 
+    await t.step("day / week pass: order, verify, interviews, webhook", async () => {
+      const realFetch = globalThis.fetch;
+      const orders: Record<string, Record<string, unknown>> = {};
+      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+        const url = String(input instanceof Request ? input.url : input);
+        if (!url.startsWith("https://api.razorpay.com/")) return realFetch(input, init);
+        const path = url.replace("https://api.razorpay.com/v1", "");
+        if (path === "/orders" && init?.method === "POST") {
+          const b = JSON.parse(String(init.body));
+          const id = `order_${crypto.randomUUID().slice(0, 8)}`;
+          orders[id] = { id, amount: b.amount, amount_paid: 0, currency: b.currency, notes: b.notes, status: "created" };
+          return Response.json(orders[id]);
+        }
+        if (path === "/subscriptions" && init?.method === "POST") {
+          return Response.json({ id: `sub_${crypto.randomUUID().slice(0, 8)}`, status: "created", notes: JSON.parse(String(init.body)).notes });
+        }
+        return new Response("not stubbed", { status: 500 });
+      }) as typeof fetch;
+      try {
+        const plans = await getJson("GET", "/plans");
+        assertEquals(plans.body.passes.map((p: { key: string }) => p.key), ["day_pass", "week_pass"]);
+        assertEquals(plans.body.passes[0].price_inr, 149);
+        assertEquals(plans.body.passes[0].interviews, 3);
+        assertEquals(plans.body.passes[1].valid_for, "7 days");
+
+        const u = await newUser();
+        assertEquals((await getJson("POST", "/billing/pass", u.tok, { pass: "month_pass" })).status, 422);
+        const o = await getJson("POST", "/billing/pass", u.tok, { pass: "day_pass" });
+        assertEquals(o.status, 200);
+        assertEquals(o.body.checkout.amount, 14900);
+        const oid = o.body.order_id;
+        assertEquals((await getJson("GET", "/me/plan", u.tok)).body.plan, "free"); // not paid yet
+
+        const bad = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: "00" });
+        assertEquals(bad.status, 400);
+        const sig = await hmac("rzp_test_secret", `${oid}|pay_p1`);
+        const other = await newUser();
+        assertEquals((await getJson("POST", "/billing/pass/verify", other.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig })).status, 404);
+        const v = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig });
+        assertEquals(v.status, 200);
+        assertEquals(v.body.plan, "pro");
+        assertEquals(v.body.plan_name, "Day Pass");
+        assertEquals(v.body.source, "pass");
+        assertEquals(v.body.interviews_per_month, 3);
+        assertEquals(v.body.interviews_left, 3);
+        const until = new Date(v.body.pass.valid_until).getTime();
+        assert(until > Date.now() + 23 * 3600_000 && until < Date.now() + 25 * 3600_000);
+        // verifying twice does not extend the pass
+        const again = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig });
+        assertEquals(again.body.pass.valid_until, v.body.pass.valid_until);
+
+        // full-length interviews, counted against the pass
+        for (let i = 0; i < 3; i++) {
+          const c = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "2-5_years" });
+          assertEquals(c.status, 201);
+          assertEquals(c.body.access, "pro");
+          assertEquals(c.body.num_questions, 10);
+        }
+        const used = await getJson("GET", "/me/plan", u.tok);
+        assertEquals(used.body.plan, "free"); // all 3 used: back to the free plan
+        const f = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "2-5_years" });
+        assertEquals(f.body.access, "free");
+
+        // a pass holder can still buy a subscription
+        const w = await newUser();
+        const o2 = await getJson("POST", "/billing/pass", w.tok, { pass: "week_pass" });
+        const oid2 = o2.body.order_id;
+        const event = JSON.stringify({
+          event: "order.paid",
+          payload: {
+            order: { entity: { id: oid2, amount: 29900, amount_paid: 29900, status: "paid" } },
+            payment: { entity: { id: "pay_w1", order_id: oid2, status: "captured" } },
+          },
+        });
+        const ok = await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": await hmac("whsec_test", event) });
+        assertEquals(ok.status, 200);
+        await ok.body?.cancel();
+        const wp = await getJson("GET", "/me/plan", w.tok);
+        assertEquals(wp.body.plan_name, "Week Pass");
+        assertEquals(wp.body.interviews_per_month, 5);
+        assert(wp.body.upgrade.plans.some((p: { key: string }) => p.key === "pro_monthly"));
+        assertEquals((await getJson("POST", "/billing/subscribe", w.tok, { plan: "pro_monthly" })).status, 200);
+      } finally {
+        globalThis.fetch = realFetch;
+      }
+    });
+
     await sql.end();
   },
 });

@@ -899,5 +899,10 @@ export const mockInterview = {
     { tier: "pro", name: "Pro", interviews: 10, monthly: 699, yearly: 499 },
     { tier: "unlimited", name: "Unlimited", interviews: 30, monthly: 1199, yearly: 999 },
   ],
+  /** One-time passes, shown under the plans. Must match the backend's DAY_PASS_* / WEEK_PASS_* settings. */
+  passes: [
+    { key: "day_pass", name: "Day Pass", price_inr: 149, interviews: 3, valid_for: "24 hours" },
+    { key: "week_pass", name: "Week Pass", price_inr: 299, interviews: 5, valid_for: "7 days" },
+  ],
   disclaimer: "AI-generated questions and feedback, for practice only.",
 };

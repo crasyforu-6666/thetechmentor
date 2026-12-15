@@ -127,13 +127,13 @@ export async function createSession(user: User, body: Record<string, unknown>) {
     if (!Number.isInteger(n) || n < settings.minQuestions || n > settings.maxQuestions) {
       throw new HttpError(422, `num_questions must be between ${settings.minQuestions} and ${settings.maxQuestions}`);
     }
-    const perMonth = billing.quota(plan.plan);
+    const perMonth = plan.limit;
     if (plan.used >= perMonth) {
       const name = plan.plan === "unlimited" ? "Unlimited" : "Pro";
       throw new HttpError(402, {
         code: "monthly_limit_reached",
         message: `You have used all ${perMonth} interviews in your ${name} plan for this month.` +
-          (plan.plan === "pro" ? " Upgrade to Unlimited for more." : ""),
+          (plan.plan === "pro" ? " Upgrade to Unlimited, or take a Day / Week pass for more." : ""),
         resets_at: plan.resetsAt?.toISOString() ?? null,
         upgrade: plan.plan === "pro" ? billing.upgradeOffer("pro") : null,
       });
@@ -143,7 +143,7 @@ export async function createSession(user: User, body: Record<string, unknown>) {
     if (plan.used >= settings.freeInterviewsPerMonth) {
       throw new HttpError(402, {
         code: "upgrade_required",
-        message: `You have used your ${settings.freeInterviewsPerMonth} free interviews for this month. Upgrade to Pro for full-length interviews.`,
+        message: `You have used your ${settings.freeInterviewsPerMonth} free interviews for this month. Upgrade to Pro, or take a Day / Week pass, for full-length interviews.`,
         free_resets_at: plan.resetsAt?.toISOString() ?? null,
         upgrade: billing.upgradeOffer(),
       });
@@ -181,9 +181,9 @@ export async function createSession(user: User, body: Record<string, unknown>) {
   const live: LiveState = { queue: [...queue], position: 0, phase: AWAITING_START, probe_used: false, current_tier: tier, used: [], history: [] };
   const userName = (candidateName ?? user.name ?? "").trim() || null;
   await sql`
-    insert into interview.sessions (id, user_id, user_email, user_name, module, experience_tier, highest_tier, num_questions, access, status, plan, live)
+    insert into interview.sessions (id, user_id, user_email, user_name, module, experience_tier, highest_tier, num_questions, access, status, plan, live, pass_id)
     values (${id}, ${user.id}, ${user.email}, ${userName}, ${module}, ${tier}, ${tier}, ${queue.length}, ${plan.plan}, 'created',
-            ${sql.json(queue)}, ${sql.json(live)})`;
+            ${sql.json(queue)}, ${sql.json(live)}, ${plan.pass?.id ?? null})`;
   return { session_id: id, module, experience_tier: tier, num_questions: queue.length, status: "created", access: plan.plan };
 }
 

@@ -6,7 +6,7 @@ which is not exposed through the Data API; the function reaches it over `SUPABAS
 
 ## Deploy
 
-1. Apply `supabase/migrations/005_interview_schema.sql`, then every file in `supabase/seed/interview/` (the 400-question bank).
+1. Apply `supabase/migrations/005_interview_schema.sql` and `006_interview_passes.sql`, then every file in `supabase/seed/interview/` (the 400-question bank).
    Re-run a seed file after editing questions: it upserts by `question_code`.
 2. Secrets (Supabase dashboard > Edge Functions > Secrets): `ANTHROPIC_API_KEY` (required), and for payments
    `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_PRO_MONTHLY`,
@@ -14,13 +14,15 @@ which is not exposed through the Data API; the function reaches it over `SUPABAS
    Optional: `MODEL_TURN`, `MODEL_GRADER` (default `claude-sonnet-5-5`, Pro/Unlimited grading),
    `MODEL_GRADER_FREE` (default `claude-haiku-5-5`, Free-plan grading), `MODEL_FAST` (default `claude-haiku-5-5`),
    `DAILY_BUDGET_USD`, `FREE_DAILY_BUDGET_USD`, and the plan limits in `config.ts`.
+   Day / Week pass (one-time, needs only the Razorpay key id and secret): `DAY_PASS_INR` (149), `DAY_PASS_INTERVIEWS` (3),
+   `DAY_PASS_HOURS` (24), `WEEK_PASS_INR` (299), `WEEK_PASS_INTERVIEWS` (5), `WEEK_PASS_HOURS` (168).
 3. `supabase functions deploy interview --no-verify-jwt` (the function verifies Supabase tokens itself; `/plans`,
    `/health` and the Razorpay webhook are public).
    Live version 1 was deployed through the Supabase API with a two-file bundle: `deno.json` and an `index.ts`
    that imports `handler.ts` from this repo at commit `b07010f` (raw.githubusercontent.com, pinned by full SHA).
    Either way works; a CLI deploy from this folder uploads the local files instead.
 4. Razorpay webhook URL: `https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/interview/billing/webhook`
-   (events: `subscription.*`).
+   (events: `subscription.*` and `order.paid`; `order.paid` unlocks a pass if the browser closed before verify).
 
 ## Test locally
 

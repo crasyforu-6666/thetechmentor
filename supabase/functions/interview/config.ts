@@ -85,8 +85,18 @@ export const settings = {
   unlimitedMonthlyInr: num("UNLIMITED_MONTHLY_INR", 1199),
   unlimitedYearlyInrPerMonth: num("UNLIMITED_YEARLY_INR_PER_MONTH", 999),
   monthlyTotalCount: num("MONTHLY_TOTAL_COUNT", 60),
+  // one-time passes (Razorpay Orders): full interviews for a short time
+  dayPassInr: num("DAY_PASS_INR", 149),
+  dayPassInterviews: num("DAY_PASS_INTERVIEWS", 3),
+  dayPassHours: num("DAY_PASS_HOURS", 24),
+  weekPassInr: num("WEEK_PASS_INR", 299),
+  weekPassInterviews: num("WEEK_PASS_INTERVIEWS", 5),
+  weekPassHours: num("WEEK_PASS_HOURS", 168),
   yearlyTotalCount: num("YEARLY_TOTAL_COUNT", 5),
 
+  get razorpayReady(): boolean {
+    return Boolean(this.razorpayKeyId && this.razorpayKeySecret);
+  },
   get paymentsEnabled(): boolean {
     return Boolean(this.razorpayKeyId && this.razorpayKeySecret && Object.values(this.razorpayPlans).some(Boolean));
   },
