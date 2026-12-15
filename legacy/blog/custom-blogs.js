@@ -938,5 +938,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-14",
     excerpt: "How to control vendor selection with source lists and quota arrangements in SAP MM: configuration, master data, MRP behaviour, errors and interview questions.",
     imageUrl: "https://youronementor.com/blog/covers/source-list-quota-arrangement-configuration-sap-mm.svg"
+  },
+  {
+    id: "post_1797312004699",
+    title: "Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA",
+    slug: "outbound-delivery-process-in-ewm-end-to-end",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "15 min read",
+    date: "Dec 15, 2026",
+    isoDate: "2026-12-15",
+    excerpt: "Follow the outbound delivery process in EWM end to end: sales order, delivery distribution, waves, picking, packing, loading and PGI, with T-codes and error fixes.",
+    imageUrl: "https://youronementor.com/blog/covers/outbound-delivery-process-in-ewm-end-to-end.svg"
   }
 ];

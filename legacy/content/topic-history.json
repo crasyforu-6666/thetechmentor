@@ -362,5 +362,12 @@
   "slug": "source-list-quota-arrangement-configuration-sap-mm",
   "title": "Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide",
   "date": "2026-12-14"
+ },
+ {
+  "topic": "Outbound delivery process in EWM end to end",
+  "module": "EWM",
+  "slug": "outbound-delivery-process-in-ewm-end-to-end",
+  "title": "Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA",
+  "date": "2026-12-15"
  }
 ]

@@ -470,3 +470,11 @@ Folder: `images/blog/source-list-quota-arrangement-configuration-sap-mm/`
 - [ ] 03: MEQ1 quota arrangement screen with quotas 70 and 30 and max quantity columns
 - [ ] 04: SPRO path Define Quota Arrangement Usage showing processes selected
 - [ ] 05: ME57 result list showing PRs with automatically assigned sources
+
+## Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA
+Folder: `images/blog/outbound-delivery-process-in-ewm-end-to-end/`
+- [ ] 01: VL01N: outbound delivery created from a sales order, showing the overview and status.
+- [ ] 02: /SCWM/PRDO: ODO item overview and status tab for the same delivery.
+- [ ] 03: /SCWM/WAVE: a released wave with its assigned delivery items.
+- [ ] 04: /SCWM/MON: warehouse orders and tasks created by stock removal.
+- [ ] 05: SMQ1 or SMQ2: a queue entry in error for a delivery that was not distributed.
