@@ -1,0 +1,9 @@
+/* Course detail page (/course/*): builds on the batch landing page styles. */
+.cp-offers { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .85rem; }
+.cp-offers li { display: grid; grid-template-columns: 2rem 1fr; gap: .6rem; align-items: start; }
+.cp-offers span { font-size: 1.4rem; line-height: 1.2; }
+.cp-offers b { display: block; color: #fff; font: 700 1rem var(--head); }
+.cp-offers p { margin: .2rem 0 0; font-size: .88rem; color: var(--ink-2); line-height: 1.5; }
+.cp-also { margin: 1rem 0 .5rem; font: 700 .95rem var(--head); color: #fff; }
+.cp-err { margin: 0; color: #fca5a5; font-weight: 600; font-size: .9rem; }
+.cp .bp-ctas { display: flex; flex-wrap: wrap; gap: .6rem; }

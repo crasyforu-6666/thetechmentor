@@ -19,7 +19,7 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
   return (
     <article className="course" id={c.id} data-format={c.format} hidden={hidden}>
       <div className="course-thumb">
-        <img src={c.image} alt={c.name} loading="lazy" width={1200} height={630} />
+        <a href={c.pageHref} aria-label={c.name}><img src={c.image} alt={c.name} loading="lazy" width={1200} height={630} /></a>
         <span className={`tag ${c.format === "live" ? "tag-live" : "tag-self"}`}>{c.formatTag}</span>
         {c.badge && <span className="tag tag-hot">{c.badge}</span>}
       </div>
@@ -28,7 +28,7 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
           <img src={brand.logo} alt="" width={18} height={18} /> {catalog.providerPrefix}
           {c.formatLabel}
         </p>
-        <h3>{c.name}</h3>
+        <h3><a href={c.pageHref}>{c.name}</a></h3>
         <p className="skills">
           <b>{catalog.skillsLabel}</b> {c.skills}
         </p>
@@ -43,7 +43,7 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
           <span className="emi">{c.priceNote}</span>
         </div>
         <div className="actions">
-          <a className="btn btn-primary" href={c.enrollHref} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-primary" href={c.enrollHref}>
             {catalog.enrollLabel}
           </a>
           <AdvisorLink href={catalog.advisorHref} className="btn btn-ghost" course={c.short} format={c.formatLabel}>

@@ -232,20 +232,24 @@ export type Course = {
   feat: string;
   price: string;
   priceNote: string;
+  amount: number;
+  /** Shareable course detail page, e.g. /course/sap-mm-live */
+  slug: string;
+  pageHref: string;
   enrollHref: string;
 };
 
 const formatDetails = {
   recorded: {
     tag: "Recorded",
-    meta: (m: Module) => [m.hours, "Lifetime access", "Certificate"],
-    feat: "Configuration workbook · T-code cheat sheets · 24/7 access",
+    meta: (m: Module) => ["SAP standard classes", m.hours, "Self-paced"],
+    feat: "Recorded SAP standard classes · watch anytime, any device",
     priceNote: "one-time",
   },
   live: {
     tag: "Live · Weekday & Weekend",
-    meta: () => ["Weekday & weekend batches", "6-month S/4HANA server", "EMI available"],
-    feat: "24-hr recordings · Capstone project · Resume & LinkedIn review · Mock interviews",
+    meta: () => ["Weekday & weekend batches", "3-month S/4HANA server", "EMI available"],
+    feat: "Standard classes · Project classes · Integrated AI classes · Class recordings",
     priceNote: "EMI available",
   },
 };
@@ -255,6 +259,9 @@ function buildCourses(format: CourseFormat): Course[] {
   const label = formatLabels[format];
   return modules.map((m) => ({
     id: `${m.key}-${format}`,
+    slug: `sap-${m.key}-${format}`,
+    pageHref: `/course/sap-${m.key}-${format}`,
+    amount: priceFor(m.short, label) ?? 0,
     format,
     cats: m.cats,
     tags: `${m.tags} ${format}`,
@@ -269,7 +276,7 @@ function buildCourses(format: CourseFormat): Course[] {
     feat: d.feat,
     price: inr(priceFor(m.short, label) ?? 0),
     priceNote: d.priceNote,
-    enrollHref: whatsappLink(`I want to enroll in ${m.name} — ${label}`),
+    enrollHref: `/course/sap-${m.key}-${format}`,
   }));
 }
 
@@ -390,7 +397,7 @@ export const formats = {
       title: "Recorded Sessions",
       price: "Starting at ₹4,999",
       split: "₹4,999 core modules | ₹6,999 EWM, TM & Logistics",
-      points: ["35–45+ hours of HD recorded classes", "Configuration workbook & T-code cheat sheets", "Lifetime access — learn at your pace", "Certificate of completion", "24/7 access, any device"],
+      points: ["SAP standard classes, recorded in HD (35–45+ hours)", "Self-paced — watch anytime, any device"],
       cta: { label: "Browse recorded courses", href: "#recorded", jump: "recorded" },
       featured: false,
       ribbon: "",
@@ -399,7 +406,7 @@ export const formats = {
       title: "Live Mentored Sessions",
       price: "Starting at ₹29,999",
       split: "₹29,999 MM, ABAP | ₹34,999 SD, FICO, BASIS, EWM, TM & Logistics",
-      points: ["Live classes in weekday or weekend batches + recordings within 24 hours", "6 months S/4HANA practice server access", "Capstone implementation project", "Resume & LinkedIn review + mock interviews", "EMI available"],
+      points: ["Live classes in weekday or weekend batches + recordings within 24 hours", "SAP standard classes + project classes", "Integrated AI classes", "3 months S/4HANA practice server access", "Resume & LinkedIn review + mock interviews", "EMI available"],
       cta: { label: "See live batches", href: "#live", jump: "live" },
       featured: true,
       ribbon: "Most popular",
@@ -691,7 +698,7 @@ export const batchPages = {
   includesTitle: "Every live batch includes",
   includes: [
     "Live instructor-led classes + recordings within 24 hours",
-    "6 months of 24/7 S/4HANA practice server access",
+    "3 months of 24/7 S/4HANA practice server access",
     "Real project scenarios and a capstone project",
     "Resume & LinkedIn review + mock interviews",
     "Placement support (we support you — we don't promise jobs)",
@@ -710,6 +717,58 @@ export const batchPages = {
     fico: ["Enterprise structure: company code, controlling area, chart of accounts", "Universal Journal (ACDOCA) & General Ledger", "Accounts payable & accounts receivable", "Asset accounting", "Cost center & profit center accounting", "Integration with MM/SD + month-end close scenarios"],
     sd: ["SD organisational structure & master data", "Order-to-Cash: inquiry, quotation, sales order, delivery, billing", "Pricing procedure & condition technique", "Credit management & output determination", "Revenue account determination (VKOA) & FI integration", "Real project scenarios + capstone"],
   } as Record<string, string[]>,
+};
+
+/* ---------- Course detail pages: /course/sap-<module>-<live|recorded> (shareable, with Buy now) ---------- */
+export const coursePages = {
+  backLabel: "← All courses",
+  eyebrow: { live: "Live mentored course · Online", recorded: "Recorded course · Self-paced" },
+  durationLabel: "Duration",
+  timingLabel: "Class timing",
+  modeLabel: "Mode",
+  feeLabel: "Course fee",
+  live: {
+    duration: "About 2.5 months",
+    mode: "Live online (Mon–Fri)",
+    timingFallback: "Morning & evening batches — confirm your slot on WhatsApp",
+    offeringsTitle: "What you get",
+    offerings: [
+      { icon: "📘", title: "SAP standard classes", text: "45+ hours of live instructor-led classes covering the full standard SAP module, step by step on the system." },
+      { icon: "🏗️", title: "Project classes", text: "10+ hours of real end-to-end implementation project work: business scenarios, configuration, testing and documentation." },
+      { icon: "🖥️", title: "3 months S/4HANA server", text: "24/7 access to an SAP S/4HANA practice server for 3 months, so you practise every class yourself." },
+      { icon: "🤖", title: "Integrated AI classes", text: "5+ hours on AI in SAP: SAP Joule, and using AI tools for configuration notes, test scripts and interview preparation." },
+    ],
+    alsoTitle: "Also included",
+    also: ["Recording of every live class within 24 hours", "Resume & LinkedIn review + mock interviews", "Certificate of completion"],
+  },
+  recorded: {
+    mode: "Recorded videos",
+    timing: "Anytime — self-paced",
+    offeringsTitle: "What you get",
+    offeringTitle: "SAP standard classes (recorded)",
+    offeringText: (hours: string) => `${hours} of recorded SAP standard classes covering the full module, step by step. Watch at your own pace.`,
+  },
+  learnTitle: "What you'll learn",
+  buyTitle: "Buy this course",
+  buyNote: "Pay securely with UPI, card, net banking or wallet via Razorpay.",
+  nameLabel: "Full name",
+  emailLabel: "Email",
+  phoneLabel: "WhatsApp number",
+  buyButton: (price: string) => `Buy now · ${price}`,
+  opening: "Opening secure payment…",
+  payFailed: "Payment didn't go through. No money was taken — please try again.",
+  afterPay: {
+    live: "After payment you'll be taken to WhatsApp to get your class link and recording link.",
+    recorded: "After payment you'll be taken to WhatsApp to get your recording link.",
+  },
+  askCta: "Have a question? Ask on WhatsApp",
+  askText: (name: string) => `Hi, I have a question about the ${name} course.`,
+  shareLabel: "Share course",
+  copied: "Link copied!",
+  shareText: (name: string) => `Check out the ${name} course at theTechMentor`,
+  waAfterPay: (course: string, format: "live" | "recorded", pid: string, name: string, amount: number) =>
+    `Hi Anshuman, I have paid ₹${amount.toLocaleString("en-IN")} for ${course} (${format === "live" ? "Live Mentored" : "Recorded"}). Payment ID: ${pid}. Name: ${name}. ` +
+    (format === "live" ? "Please share the class link and recording link." : "Please share the recording link."),
 };
 
 /* ---------- 404 page ---------- */

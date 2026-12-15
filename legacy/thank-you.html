@@ -53,9 +53,24 @@
       if (amount) document.getElementById("ty-amount").textContent = "₹" + Number(amount).toLocaleString("en-IN");
       if (pid) document.getElementById("ty-pid").textContent = pid;
       var num = (window.TTM_CONFIG && window.TTM_CONFIG.WHATSAPP_NUMBER) || "917848942021";
+      var fmt = p.get("format") || "";
+      var wa = p.get("wa") || "";
       var msg = "Hi Anshuman, I just enrolled" + (program ? " in " + program : "") +
-        (pid ? ". Payment ID: " + pid : "") + ". Please share my course access.";
-      document.getElementById("ty-wa").href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+        (pid ? ". Payment ID: " + pid : "") +
+        (fmt === "live" ? ". Please share the class link and recording link." : fmt === "recorded" ? ". Please share the recording link." : ". Please share my course access.");
+      // Only our own WhatsApp number is allowed as the next step.
+      var href = wa.indexOf("https://wa.me/" + num + "?") === 0 ? wa : "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+      var btn = document.getElementById("ty-wa");
+      btn.href = href;
+      if (fmt === "live") btn.textContent = "Get class link & recording link on WhatsApp";
+      if (fmt === "recorded") btn.textContent = "Get recording link on WhatsApp";
+      if (fmt) {
+        var steps = document.querySelector(".steps");
+        if (steps) steps.innerHTML = fmt === "live"
+          ? "<li><strong>WhatsApp opens automatically</strong> with your Payment ID filled in. Just tap send.</li><li>We confirm your payment and share your <strong>class link and recording link</strong> (Mon–Sat, 10 AM – 7 PM IST).</li><li>You'll also get your 3-month S/4HANA server details and the class schedule.</li>"
+          : "<li><strong>WhatsApp opens automatically</strong> with your Payment ID filled in. Just tap send.</li><li>We confirm your payment and share your <strong>recording link</strong> (Mon–Sat, 10 AM – 7 PM IST).</li>";
+        if (pid) setTimeout(function () { window.location.href = href; }, 2500);
+      }
     })();
   </script>
 </body>

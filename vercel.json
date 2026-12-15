@@ -80,6 +80,10 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/course/:slug",
+      "destination": "/course/:slug.html"
+    },
+    {
       "source": "/batch/:slug",
       "destination": "/batch/:slug.html"
     },
