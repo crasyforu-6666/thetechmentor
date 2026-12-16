@@ -1,0 +1,114 @@
+{
+ "seo_title": "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM",
+ "h1": "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step",
+ "meta_description": "Learn inbound logistics in S/4HANA from purchase order to goods receipt in EWM: T-codes, document flow, errors and interview questions. Read the walkthrough.",
+ "slug": "inbound-logistics-s4hana-po-to-goods-receipt-ewm",
+ "category": "Tutorial",
+ "module": "EWM",
+ "level": "Intermediate",
+ "badge": "SAP EWM TUTORIAL",
+ "excerpt": "Follow one purchase order from ME21N to goods receipt in embedded EWM. See which document is created where, who owns each step, and where the process breaks.",
+ "intro_html": "<p>Most learners study the purchase order in MM and the warehouse task in EWM as two separate subjects. In a real project, the trouble starts in the gap between them. The PO exists, the truck is at the gate, and nobody can say why the inbound delivery is missing in the warehouse. This article closes that gap.</p><p>We trace <strong>inbound logistics in S/4HANA</strong> as one chain: purchase order, vendor confirmation, inbound delivery, EWM warehouse request, unloading, putaway task and goods receipt posting. For each hop you will see who owns the document, which transaction to use, which table holds the data and what usually goes wrong. The examples assume embedded EWM, with differences for decentralized EWM flagged where they matter. If you want a deeper look at the EWM-only half, the companion piece <a href=\"inbound-delivery-process-in-ewm-end-to-end.html\">inbound delivery process in EWM end to end</a> goes further into warehouse-side detail.</p>",
+ "sections": [
+  {
+   "heading": "The inbound chain at a glance: who owns what",
+   "html": "<p>The first thing to fix in your head is ownership. Procurement documents belong to MM. Delivery and warehouse documents belong to EWM. Stock value belongs to MM and FI. The goods receipt is the event where the three meet, which is why it is the most examined topic in interviews.</p><table><thead><tr><th>Step</th><th>Document</th><th>Owner</th><th>Key T-code / table</th></tr></thead><tbody><tr><td>1</td><td>Purchase order</td><td>MM</td><td><code>ME21N</code>, tables <code>EKKO</code>, <code>EKPO</code>, <code>EKET</code></td></tr><tr><td>2</td><td>Vendor confirmation / ASN</td><td>MM</td><td><code>ME22N</code> Confirmations tab, table <code>EKES</code></td></tr><tr><td>3</td><td>Inbound delivery (ERP)</td><td>Delivery processing</td><td><code>VL31N</code>, tables <code>LIKP</code>, <code>LIPS</code></td></tr><tr><td>4</td><td>Inbound delivery (EWM)</td><td>EWM</td><td><code>/SCWM/PRDI</code></td></tr><tr><td>5</td><td>Warehouse task and order</td><td>EWM</td><td><code>/SCWM/TODLV_I</code>, <code>/SCWM/TO_CONF</code></td></tr><tr><td>6</td><td>Goods receipt material document</td><td>MM / FI</td><td><code>MB03</code>, tables <code>MKPF</code>, <code>MSEG</code></td></tr></tbody></table><p>Notice that the PO never talks to the warehouse directly. The inbound delivery is the carrier of information. If the PO has no delivery, EWM has nothing to work with, and the warehouse team will see an empty monitor.</p><aside class=\"note\"><strong>ECC vs S/4HANA:</strong> in ECC, the warehouse was usually WM (transfer orders, <code>LT0x</code>) or a separate SCM-EWM system. In S/4HANA you can run embedded EWM on the same client, so the delivery is not sent to another system. It still travels through the delivery interface logic, which is why qRFC queues still matter.</aside>"
+  },
+  {
+   "heading": "Step 1: Create the PO with the right settings for EWM",
+   "html": "<p>A PO that will feed an EWM warehouse needs a few attributes set correctly. Details of the PO cycle itself are in <a href=\"configure-purchase-order-cycle-s4hana.html\">how to configure a complete purchase order cycle</a>. Here we focus only on what affects the warehouse.</p><ol><li>Create the PO with <code>ME21N</code>. Use a plant and a storage location that is assigned to an EWM warehouse number.</li><li>Check that the material has the right views. Warehouse data in the product master (the EWM side) is created automatically or through the product distribution, depending on setup. See <a href=\"material-master-views-s4hana-field-by-field-guide.html\">the material master views guide</a> for what the Plant and Storage views need.</li><li>On the item, open the <strong>Confirmations</strong> tab and set a confirmation control key. This key decides whether the vendor may send an inbound delivery notification (ASN) and whether it is expected.</li><li>Save and release the PO if a release strategy applies. An unreleased PO cannot be used to create a delivery.</li></ol><p>Sample values used through this article: PO <code>4500001234</code>, item 10, material <code>RM-STEEL-01</code>, quantity 500 KG, plant <code>1010</code>, storage location <code>0001</code>, EWM warehouse <code>1010</code>.</p><aside class=\"tip\">Keep the plant, storage location and EWM warehouse number in a one-line cheat sheet for your project. Half of all inbound issues in a sandbox come from a storage location that is not assigned to the warehouse.</aside>"
+  },
+  {
+   "heading": "Step 2: Vendor confirmation and creating the inbound delivery",
+   "html": "<p>There are three common ways an inbound delivery appears. The route you choose is a business decision, and you must know all three.</p><table><thead><tr><th>Method</th><th>How</th><th>When used</th></tr></thead><tbody><tr><td>Manual from PO</td><td><code>VL31N</code> (create inbound delivery notification) or <code>VL34</code> collective processing</td><td>Small plants, training sandboxes</td></tr><tr><td>Vendor ASN via EDI / IDoc</td><td>Vendor sends the notification, the system creates the delivery</td><td>Large suppliers, automotive and FMCG</td></tr><tr><td>Via Ariba / Business Network</td><td>Vendor creates an ASN in the portal</td><td>Cloud-connected procurement</td></tr></tbody></table><p>For the manual route, run <code>VL31N</code>, enter the vendor and the PO number, then the system proposes the open items. Adjust the quantity, enter the vendor delivery note number in the External ID field, and save. The system issues a delivery number such as <code>180000045</code> in <code>LIKP</code>.</p><p>The PO history now shows the inbound delivery as an expected receipt. The schedule line in <code>EKET</code> is not reduced yet. It only reduces when goods receipt is posted.</p><aside class=\"warning\"><strong>Common mistake:</strong> trying to post goods receipt with <code>MIGO</code> against the PO for an EWM-managed storage location. In a warehouse-managed location the goods receipt must come from the warehouse process, not from a direct MIGO. Allowing both leads to stock differences between MM and EWM.</aside>"
+  },
+  {
+   "heading": "Step 3: How the delivery reaches EWM and what you see there",
+   "html": "<p>After saving the inbound delivery, the system creates the corresponding EWM document, called the <strong>inbound delivery</strong> in EWM with document type <code>INB</code> and item type <code>IDLV</code> in the standard setup. These are standard delivery-processing objects stored in the <code>/SCDL/</code> tables, so you read them through the EWM transaction, not through SE16 on LIKP.</p><ol><li>Open <code>/SCWM/PRDI</code> (Maintain Inbound Delivery) and search by the ERP delivery number or the PO reference.</li><li>Check the header status. After creation you should see goods receipt status <em>Not started</em> and putaway status <em>Not started</em>.</li><li>Open the item and confirm product, quantity, unit of measure and the staging area or door proposal.</li><li>Use the warehouse monitor <code>/SCWM/MON</code> and the node Inbound &gt; Inbound Delivery to see all deliveries for the warehouse at once.</li></ol><p>If the delivery is not visible, do not start from EWM configuration. Look at the queues first: <code>SMQ1</code> for outbound qRFC and <code>SMQ2</code> for inbound qRFC. A stuck queue with a status such as SYSFAIL tells you the delivery was created in ERP but not accepted in EWM. Application logs through <code>SLG1</code> give the reason.</p><aside class=\"tip\">Always search EWM by the ERP reference document rather than the EWM document number. Users know the PO and the vendor delivery note, not the internal numbers.</aside><p>For the decision between a same-client and a separate-system setup, see <a href=\"s4hana-2026-embedded-ewm-vs-decentral-ewm-matrix.html\">embedded vs decentralized EWM</a>. In decentralized EWM the flow is the same, but the distribution travels over a system-to-system connection and failures can sit in either system.</p>"
+  },
+  {
+   "heading": "Step 4: Unloading, putaway and the goods receipt posting",
+   "html": "<p>Now the physical work begins. The sequence below is the standard process; your warehouse process type may add steps like quality inspection or deconsolidation. The meaning of process types is explained in <a href=\"sap-ewm-warehouse-process-types.html\">warehouse process types in EWM</a>.</p><ol><li><strong>Check-in and unloading.</strong> If you use yard management, the truck is checked in and moved to a door first. See <a href=\"sap-ewm-yard-management-tu-dock-door-check-in-guide.html\">yard management with TU and dock door</a>. Without yard management, the delivery is simply assigned to a door or staging area.</li><li><strong>Create the warehouse task.</strong> From <code>/SCWM/PRDI</code> use the Warehouse Task function, or run <code>/SCWM/TODLV_I</code>. The putaway strategy decides the destination bin. Details are in <a href=\"sap-ewm-storage-type-search-sequences-putaway-strategies.html\">storage type search sequences and putaway strategies</a>.</li><li><strong>Confirm the warehouse task.</strong> Use <code>/SCWM/TO_CONF</code> or the RF framework on the handheld. Stock moves from the door or staging bin to the final bin.</li><li><strong>Post goods receipt.</strong> In <code>/SCWM/PRDI</code> choose Post Goods Receipt. The system sends the posting to ERP, which creates a material document with movement type <code>101</code>.</li><li><strong>Verify in MM.</strong> Open <code>MB03</code> and check the document, or look at the PO history in <code>ME23N</code>. The delivered quantity of the PO item is now 500 KG.</li></ol><p>The goods receipt is a business event with three results: the EWM stock becomes available (or quality stock, depending on the setup), the ERP stock increases and valuation is posted, and the PO schedule line is reduced. Accounting follows the account determination described in the <a href=\"sap-mm-obyc-account-determination-s4hana-masterclass.html\">OBYC masterclass</a>: debit stock account (BSX), credit GR/IR clearing (WRX).</p><aside class=\"note\">In some setups putaway happens before GR (putaway then GR) and in others GR is posted at the door, then putaway follows. The standard process posts GR once the unloading is confirmed, not after the final bin is reached. Check your process configuration before telling users which sequence applies.</aside>"
+  },
+  {
+   "heading": "Worked example: 500 KG of steel from PO to bin",
+   "html": "<p>Here is the whole trace with values, which you can reproduce in a sandbox.</p><table><thead><tr><th>Event</th><th>Transaction</th><th>Result</th></tr></thead><tbody><tr><td>PO created</td><td><code>ME21N</code></td><td>PO <code>4500001234</code>, 500 KG, open</td></tr><tr><td>Inbound delivery created</td><td><code>VL31N</code></td><td>Delivery <code>180000045</code>, 500 KG expected</td></tr><tr><td>Delivery visible in EWM</td><td><code>/SCWM/PRDI</code></td><td>Status: GR not started</td></tr><tr><td>Truck unloaded, 500 KG counted</td><td>Door / RF</td><td>Stock at door bin</td></tr><tr><td>Warehouse task created and confirmed</td><td><code>/SCWM/TODLV_I</code>, <code>/SCWM/TO_CONF</code></td><td>Stock in bin <code>RM-01-03</code></td></tr><tr><td>GR posted</td><td><code>/SCWM/PRDI</code></td><td>Material doc <code>5000000789</code>, movement type 101</td></tr><tr><td>PO check</td><td><code>ME23N</code></td><td>Delivered 500 KG, GR/IR balance posted</td></tr></tbody></table><p>Now try a short delivery: the truck only brings 480 KG. Change the quantity in the EWM inbound delivery to 480 before the GR. The ERP delivery is updated, the PO item stays open for 20 KG, and the next delivery can complete it. If you receive more than the tolerance allows, the posting fails, which is covered in the next section.</p><aside class=\"interview\">A classic scenario question: <em>\"The vendor delivered 520 KG against a PO of 500 KG. What happens?\"</em> Answer with the over-delivery tolerance on the PO item (Delivery Completed and Overdelivery Tolerance fields), the effect on the inbound delivery quantity, and who decides: buyer, warehouse or quality.</aside>"
+  },
+  {
+   "heading": "Common errors and troubleshooting",
+   "html": "<p>These are the problems we see most often when learners practise the flow. Exact message wording differs by release and language, so use the symptom to find the cause.</p><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td><code>VL31N</code> finds no open PO items</td><td>PO not released, no confirmation control key, or item already fully delivered</td><td>Check <code>ME23N</code> release status and the Confirmations tab; check the delivered quantity</td></tr><tr><td>Delivery exists in ERP but not in <code>/SCWM/PRDI</code></td><td>qRFC queue stuck or warehouse number mapping missing</td><td>Check <code>SMQ1</code> and <code>SMQ2</code>, then <code>SLG1</code>; restart the queue after fixing the cause</td></tr><tr><td>Delivery in EWM is blocked or has errors</td><td>Product not maintained for the warehouse, or no valid partner or location</td><td>Check the status and message log in <code>/SCWM/PRDI</code>; extend the product to the warehouse</td></tr><tr><td>Warehouse task cannot find a bin</td><td>No matching storage type search sequence, or bins full</td><td>Check the putaway control indicator in the product warehouse data and the search sequence</td></tr><tr><td>GR posting fails in ERP</td><td>Posting period closed, or account determination missing</td><td>Open the period (<code>OB52</code>); fix OBYC for BSX and WRX</td></tr><tr><td>MM stock and EWM stock differ</td><td>A direct MIGO movement bypassed the warehouse, or a message was lost</td><td>Run the stock reconciliation reports for the warehouse and correct the posting</td></tr></tbody></table><aside class=\"warning\">Never delete a queue entry just to clear the monitor. You risk a delivery that exists on one side only. Fix the root cause and let the system process the entry again.</aside><p>A good debugging order is: PO status, then ERP delivery, then queue, then EWM delivery, then task, then material document. Following the document flow keeps you from guessing."
+  },
+  {
+   "heading": "Interview questions on this topic",
+   "html": "<p>Interviewers for EWM roles in Indian IT services and captive centres tend to test whether you can narrate the process, not just recite T-codes. Prepare these:</p><ul><li>Walk me through PO to goods receipt with EWM. Which documents are created and in which system?</li><li>What is the difference between an inbound delivery notification and an inbound delivery?</li><li>Why can you not use MIGO for an EWM-managed storage location?</li><li>A delivery is in ERP but not in EWM. How do you analyse it?</li><li>Where is GR posted, and which movement type is used?</li><li>How does decentralized EWM change the flow?</li></ul><p>For a wider list, see the <a href=\"top-25-sap-ewm-interview-questions-2026.html\">top 25 SAP EWM interview questions</a> and the <a href=\"top-30-sap-mm-interview-questions-2026.html\">top 30 SAP MM interview questions</a>. If you want to place this process in the bigger picture, read <a href=\"end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html\">end-to-end SAP logistics: MM, SD, EWM and TM</a>.</p><aside class=\"interview\">Do not answer with a list of T-codes only. Say who creates each document, what status it carries and what the next trigger is. That structure shows project experience even if you practised on a sandbox.</aside>"
+  }
+ ],
+ "key_takeaways": [
+  "Inbound logistics in S/4HANA is a chain of PO, inbound delivery, EWM delivery, warehouse task and GR, and the inbound delivery is the link between MM and EWM.",
+  "The PO must be released and carry a confirmation control key, and its storage location must be assigned to an EWM warehouse number.",
+  "Use /SCWM/PRDI to follow the EWM delivery, and check SMQ1, SMQ2 and SLG1 when a delivery does not arrive.",
+  "GR for an EWM-managed location is posted from the warehouse process and creates movement type 101 in MM; do not bypass it with MIGO.",
+  "Debug in document order: PO, ERP delivery, queue, EWM delivery, warehouse task, material document."
+ ],
+ "faqs": [
+  {
+   "question": "What is an SAP S/4 inbound delivery?",
+   "answer": "An inbound delivery is the document that represents goods a vendor is sending to your plant against a purchase order. It is created in delivery processing (for example with VL31N) and, with EWM, it is replicated as an EWM inbound delivery that the warehouse uses for unloading, putaway and goods receipt."
+  },
+  {
+   "question": "What is inbound logistics in the supply chain?",
+   "answer": "It covers everything involved in bringing materials from suppliers into your business: sourcing, ordering, transport, receiving, inspection and storage. In SAP, this maps to purchasing in MM, transport planning in TM, and receiving and putaway in EWM."
+  },
+  {
+   "question": "How is inbound freight handled in SAP?",
+   "answer": "For simple cases, freight costs sit in the PO as delivery costs (planned or unplanned conditions). For managed transport, SAP TM builds freight orders from the inbound delivery, and the freight settlement posts the carrier cost. The right option depends on whether you plan and tender transports yourself."
+  },
+  {
+   "question": "What does inbound logistics support involve in an SAP project?",
+   "answer": "Support teams monitor stuck deliveries, qRFC queues, goods receipt errors, and stock differences between MM and EWM. They also handle master data issues, such as products missing in the warehouse, and user queries during unloading and putaway."
+  },
+  {
+   "question": "What is the salary of an inbound logistics specialist in India?",
+   "answer": "Operational inbound logistics roles generally pay modestly, often in the range of a few LPA at entry level, and the figure depends on the employer and city. SAP EWM or MM consultants usually earn more because of the system skills, but pay varies widely by experience, so check current listings. See the <a href=\"sap-mm-vs-ewm-career-guide.html\">MM vs EWM career guide</a> for context."
+  },
+  {
+   "question": "Can I post goods receipt with MIGO in an EWM-managed location?",
+   "answer": "No. For a storage location managed by EWM, the goods receipt must come from the warehouse process so that EWM and MM stock stay aligned. Posting directly with MIGO would create a difference between the two stock records."
+  },
+  {
+   "question": "Why is my inbound delivery not showing in EWM?",
+   "answer": "The usual causes are a stuck qRFC queue, a missing warehouse number or storage location assignment, or a product not extended to the warehouse. Check SMQ1 and SMQ2 first, then the application log in SLG1."
+  }
+ ],
+ "process_flow": [
+  {
+   "title": "Create PO (ME21N)",
+   "detail": "Buyer creates and releases the PO with a confirmation control key."
+  },
+  {
+   "title": "Create inbound delivery (VL31N)",
+   "detail": "ASN or manual entry creates the ERP delivery referencing the PO."
+  },
+  {
+   "title": "EWM delivery (/SCWM/PRDI)",
+   "detail": "The delivery is replicated to EWM and appears with GR not started."
+  },
+  {
+   "title": "Unload and putaway",
+   "detail": "Warehouse tasks move stock from door to bin (/SCWM/TO_CONF)."
+  },
+  {
+   "title": "Post goods receipt",
+   "detail": "GR posts movement type 101, updating stock, PO history and accounting."
+  }
+ ],
+ "screenshot_ideas": [
+  "ME22N PO item with the Confirmations tab and confirmation control key visible",
+  "VL31N inbound delivery creation screen with PO reference and vendor delivery note",
+  "/SCWM/PRDI inbound delivery header showing GR and putaway statuses",
+  "/SCWM/MON monitor with the Inbound Delivery node expanded",
+  "MB03 material document with movement type 101 for the PO item"
+ ],
+ "word_count": 1969,
+ "published": "2026-12-12"
+}

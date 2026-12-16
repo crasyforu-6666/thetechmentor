@@ -13,6 +13,7 @@ const ENTRIES = [
   "refund.html",
   "thank-you.html",
   "robots.txt",
+  "ads.txt",
   "sitemap.xml",
   "site.css",
   "page.css",

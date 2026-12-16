@@ -854,5 +854,101 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-04",
     excerpt: "Master the core mechanics of fiscal year variants, posting periods, and period opening in SAP FI with this comprehensive S/4HANA configuration guide.",
     imageUrl: "https://youronementor.com/blog/covers/fiscal-year-variants-posting-periods-sap-fi.svg"
+  },
+  {
+    id: "post_1796493996682",
+    title: "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
+    slug: "inbound-delivery-process-in-ewm-end-to-end",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 05, 2026",
+    isoDate: "2026-12-05",
+    excerpt: "Master the complete inbound delivery process in ewm end to end, from purchase order creation and ERP delivery replication to EWM yard check-in, goods receipt, and final bin putaway.",
+    imageUrl: "https://youronementor.com/blog/covers/inbound-delivery-process-in-ewm-end-to-end.svg"
+  },
+  {
+    id: "post_1796717867128",
+    title: "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
+    slug: "building-odata-services-segw-cds",
+    category: "Tutorial",
+    badge: "SAP ABAP ODATA TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 08, 2026",
+    isoDate: "2026-12-08",
+    excerpt: "Build an OData service two ways, with the SEGW Service Builder and with CDS views, then register, test and debug it. Includes code, T-codes, errors and interview angles.",
+    imageUrl: "https://youronementor.com/blog/covers/building-odata-services-segw-cds.svg"
+  },
+  {
+    id: "post_1796795648374",
+    title: "Mastering Billing Types and Copy Control in SAP S/4HANA SD",
+    slug: "billing-types-copy-control-sap-sd-guide",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 09, 2026",
+    isoDate: "2026-12-09",
+    excerpt: "Master SAP SD billing types and copy control rules. Learn how data flows from sales and delivery documents to accounting in S/4HANA.",
+    imageUrl: "https://youronementor.com/blog/covers/billing-types-copy-control-sap-sd-guide.svg"
+  },
+  {
+    id: "post_1796895989103",
+    title: "HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants",
+    slug: "hana-backup-and-recovery-strategies",
+    category: "Tutorial",
+    badge: "SAP HANA BASIS TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 10, 2026",
+    isoDate: "2026-12-10",
+    excerpt: "How SAP HANA data backups, log backups, snapshots and recovery work, how to design a strategy, and what MM and EWM consultants must know before a cutover or system copy.",
+    imageUrl: "https://youronementor.com/blog/covers/hana-backup-and-recovery-strategies.svg"
+  },
+  {
+    id: "post_1796960140882",
+    title: "Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM",
+    slug: "freight-units-and-freight-unit-building-rules-sap-tm",
+    category: "Tutorial",
+    badge: "SAP TM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 11, 2026",
+    isoDate: "2026-12-11",
+    excerpt: "Master freight units and freight unit building rules (FUBR) in SAP S/4HANA Transportation Management with this deep-dive configuration guide.",
+    imageUrl: "https://youronementor.com/blog/covers/freight-units-and-freight-unit-building-rules-sap-tm.svg"
+  },
+  {
+    id: "post_1797074084690",
+    title: "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step",
+    slug: "inbound-logistics-s4hana-po-to-goods-receipt-ewm",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 12, 2026",
+    isoDate: "2026-12-12",
+    excerpt: "Follow one purchase order from ME21N to goods receipt in embedded EWM. See which document is created where, who owns each step, and where the process breaks.",
+    imageUrl: "https://youronementor.com/blog/covers/inbound-logistics-s4hana-po-to-goods-receipt-ewm.svg"
+  },
+  {
+    id: "post_1797270466816",
+    title: "Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide",
+    slug: "source-list-quota-arrangement-configuration-sap-mm",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 14, 2026",
+    isoDate: "2026-12-14",
+    excerpt: "How to control vendor selection with source lists and quota arrangements in SAP MM: configuration, master data, MRP behaviour, errors and interview questions.",
+    imageUrl: "https://youronementor.com/blog/covers/source-list-quota-arrangement-configuration-sap-mm.svg"
+  },
+  {
+    id: "post_1797312004699",
+    title: "Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA",
+    slug: "outbound-delivery-process-in-ewm-end-to-end",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "15 min read",
+    date: "Dec 15, 2026",
+    isoDate: "2026-12-15",
+    excerpt: "Follow the outbound delivery process in EWM end to end: sales order, delivery distribution, waves, picking, packing, loading and PGI, with T-codes and error fixes.",
+    imageUrl: "https://youronementor.com/blog/covers/outbound-delivery-process-in-ewm-end-to-end.svg"
   }
 ];

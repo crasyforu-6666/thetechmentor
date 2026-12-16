@@ -345,6 +345,7 @@ def render(article: dict, related: list, word_count: int, published_iso: str = N
   <script type="application/ld+json">{ld_json}</script>
   <script src="../site-config.js"></script>
   <script src="../tracking.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>
 </head>
 <body class="ai-page" style="--accent:{t['a']};--accent2:{t['b']};--accent-soft:{t['soft']};">
   <div class="reading-progress" id="reading-progress-bar"></div>

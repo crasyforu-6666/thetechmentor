@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { batches, batchPages as t, brand, catalog, contact, inr, mentor, meta, priceFor, whatsappLink } from "@/content/site";
 import BatchTrack from "./BatchTrack";
+import LeadForm from "./LeadForm";
 import "./batch.css";
 
 type Params = { slug: string };
@@ -56,7 +57,7 @@ export default async function BatchPage({ params }: { params: Promise<Params> })
       </header>
 
       <main>
-        <section className="bp-hero wrap">
+        <section className="bp-hero wrap" id="top">
           <div className="bp-copy">
             <p className="eyebrow">{t.eyebrow}</p>
             <h1>{course.name}</h1>
@@ -68,8 +69,8 @@ export default async function BatchPage({ params }: { params: Promise<Params> })
               <div><dt>{t.feeLabel}</dt><dd>{price ? inr(price) : "—"} <small>{t.emiNote}</small></dd></div>
             </dl>
             <p className="bp-seats">🔥 {t.seatsNote}</p>
+            <LeadForm program={`${batch.name} live batch (ad page)`} nextHref={batch.whatsappLink} button={t.demoCta} />
             <div className="bp-ctas">
-              <a className="btn btn-primary bp-cta" href={batch.whatsappLink} target="_blank" rel="noopener noreferrer" data-bp-cta="demo">{t.demoCta}</a>
               <a className="btn btn-ghost" href={askHref} target="_blank" rel="noopener noreferrer" data-bp-cta="ask">{t.askCta}</a>
             </div>
             <p className="bp-note">{t.demoNote}</p>
@@ -104,7 +105,7 @@ export default async function BatchPage({ params }: { params: Promise<Params> })
             <details className="faq" key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
           ))}
           <div className="bp-ctas bp-ctas-end">
-            <a className="btn btn-primary bp-cta" href={batch.whatsappLink} target="_blank" rel="noopener noreferrer" data-bp-cta="demo">{t.demoCta}</a>
+            <a className="btn btn-primary bp-cta" href="#top">{t.demoCta}</a>
           </div>
         </section>
       </main>
@@ -114,7 +115,7 @@ export default async function BatchPage({ params }: { params: Promise<Params> })
       </footer>
 
       <div className="bp-sticky">
-        <a className="btn btn-primary" href={batch.whatsappLink} target="_blank" rel="noopener noreferrer" data-bp-cta="demo">{t.demoCta}</a>
+        <a className="btn btn-primary" href="#top">{t.demoCta}</a>
       </div>
     </div>
   );

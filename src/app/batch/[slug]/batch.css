@@ -44,3 +44,15 @@
   .bp-sticky .btn { width: 100%; text-align: center; }
   .bp-cta { width: 100%; text-align: center; }
 }
+/* lead form */
+.bp-form { margin: 0 0 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.05); display: grid; gap: .7rem; }
+.bp-form-title { margin: 0; font: 700 1rem var(--head); color: #fff; }
+.bp-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.bp-form label { display: grid; gap: .3rem; font-size: .8rem; color: var(--ink-2); font-weight: 600; }
+.bp-form input, .bp-form select { border: 1px solid var(--line); background: rgba(0,0,0,.25); color: #fff; border-radius: 10px; padding: .75rem .85rem; font: 500 1rem var(--body); }
+.bp-form input:focus { outline: 2px solid #a99cff; outline-offset: 1px; }
+.bp-form .bp-cta { justify-self: start; }
+.bp-form-note { margin: 0; font-size: .8rem; color: var(--muted); }
+.bp-form-done p { margin: 0; color: #6ee7b7; font-weight: 600; }
+.bp-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 600px) { .bp-form-row { grid-template-columns: 1fr; } .bp-form .bp-cta { justify-self: stretch; text-align: center; } }

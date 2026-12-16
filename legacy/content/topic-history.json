@@ -313,5 +313,61 @@
   "slug": "fiscal-year-variants-posting-periods-sap-fi",
   "title": "Mastering Fiscal Year Variants, Posting Periods and Period Opening in SAP FI",
   "date": "2026-12-04"
+ },
+ {
+  "topic": "Inbound delivery process in EWM end to end",
+  "module": "EWM",
+  "slug": "inbound-delivery-process-in-ewm-end-to-end",
+  "title": "Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA",
+  "date": "2026-12-05"
+ },
+ {
+  "topic": "Building OData services with SEGW and CDS",
+  "module": "ABAP",
+  "slug": "building-odata-services-segw-cds",
+  "title": "Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide",
+  "date": "2026-12-08"
+ },
+ {
+  "topic": "Billing types and copy control in SAP SD",
+  "module": "SD",
+  "slug": "billing-types-copy-control-sap-sd-guide",
+  "title": "Mastering Billing Types and Copy Control in SAP S/4HANA SD",
+  "date": "2026-12-09"
+ },
+ {
+  "topic": "HANA backup and recovery strategies",
+  "module": "BASIS",
+  "slug": "hana-backup-and-recovery-strategies",
+  "title": "HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants",
+  "date": "2026-12-10"
+ },
+ {
+  "topic": "Freight units and freight unit building rules",
+  "module": "TM",
+  "slug": "freight-units-and-freight-unit-building-rules-sap-tm",
+  "title": "Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM",
+  "date": "2026-12-11"
+ },
+ {
+  "topic": "Inbound logistics in S/4HANA: PO to goods receipt in EWM",
+  "module": "LOG",
+  "slug": "inbound-logistics-s4hana-po-to-goods-receipt-ewm",
+  "title": "Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step",
+  "date": "2026-12-12"
+ },
+ {
+  "topic": "Source list and quota arrangement configuration in SAP MM",
+  "module": "MM",
+  "slug": "source-list-quota-arrangement-configuration-sap-mm",
+  "title": "Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide",
+  "date": "2026-12-14"
+ },
+ {
+  "topic": "Outbound delivery process in EWM end to end",
+  "module": "EWM",
+  "slug": "outbound-delivery-process-in-ewm-end-to-end",
+  "title": "Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA",
+  "date": "2026-12-15"
  }
 ]

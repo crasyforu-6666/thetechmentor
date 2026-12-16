@@ -5,6 +5,11 @@
   "outputDirectory": "out",
   "redirects": [
     {
+      "source": "/review",
+      "destination": "https://search.google.com/local/writereview?placeid=ChIJ8Qa4vDMJGToRj3RE1KBqcNQ",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -75,6 +80,10 @@
       "destination": "/admin.html"
     },
     {
+      "source": "/course/:slug",
+      "destination": "/course/:slug.html"
+    },
+    {
       "source": "/batch/:slug",
       "destination": "/batch/:slug.html"
     },
@@ -89,6 +98,10 @@
     {
       "source": "/mock-interview",
       "destination": "/mock-interview.html"
+    },
+    {
+      "source": "/server",
+      "destination": "/server.html"
     }
   ],
   "headers": [

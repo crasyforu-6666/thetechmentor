@@ -418,3 +418,63 @@ Folder: `images/blog/fiscal-year-variants-posting-periods-sap-fi/`
 - [ ] 02: Transaction code OB52 screen showing interval 1 and interval 2 ranges for posting period opening
 - [ ] 03: Company code assignment screen in transaction OB37
 - [ ] 04: MM-FI integration error message pop-up showing posting period closed for material movement
+
+## Mastering the Inbound Delivery Process in EWM End to End in SAP S/4HANA
+Folder: `images/blog/inbound-delivery-process-in-ewm-end-to-end/`
+- [ ] 01: Transaction /SCWM/PRDI displaying inbound delivery notification details in S/4HANA embedded EWM.
+- [ ] 02: Warehouse monitor (/SCWM/MON) showing inbound delivery items awaiting putaway task creation.
+- [ ] 03: SPRO screen showing Warehouse Process Type configuration for inbound goods receipt.
+
+## Building OData Services with SEGW and CDS in SAP S/4HANA: A Practical Guide
+Folder: `images/blog/building-odata-services-segw-cds/`
+- [ ] 01: SEGW project tree showing Data Model, Entity Set POItemSet and the Service Implementation node
+- [ ] 02: DPC_EXT class with the POITEMSET_GET_ENTITYSET method open in the editor
+- [ ] 03: /IWFND/MAINT_SERVICE Add Service screen with system alias LOCAL and the service selected
+- [ ] 04: /IWFND/GW_CLIENT response showing JSON for POItemSet?$top=5
+- [ ] 05: ADT service binding editor (OData V2 - UI) with the Publish button and entity preview
+
+## Mastering Billing Types and Copy Control in SAP S/4HANA SD
+Folder: `images/blog/billing-types-copy-control-sap-sd-guide/`
+- [ ] 01: SPRO screen showing Billing Type definition under Sales and Distribution > Billing > Billing Documents
+- [ ] 02: Transaction VTFA copy control overview showing Header, Item, and Field levels
+- [ ] 03: Transaction VTFL item level routine settings for quantity check and pricing type
+- [ ] 04: Log analysis screen in VF01 showing copy control error messages
+
+## HANA Backup and Recovery Strategies: A Practical Guide for SAP MM and EWM Consultants
+Folder: `images/blog/hana-backup-and-recovery-strategies/`
+- [ ] 01: SAP HANA Cockpit: Backup Management card showing the backup catalog with full, differential and log backups
+- [ ] 02: SQL console result of SELECT from M_BACKUP_CATALOG showing BACKUP_ID, ENTRY_TYPE_NAME and STATE_NAME
+- [ ] 03: DBACOCKPIT: Backup and recovery overview with job history and status
+- [ ] 04: HANA Cockpit recovery wizard: recovery type selection screen with point-in-time option
+- [ ] 05: global.ini editor showing the [persistence] section with log_backup_timeout_s
+
+## Mastering Freight Units and Freight Unit Building Rules in SAP S/4HANA TM
+Folder: `images/blog/freight-units-and-freight-unit-building-rules-sap-tm/`
+- [ ] 01: SPRO transaction showing Define Freight Unit Building Rule path under Transportation Management
+- [ ] 02: FUBR definition screen highlighting incompatibility profiles and quantity splitting parameters
+- [ ] 03: Freight unit workspace (/SCMTMS/FU) showing stages, source locations, and item hierarchies
+- [ ] 04: Forwarding order document showing created freight units in the document flow tab
+
+## Inbound Logistics in S/4HANA: PO to Goods Receipt in EWM, Step by Step
+Folder: `images/blog/inbound-logistics-s4hana-po-to-goods-receipt-ewm/`
+- [ ] 01: ME22N PO item with the Confirmations tab and confirmation control key visible
+- [ ] 02: VL31N inbound delivery creation screen with PO reference and vendor delivery note
+- [ ] 03: /SCWM/PRDI inbound delivery header showing GR and putaway statuses
+- [ ] 04: /SCWM/MON monitor with the Inbound Delivery node expanded
+- [ ] 05: MB03 material document with movement type 101 for the PO item
+
+## Source List and Quota Arrangement Configuration in SAP MM: Step-by-Step Guide
+Folder: `images/blog/source-list-quota-arrangement-configuration-sap-mm/`
+- [ ] 01: ME01 source list screen for material RM-1001 plant 1000 showing two vendor lines with validity dates and fixed indicator
+- [ ] 02: MM02 MRP 2 view showing Quota arr. usage field and Purchasing view source list indicator
+- [ ] 03: MEQ1 quota arrangement screen with quotas 70 and 30 and max quantity columns
+- [ ] 04: SPRO path Define Quota Arrangement Usage showing processes selected
+- [ ] 05: ME57 result list showing PRs with automatically assigned sources
+
+## Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA
+Folder: `images/blog/outbound-delivery-process-in-ewm-end-to-end/`
+- [ ] 01: VL01N: outbound delivery created from a sales order, showing the overview and status.
+- [ ] 02: /SCWM/PRDO: ODO item overview and status tab for the same delivery.
+- [ ] 03: /SCWM/WAVE: a released wave with its assigned delivery items.
+- [ ] 04: /SCWM/MON: warehouse orders and tasks created by stock removal.
+- [ ] 05: SMQ1 or SMQ2: a queue entry in error for a delivery that was not distributed.

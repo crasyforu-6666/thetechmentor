@@ -76,7 +76,7 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
 
 /* ---------- Razorpay Checkout ---------- */
 type RzpResponse = { razorpay_payment_id: string; razorpay_signature: string; razorpay_subscription_id?: string; razorpay_order_id?: string };
-declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open(): void } } }
+declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void; on: (e: string, cb: () => void) => void } } }
 function loadCheckout(): Promise<void> {
   if (window.Razorpay) return Promise.resolve();
   return new Promise((ok, fail) => {
