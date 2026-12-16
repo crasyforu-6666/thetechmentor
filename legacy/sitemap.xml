@@ -21,11 +21,11 @@
   <url><loc>https://youronementor.com/course/sap-tm-recorded</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/course/sap-logistics-live</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/course/sap-logistics-recorded</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://youronementor.com/digital-products</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/digital-products</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
-  <url><loc>https://youronementor.com/privacy.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
-  <url><loc>https://youronementor.com/refund.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
-  <url><loc>https://youronementor.com/terms.html</loc><lastmod>2026-12-06</lastmod><priority>0.2</priority></url>
+  <url><loc>https://youronementor.com/privacy.html</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
+  <url><loc>https://youronementor.com/refund.html</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
+  <url><loc>https://youronementor.com/terms.html</loc><lastmod>2026-12-04</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/blog/abap-managed-database-procedures-amdp-step-by-step.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/abap-on-hana-code-pushdown-examples.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/autonomous-ai-sap-mm-ewm-2026-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
@@ -89,21 +89,22 @@
   <url><loc>https://youronementor.com/blog/sap-tm-organisational-structure-master-data.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-tm-s4hana-embedded-vs-standalone.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/source-list-quota-arrangement-configuration-sap-mm.html</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/switching-from-it-support-to-sap-functional-consulting.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/switching-warehouse-operations-sap-ewm-career.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/top-25-sap-ewm-interview-questions-2026.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/top-30-sap-mm-interview-questions-2026.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/top-5-sap-modules-to-learn-in-2026-for-20-lpa-salary.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/products/discovering-joule-studio</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/iq-ewm-tm-bank</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/iq-fico-abap</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/iq-mm-100</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/iq-sd-o2c</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/notes-basis-security</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/notes-ewm-workbook</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/notes-mm-tcode-obyc</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/notes-p2p-o2c-blueprint</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/resume-ewm-logistics</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/resume-mm-pack</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/resume-role-bundle</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/products/resume-transition-kit</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/discovering-joule-studio</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/iq-ewm-tm-bank</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/iq-fico-abap</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/iq-mm-100</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/iq-sd-o2c</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/notes-basis-security</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/notes-ewm-workbook</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/notes-mm-tcode-obyc</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/notes-p2p-o2c-blueprint</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/resume-ewm-logistics</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/resume-mm-pack</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/resume-role-bundle</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/products/resume-transition-kit</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
 </urlset>

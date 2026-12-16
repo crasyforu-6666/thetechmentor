@@ -950,5 +950,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-15",
     excerpt: "Follow the outbound delivery process in EWM end to end: sales order, delivery distribution, waves, picking, packing, loading and PGI, with T-codes and error fixes.",
     imageUrl: "https://youronementor.com/blog/covers/outbound-delivery-process-in-ewm-end-to-end.svg"
+  },
+  {
+    id: "post_1797424340911",
+    title: "Switching from IT Support to SAP Functional Consulting: A Step-by-Step Blueprint",
+    slug: "switching-from-it-support-to-sap-functional-consulting",
+    category: "Career",
+    badge: "CAREER GUIDE",
+    readTime: "14 min read",
+    date: "Dec 16, 2026",
+    isoDate: "2026-12-16",
+    excerpt: "Moving from L1/L2 support to SAP functional consulting means shifting from fixing tickets to designing processes. A practical plan for MM and EWM learners in India.",
+    imageUrl: "https://youronementor.com/blog/covers/switching-from-it-support-to-sap-functional-consulting.svg"
   }
 ];

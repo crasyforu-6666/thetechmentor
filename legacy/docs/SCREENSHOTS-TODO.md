@@ -478,3 +478,11 @@ Folder: `images/blog/outbound-delivery-process-in-ewm-end-to-end/`
 - [ ] 03: /SCWM/WAVE: a released wave with its assigned delivery items.
 - [ ] 04: /SCWM/MON: warehouse orders and tasks created by stock removal.
 - [ ] 05: SMQ1 or SMQ2: a queue entry in error for a delivery that was not distributed.
+
+## Switching from IT Support to SAP Functional Consulting: A Step-by-Step Blueprint
+Folder: `images/blog/switching-from-it-support-to-sap-functional-consulting/`
+- [ ] 01: SPRO: Materials Management > Purchasing > Purchase Order > Define Document Types, showing the NB entry
+- [ ] 02: SE16N: table T161 display for PO document types
+- [ ] 03: MIRO/MRBR: a blocked invoice and the release screen
+- [ ] 04: SPRO: Logistics Invoice Verification > Invoice Block > Set Tolerance Limits
+- [ ] 05: SE16N: MATDOC or ACDOCA entries after a goods receipt
