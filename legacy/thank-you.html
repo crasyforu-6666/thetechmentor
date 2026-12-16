@@ -68,7 +68,7 @@
         var steps = document.querySelector(".steps");
         if (steps) steps.innerHTML = fmt === "live"
           ? "<li><strong>WhatsApp opens automatically</strong> with your Payment ID filled in. Just tap send.</li><li>We confirm your payment and share your <strong>class link and recording link</strong> (Mon–Sat, 10 AM – 7 PM IST).</li><li>You'll also get your 3-month S/4HANA server details and the class schedule.</li>"
-          : "<li><strong>WhatsApp opens automatically</strong> with your Payment ID filled in. Just tap send.</li><li>We confirm your payment and share your <strong>recording link</strong> (Mon–Sat, 10 AM – 7 PM IST).</li>";
+          : "<li><strong>WhatsApp opens automatically</strong> with your Payment ID filled in. Just tap send.</li><li>We confirm your payment and share your <strong>recording link</strong>" + (/\+ /.test(program) ? " and the access for your add-ons (server / live classes)" : "") + " (Mon–Sat, 10 AM – 7 PM IST).</li>";
         if (pid) setTimeout(function () { window.location.href = href; }, 2500);
       }
     })();

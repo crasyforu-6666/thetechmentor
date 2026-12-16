@@ -767,9 +767,22 @@ export const coursePages = {
   shareLabel: "Share course",
   copied: "Link copied!",
   shareText: (name: string) => `Check out the ${name} course at theTechMentor`,
-  waAfterPay: (course: string, format: "live" | "recorded", pid: string, name: string, amount: number) =>
-    `Hi Anshuman, I have paid ₹${amount.toLocaleString("en-IN")} for ${course} (${format === "live" ? "Live Mentored" : "Recorded"}). Payment ID: ${pid}. Name: ${name}. ` +
-    (format === "live" ? "Please share the class link and recording link." : "Please share the recording link."),
+  /** Optional add-ons shown at checkout on every recorded course. Server options are either/or. */
+  addonsTitle: "Add to your course (optional)",
+  addons: [
+    { id: "server1", group: "server", label: "S/4HANA practice server — 1 month", short: "S/4HANA server (1 month)", price: 900, ask: "server access details" },
+    { id: "server3", group: "server", label: "S/4HANA practice server — 3 months", short: "S/4HANA server (3 months)", price: 1800, ask: "server access details" },
+    { id: "live", group: "live", label: "Real-time live classes", short: "Real-time live classes", price: 3500, ask: "live class link" },
+  ],
+  bundleLabel: "Bundle total",
+  basePriceLabel: "Recorded course",
+  waAfterPay: (course: string, format: "live" | "recorded", pid: string, name: string, amount: number, extras: { short: string; ask: string }[] = []) =>
+    `Hi Anshuman, I have paid ₹${amount.toLocaleString("en-IN")} for ${course} (${format === "live" ? "Live Mentored" : "Recorded"})` +
+    extras.map((x) => ` + ${x.short}`).join("") +
+    `. Payment ID: ${pid}. Name: ${name}. ` +
+    (format === "live"
+      ? "Please share the class link and recording link."
+      : `Please share the recording link${[...new Set(extras.map((x) => x.ask))].map((a) => `, ${a}`).join("")}.`),
 };
 
 /* ---------- 404 page ---------- */
