@@ -95,7 +95,7 @@ export default function Header() {
         <ul className={`nav-links${open ? " open" : ""}`}>
           {nav.links.map((l) => (
             <li key={l.label}>
-              <a href={l.href} onClick={close}>
+              <a href={l.href} onClick={close} {...(l.newTab ? { target: "_blank", rel: "noopener" } : {})}>
                 {l.label}
               </a>
             </li>

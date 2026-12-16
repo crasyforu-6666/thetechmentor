@@ -101,9 +101,9 @@ export const nav = {
     { label: "Digital Products", href: links.digitalProducts },
     { label: "Career paths", href: "#paths" },
     { label: "Blog", href: links.blog },
-    { label: "AI Mock Interview", href: "/mock-interview" },
+    { label: "AI Mock Interview", href: "/mock-interview", newTab: true },
     { label: "Log in", href: "/login" },
-  ],
+  ] as { label: string; href: string; newTab?: boolean }[],
   cta: { label: "Free counselling", href: "#enroll-form" },
 };
 
