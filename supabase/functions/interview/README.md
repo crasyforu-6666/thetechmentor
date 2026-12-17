@@ -19,7 +19,7 @@ which is not exposed through the Data API; the function reaches it over `SUPABAS
    Day / Week pass (one-time Cashfree order, needs only the two Cashfree secrets): `DAY_PASS_INR` (149), `DAY_PASS_INTERVIEWS` (3),
    `DAY_PASS_HOURS` (24), `WEEK_PASS_INR` (299), `WEEK_PASS_INTERVIEWS` (5), `WEEK_PASS_HOURS` (168).
 3. `supabase functions deploy interview --no-verify-jwt` (the function verifies Supabase tokens itself; `/plans`,
-   `/health` and the Razorpay webhook are public).
+   `/health` and the Cashfree webhook are public).
    Live version 1 was deployed through the Supabase API with a two-file bundle: `deno.json` and an `index.ts`
    that imports `handler.ts` from this repo at commit `b07010f` (raw.githubusercontent.com, pinned by full SHA).
    Either way works; a CLI deploy from this folder uploads the local files instead.
