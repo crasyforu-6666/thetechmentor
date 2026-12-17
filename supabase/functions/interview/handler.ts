@@ -4,7 +4,7 @@
 //   GET  /health · GET /modules · GET /plans (public)
 //   GET  /me/plan · POST /sessions · GET /sessions · GET /sessions/{id}
 //   POST /sessions/{id}/start (SSE) · POST /sessions/{id}/answer (SSE) · POST /sessions/{id}/finish · GET /sessions/{id}/scorecard
-//   POST /billing/subscribe · POST /billing/verify · POST /billing/cancel · POST /billing/webhook (Razorpay, signed)
+//   POST /billing/subscribe · POST /billing/verify · POST /billing/cancel · POST /billing/webhook (Cashfree, signed)
 //   POST /billing/pass · POST /billing/pass/verify (one-time Day / Week pass)
 //
 // SSE events: token {text} · question {position, total, text} · probe {text} · state {phase, position, total} · error {message} · done {}
@@ -45,9 +45,8 @@ async function body(req: Request): Promise<Record<string, unknown>> {
 
 /** Path after the function name: /functions/v1/interview/sessions -> /sessions (also accepts an /api/v1 prefix). */
 function route(url: URL): string {
-  let p = url.pathname.replace(/\/+$/, "");
-  const i = p.indexOf("/interview");
-  if (i >= 0) p = p.slice(i + "/interview".length);
+  // Strip the function name, whatever it is deployed as (interview, interview-staging, ...).
+  let p = url.pathname.replace(/\/+$/, "").replace(/^(\/functions\/v1)?\/interview[a-z0-9-]*/, "");
   p = p.replace(/^\/api\/v1/, "");
   return p || "/";
 }
@@ -70,10 +69,10 @@ export async function handle(req: Request): Promise<Response> {
     const user = await currentUser(req);
 
     if (m === "GET" && path === "/me/plan") return json(req, billing.planInfoView(await billing.userPlan(user)));
-    if (m === "POST" && path === "/billing/subscribe") return json(req, await billing.subscribe(user, String((await body(req)).plan ?? "")));
+    if (m === "POST" && path === "/billing/subscribe") return json(req, await (async () => { const b = await body(req); return billing.subscribe(user, String(b.plan ?? ""), b); })());
     if (m === "POST" && path === "/billing/verify") return json(req, await billing.verify(user, await body(req)));
     if (m === "POST" && path === "/billing/cancel") return json(req, await billing.cancel(user));
-    if (m === "POST" && path === "/billing/pass") return json(req, await billing.buyPass(user, String((await body(req)).pass ?? "")));
+    if (m === "POST" && path === "/billing/pass") return json(req, await (async () => { const b = await body(req); return billing.buyPass(user, String(b.pass ?? ""), b); })());
     if (m === "POST" && path === "/billing/pass/verify") return json(req, await billing.verifyPass(user, await body(req)));
 
     if (m === "POST" && path === "/sessions") return json(req, await engine.createSession(user, await body(req)), 201);

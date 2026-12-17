@@ -37,7 +37,7 @@
       <a class="btn btn-outline" href="mailto:info@youronementor.com">Email info@youronementor.com</a>
     </div>
 
-    <p class="muted" style="margin-top:28px">A Razorpay receipt has also been emailed to you. Keep your Payment ID for reference.
+    <p class="muted" style="margin-top:28px">A Cashfree payment receipt has also been emailed to you. Keep your Payment ID for reference.
       As our courses are digital products, all sales are final — see our <a href="refund.html">refund policy</a>.</p>
   </main>
   <footer class="page-footer">
@@ -46,6 +46,26 @@
   <script>
     (function () {
       var p = new URLSearchParams(location.search);
+      // Coming back from a Cashfree redirect (?order_id=...): ask the server whether it was paid, then show it.
+      var oid = p.get("order_id");
+      if (oid && !p.get("pid") && /^ttm_[a-z0-9_]+$/.test(oid)) {
+        document.querySelector("h1").textContent = "Confirming your payment…";
+        fetch("https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/pay/verify", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ order_id: oid }),
+        }).then(function (r) { return r.json(); }).then(function (v) {
+          if (!v || !v.paid) {
+            var h = document.querySelector("h1");
+            if (h) h.textContent = "Payment not completed";
+            var m = document.querySelector("main .lead, main p");
+            if (m) m.textContent = "We couldn't confirm this payment. If money was deducted, it is refunded automatically — or message us on WhatsApp with your order ID: " + oid;
+            return;
+          }
+          var q = new URLSearchParams({ pid: v.payment_id || v.order_id, program: v.program || "", amount: String(v.amount || "") });
+          if (v.format) q.set("format", v.format);
+          location.replace(location.pathname + "?" + q.toString());
+        }).catch(function () {});
+        return;
+      }
       var pid = p.get("pid") || "";
       var program = p.get("program") || "";
       var amount = p.get("amount") || "";

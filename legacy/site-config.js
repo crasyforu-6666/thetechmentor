@@ -4,7 +4,7 @@
  */
 window.TTM_CONFIG = {
   // Google Apps Script web-app URL (see integrations/README.md).
-  // Every strategy-call application and every Razorpay payment is POSTed here,
+  // Every strategy-call application and every payment is POSTed here,
   // saved to your Google Sheet, and emailed to you.
   LEAD_WEBHOOK_URL: "",
 

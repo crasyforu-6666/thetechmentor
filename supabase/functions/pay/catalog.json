@@ -1,0 +1,228 @@
+{
+ "courses": {
+  "sap-mm-recorded": {
+   "name": "SAP MM (Materials Management)",
+   "short": "SAP MM",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 4999
+  },
+  "sap-mm-live": {
+   "name": "SAP MM (Materials Management)",
+   "short": "SAP MM",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 29999
+  },
+  "sap-sd-recorded": {
+   "name": "SAP SD (Sales & Distribution)",
+   "short": "SAP SD",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 4999
+  },
+  "sap-sd-live": {
+   "name": "SAP SD (Sales & Distribution)",
+   "short": "SAP SD",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  },
+  "sap-fico-recorded": {
+   "name": "SAP FICO (Finance & Controlling)",
+   "short": "SAP FICO",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 4999
+  },
+  "sap-fico-live": {
+   "name": "SAP FICO (Finance & Controlling)",
+   "short": "SAP FICO",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  },
+  "sap-abap-recorded": {
+   "name": "SAP ABAP (Advanced Business Application Programming)",
+   "short": "SAP ABAP",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 4999
+  },
+  "sap-abap-live": {
+   "name": "SAP ABAP (Advanced Business Application Programming)",
+   "short": "SAP ABAP",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 29999
+  },
+  "sap-basis-recorded": {
+   "name": "SAP BASIS (System Administration)",
+   "short": "SAP BASIS",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 4999
+  },
+  "sap-basis-live": {
+   "name": "SAP BASIS (System Administration)",
+   "short": "SAP BASIS",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  },
+  "sap-ewm-recorded": {
+   "name": "SAP EWM (Extended Warehouse Management)",
+   "short": "SAP EWM",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 6999
+  },
+  "sap-ewm-live": {
+   "name": "SAP EWM (Extended Warehouse Management)",
+   "short": "SAP EWM",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  },
+  "sap-tm-recorded": {
+   "name": "SAP TM (Transportation Management)",
+   "short": "SAP TM",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 6999
+  },
+  "sap-tm-live": {
+   "name": "SAP TM (Transportation Management)",
+   "short": "SAP TM",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  },
+  "sap-logistics-recorded": {
+   "name": "SAP Logistics (End-to-End Supply Chain)",
+   "short": "SAP Logistics",
+   "format": "recorded",
+   "label": "Recorded Session",
+   "amount": 6999
+  },
+  "sap-logistics-live": {
+   "name": "SAP Logistics (End-to-End Supply Chain)",
+   "short": "SAP Logistics",
+   "format": "live",
+   "label": "Live Mentored Session",
+   "amount": 34999
+  }
+ },
+ "addons": [
+  {
+   "id": "server1",
+   "group": "server",
+   "short": "S/4HANA server (1 month)",
+   "price": 900,
+   "ask": "server access details"
+  },
+  {
+   "id": "server3",
+   "group": "server",
+   "short": "S/4HANA server (3 months)",
+   "price": 1800,
+   "ask": "server access details"
+  },
+  {
+   "id": "live",
+   "group": "live",
+   "short": "Real-time live classes",
+   "price": 3500,
+   "ask": "live class link"
+  }
+ ],
+ "products": {
+  "resume-ewm-logistics": {
+   "title": "SAP EWM & Logistics Implementation Resume Templates (3 Variants)",
+   "amount": 299
+  },
+  "resume-role-bundle": {
+   "title": "SAP SD / FICO / ABAP / BASIS Role-Specific Resume Bundle",
+   "amount": 399
+  },
+  "iq-ewm-tm-bank": {
+   "title": "SAP EWM & TM Architect Interview Bank (90 Scenarios + Answers)",
+   "amount": 499
+  },
+  "iq-sd-o2c": {
+   "title": "SAP SD & O2C Integration Interview Guide",
+   "amount": 299
+  },
+  "iq-fico-abap": {
+   "title": "SAP FICO & ABAP Technical Interview Cheat Sheet",
+   "amount": 299
+  },
+  "notes-p2p-o2c-blueprint": {
+   "title": "SAP S/4HANA P2P & O2C End-to-End Configuration Blueprint",
+   "amount": 499
+  },
+  "notes-ewm-workbook": {
+   "title": "SAP EWM Wave Management, POSC & LOSC Step-by-Step Workbook",
+   "amount": 599
+  },
+  "notes-basis-security": {
+   "title": "SAP BASIS & Security Quick Reference Handbook",
+   "amount": 399
+  }
+ },
+ "server": {
+  "title": "SAP S/4HANA Practice Server Access",
+  "modules": {
+   "mm": {
+    "label": "SAP MM (Materials Management)",
+    "tier": "core"
+   },
+   "sd": {
+    "label": "SAP SD (Sales & Distribution)",
+    "tier": "core"
+   },
+   "fico": {
+    "label": "SAP FICO (Finance & Controlling)",
+    "tier": "core"
+   },
+   "abap": {
+    "label": "SAP ABAP (ABAP on HANA)",
+    "tier": "core"
+   },
+   "basis": {
+    "label": "SAP BASIS (System Administration)",
+    "tier": "core"
+   },
+   "ewm": {
+    "label": "SAP EWM (Embedded EWM)",
+    "tier": "specialized"
+   },
+   "tm": {
+    "label": "SAP TM (Transportation Management)",
+    "tier": "specialized"
+   },
+   "logistics": {
+    "label": "SAP Logistics (MM + SD + EWM + TM)",
+    "tier": "specialized"
+   }
+  },
+  "durations": {
+   "1m": {
+    "label": "1 Month Access"
+   },
+   "3m": {
+    "label": "3 Months Access"
+   }
+  },
+  "pricing": {
+   "core": {
+    "1m": 999,
+    "3m": 2099
+   },
+   "specialized": {
+    "1m": 999,
+    "3m": 2099
+   }
+  }
+ }
+}

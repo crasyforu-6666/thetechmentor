@@ -209,13 +209,13 @@ a:hover {
   font-size: 1rem;
 }
 
-.btn-razorpay {
+.btn-pay {
   background: linear-gradient(135deg, #528ff0, #3b6fd4);
   color: #fff !important;
   box-shadow: 0 4px 20px rgba(82, 143, 240, 0.35);
 }
 
-.btn-razorpay:hover {
+.btn-pay:hover {
   color: #fff !important;
   box-shadow: 0 8px 28px rgba(82, 143, 240, 0.45);
 }
@@ -267,7 +267,7 @@ a:hover {
   min-width: 120px;
 }
 
-.nav-links .btn-razorpay {
+.nav-links .btn-pay {
   padding: 0.45rem 0.9rem;
 }
 

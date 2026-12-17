@@ -90,7 +90,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               <div><dt>{t.modeLabel}</dt><dd>{live ? t.live.mode : t.recorded.mode}</dd></div>
               <div><dt>{t.feeLabel}</dt><dd>{course.price} {live && <small>{course.priceNote}</small>}</dd></div>
             </dl>
-            <Checkout course={course.name} short={course.short} format={course.format} amount={course.amount} price={course.price} />
+            <Checkout slug={course.slug} course={course.name} short={course.short} format={course.format} amount={course.amount} price={course.price} />
             <div className="bp-ctas">
               <Share url={url} name={course.name} />
               <a className="btn btn-ghost" href={whatsappLink(t.askText(course.name))} target="_blank" rel="noopener noreferrer">{t.askCta}</a>

@@ -4,16 +4,15 @@
 //   TEST_DATABASE_URL=postgres://postgres@127.0.0.1:55432/postgres \
 //     deno test --allow-all --config supabase/functions/interview/deno.json supabase/functions/tests/interview-test.ts
 
-import { assert, assertEquals } from "jsr:@std/assert@1";
+// node:assert so the tests run without jsr.io access.
+import { deepStrictEqual as assertEquals, ok as assert } from "node:assert";
 import { SignJWT } from "jose";
 
 const DB = Deno.env.get("TEST_DATABASE_URL") ?? "postgres://postgres@127.0.0.1:55432/postgres";
 const SECRET = "test-secret-at-least-32-characters-long!!";
 Object.entries({
   SUPABASE_DB_URL: DB, ENVIRONMENT: "test", MOCK_LLM: "true", JWT_SECRET: SECRET, ESCALATION_WAIT_SECONDS: "8",
-  FINISH_WAIT_SECONDS: "10", RAZORPAY_KEY_ID: "rzp_test_key", RAZORPAY_KEY_SECRET: "rzp_test_secret",
-  RAZORPAY_WEBHOOK_SECRET: "whsec_test", RAZORPAY_PLAN_PRO_MONTHLY: "plan_pro_m", RAZORPAY_PLAN_PRO_YEARLY: "plan_pro_y",
-  RAZORPAY_PLAN_UNLIMITED_MONTHLY: "plan_unl_m", RAZORPAY_PLAN_UNLIMITED_YEARLY: "plan_unl_y",
+  FINISH_WAIT_SECONDS: "10", CASHFREE_APP_ID: "cf_test_app", CASHFREE_SECRET_KEY: "cf_test_secret",
 }).forEach(([k, v]) => Deno.env.set(k, v));
 
 const { handle } = await import("../interview/handler.ts");
@@ -229,94 +228,79 @@ Deno.test({
     });
 
     await t.step("billing: subscribe, verify, upgrade, webhook", async () => {
-      const realFetch = globalThis.fetch;
-      const calls: string[] = [];
-      const subs: Record<string, Record<string, unknown>> = {};
-      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-        const url = String(input instanceof Request ? input.url : input);
-        if (!url.startsWith("https://api.razorpay.com/")) return realFetch(input, init);
-        const path = url.replace("https://api.razorpay.com/v1", "");
-        calls.push(`${init?.method ?? "GET"} ${path}`);
-        if (path === "/subscriptions" && init?.method === "POST") {
-          const b = JSON.parse(String(init.body));
-          const id = `sub_${crypto.randomUUID().slice(0, 8)}`;
-          subs[id] = { id, plan_id: b.plan_id, status: "created", notes: b.notes, short_url: "https://rzp.io/x" };
-          return Response.json(subs[id]);
-        }
-        const m = path.match(/^\/subscriptions\/([^/]+)(\/cancel)?$/)!;
-        if (m[2]) subs[m[1]].status = "cancelled";
-        return Response.json(subs[m[1]]);
-      }) as typeof fetch;
+      const cfk = fakeCashfree();
       try {
         const u = await newUser();
-        const s = await getJson("POST", "/billing/subscribe", u.tok, { plan: "pro_yearly" });
+        assertEquals((await getJson("POST", "/billing/subscribe", u.tok, { plan: "pro_yearly" })).body.detail.code, "phone_required");
+        const s = await getJson("POST", "/billing/subscribe", u.tok, { plan: "pro_yearly", phone: "98765 43210" });
         assertEquals(s.status, 200);
-        assertEquals(s.body.checkout.key, "rzp_test_key");
+        assertEquals(s.body.checkout.kind, "subscription");
+        assertEquals(s.body.checkout.mode, "production");
         assert(s.body.checkout.description.includes("₹5,988/year"));
         const sid = s.body.subscription_id;
+        const sent = cfk.subs[sid] as Record<string, any>;
+        assertEquals(sent.plan_details.plan_id, "ttm_pro_yearly_5988");
+        assertEquals(sent.authorization_details.authorization_amount, 5988);
+        assertEquals(sent.customer_details.customer_phone, "9876543210");
+        const plan = cfk.plans["ttm_pro_yearly_5988"] as Record<string, any>;
+        assertEquals([plan.plan_type, plan.plan_recurring_amount, plan.plan_interval_type], ["PERIODIC", 5988, "YEAR"]);
 
-        const badSig = await getJson("POST", "/billing/verify", u.tok, { razorpay_payment_id: "pay_1", razorpay_subscription_id: sid, razorpay_signature: "00" });
-        assertEquals(badSig.status, 400);
-        const sig = await hmac("rzp_test_secret", `pay_1|${sid}`);
-        const v = await getJson("POST", "/billing/verify", u.tok, { razorpay_payment_id: "pay_1", razorpay_subscription_id: sid, razorpay_signature: sig });
+        // not authorised yet: still free, reported as pending
+        const pending = await getJson("POST", "/billing/verify", u.tok, { subscription_id: sid });
+        assertEquals([pending.body.plan, pending.body.pending], ["free", true]);
+        const stranger = await newUser();
+        assertEquals((await getJson("POST", "/billing/verify", stranger.tok, { subscription_id: sid })).status, 404);
+
+        cfk.activate(sid, 365);
+        const v = await getJson("POST", "/billing/verify", u.tok, { subscription_id: sid });
         assertEquals(v.status, 200);
         assertEquals(v.body.plan, "pro");
         assertEquals(v.body.plan_key, "pro_yearly");
         assertEquals(v.body.billing, "yearly");
         assert(new Date(v.body.pro_until).getTime() > Date.now() + 360 * 86400_000);
-        assertEquals((await getJson("POST", "/billing/subscribe", u.tok, { plan: "pro_monthly" })).status, 409);
+        assertEquals((await getJson("POST", "/billing/subscribe", u.tok, { plan: "pro_monthly", phone: "9876543210" })).status, 409);
 
-        // upgrade to Unlimited: the old Pro subscription is cancelled at cycle end
-        const up = await getJson("POST", "/billing/subscribe", u.tok, { plan: "unlimited_monthly" });
-        const sig2 = await hmac("rzp_test_secret", `pay_2|${up.body.subscription_id}`);
-        const v2 = await getJson("POST", "/billing/verify", u.tok, { razorpay_payment_id: "pay_2", razorpay_subscription_id: up.body.subscription_id, razorpay_signature: sig2 });
+        // upgrade to Unlimited: the old Pro subscription stops renewing
+        const up = await getJson("POST", "/billing/subscribe", u.tok, { plan: "unlimited_monthly", phone: "9876543210" });
+        cfk.activate(up.body.subscription_id, 30);
+        const v2 = await getJson("POST", "/billing/verify", u.tok, { subscription_id: up.body.subscription_id });
         assertEquals(v2.body.plan, "unlimited");
         assertEquals(v2.body.interviews_per_month, 30);
-        assert(calls.includes(`POST /subscriptions/${sid}/cancel`));
+        assert(cfk.calls.includes(`POST /subscriptions/${sid}/manage`));
         assertEquals(v2.body.upgrade, null);
 
-        // webhook: signed renewal for a new user's subscription
+        // webhook: signed, and the state is read back from Cashfree
         const w = await newUser();
-        const hookId = `sub_hook_${crypto.randomUUID().slice(0, 8)}`;
-        const event = JSON.stringify({
-          event: "subscription.activated",
-          payload: { subscription: { entity: { id: hookId, plan_id: "plan_unl_y", status: "active", current_end: Math.floor(Date.now() / 1000) + 30 * 86400, notes: { user_id: w.id } } } },
-        });
-        assertEquals((await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": "bad" })).status, 400);
-        const ok = await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": await hmac("whsec_test", event) });
+        const ws = await getJson("POST", "/billing/subscribe", w.tok, { plan: "unlimited_yearly", phone: "9876543210" });
+        const hookId = ws.body.subscription_id;
+        cfk.activate(hookId, 365);
+        const event = JSON.stringify({ type: "SUBSCRIPTION_STATUS_CHANGED", data: { subscription_details: { subscription_id: hookId, subscription_status: "ACTIVE" } } });
+        assertEquals((await call("POST", "/billing/webhook", undefined, event, cfk.sign(event, "bad"))).status, 400);
+        const ok = await call("POST", "/billing/webhook", undefined, event, await cfk.sign(event));
         assertEquals(ok.status, 200);
         await ok.body?.cancel();
         const wp = await getJson("GET", "/me/plan", w.tok);
         assertEquals(wp.body.plan, "unlimited");
         assertEquals(wp.body.plan_key, "unlimited_yearly");
-        // a late "authenticated" event must not undo the paid status
-        const late = JSON.stringify({ event: "subscription.authenticated", payload: { subscription: { entity: { id: hookId, status: "authenticated", notes: { user_id: w.id } } } } });
-        const lr = await call("POST", "/billing/webhook", undefined, late, { "x-razorpay-signature": await hmac("whsec_test", late) });
+        // a failed renewal (ON_HOLD) keeps the paid period
+        cfk.subs[hookId].subscription_status = "ON_HOLD";
+        const late = JSON.stringify({ type: "SUBSCRIPTION_PAYMENT_FAILED", data: { subscription_id: hookId } });
+        const lr = await call("POST", "/billing/webhook", undefined, late, await cfk.sign(late));
         await lr.body?.cancel();
-        assertEquals((await getJson("GET", "/me/plan", w.tok)).body.subscription_status, "active");
+        const held = await getJson("GET", "/me/plan", w.tok);
+        assertEquals([held.body.plan, held.body.subscription_status], ["unlimited", "pending"]);
+
+        // cancel: no more renewals, access until the period ends
+        const c = await getJson("POST", "/billing/cancel", u.tok);
+        assertEquals(c.status, 200);
+        assertEquals(c.body.plan, "unlimited");
       } finally {
-        globalThis.fetch = realFetch;
+        cfk.restore();
       }
     });
 
     await t.step("day / week pass: order, verify, interviews, webhook", async () => {
-      const realFetch = globalThis.fetch;
-      const orders: Record<string, Record<string, unknown>> = {};
-      globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
-        const url = String(input instanceof Request ? input.url : input);
-        if (!url.startsWith("https://api.razorpay.com/")) return realFetch(input, init);
-        const path = url.replace("https://api.razorpay.com/v1", "");
-        if (path === "/orders" && init?.method === "POST") {
-          const b = JSON.parse(String(init.body));
-          const id = `order_${crypto.randomUUID().slice(0, 8)}`;
-          orders[id] = { id, amount: b.amount, amount_paid: 0, currency: b.currency, notes: b.notes, status: "created" };
-          return Response.json(orders[id]);
-        }
-        if (path === "/subscriptions" && init?.method === "POST") {
-          return Response.json({ id: `sub_${crypto.randomUUID().slice(0, 8)}`, status: "created", notes: JSON.parse(String(init.body)).notes });
-        }
-        return new Response("not stubbed", { status: 500 });
-      }) as typeof fetch;
+      const cfk = fakeCashfree();
       try {
         const plans = await getJson("GET", "/plans");
         assertEquals(plans.body.passes.map((p: { key: string }) => p.key), ["day_pass", "week_pass"]);
@@ -325,19 +309,21 @@ Deno.test({
         assertEquals(plans.body.passes[1].valid_for, "7 days");
 
         const u = await newUser();
-        assertEquals((await getJson("POST", "/billing/pass", u.tok, { pass: "month_pass" })).status, 422);
-        const o = await getJson("POST", "/billing/pass", u.tok, { pass: "day_pass" });
+        assertEquals((await getJson("POST", "/billing/pass", u.tok, { pass: "month_pass", phone: "9876543210" })).status, 422);
+        const o = await getJson("POST", "/billing/pass", u.tok, { pass: "day_pass", phone: "9876543210" });
         assertEquals(o.status, 200);
-        assertEquals(o.body.checkout.amount, 14900);
+        assertEquals(o.body.checkout.kind, "order");
         const oid = o.body.order_id;
+        assertEquals((cfk.orders[oid] as Record<string, unknown>).order_amount, 149);
+        assertEquals(o.body.checkout.payment_session_id, "session_" + oid);
         assertEquals((await getJson("GET", "/me/plan", u.tok)).body.plan, "free"); // not paid yet
 
-        const bad = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: "00" });
-        assertEquals(bad.status, 400);
-        const sig = await hmac("rzp_test_secret", `${oid}|pay_p1`);
+        const unpaid = await getJson("POST", "/billing/pass/verify", u.tok, { order_id: oid });
+        assertEquals([unpaid.body.plan, unpaid.body.pending], ["free", true]);
+        cfk.orders[oid].order_status = "PAID";
         const other = await newUser();
-        assertEquals((await getJson("POST", "/billing/pass/verify", other.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig })).status, 404);
-        const v = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig });
+        assertEquals((await getJson("POST", "/billing/pass/verify", other.tok, { order_id: oid })).status, 404);
+        const v = await getJson("POST", "/billing/pass/verify", u.tok, { order_id: oid });
         assertEquals(v.status, 200);
         assertEquals(v.body.plan, "pro");
         assertEquals(v.body.plan_name, "Day Pass");
@@ -347,7 +333,7 @@ Deno.test({
         const until = new Date(v.body.pass.valid_until).getTime();
         assert(until > Date.now() + 23 * 3600_000 && until < Date.now() + 25 * 3600_000);
         // verifying twice does not extend the pass
-        const again = await getJson("POST", "/billing/pass/verify", u.tok, { razorpay_payment_id: "pay_p1", razorpay_order_id: oid, razorpay_signature: sig });
+        const again = await getJson("POST", "/billing/pass/verify", u.tok, { order_id: oid });
         assertEquals(again.body.pass.valid_until, v.body.pass.valid_until);
 
         // full-length interviews, counted against the pass
@@ -362,27 +348,22 @@ Deno.test({
         const f = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "2-5_years" });
         assertEquals(f.body.access, "free");
 
-        // a pass holder can still buy a subscription
+        // paid while the browser closed: the webhook unlocks it; a pass holder can still buy a subscription
         const w = await newUser();
-        const o2 = await getJson("POST", "/billing/pass", w.tok, { pass: "week_pass" });
+        const o2 = await getJson("POST", "/billing/pass", w.tok, { pass: "week_pass", phone: "9876543210" });
         const oid2 = o2.body.order_id;
-        const event = JSON.stringify({
-          event: "order.paid",
-          payload: {
-            order: { entity: { id: oid2, amount: 29900, amount_paid: 29900, status: "paid" } },
-            payment: { entity: { id: "pay_w1", order_id: oid2, status: "captured" } },
-          },
-        });
-        const ok = await call("POST", "/billing/webhook", undefined, event, { "x-razorpay-signature": await hmac("whsec_test", event) });
+        cfk.orders[oid2].order_status = "PAID";
+        const event = JSON.stringify({ type: "PAYMENT_SUCCESS_WEBHOOK", data: { order: { order_id: oid2 }, payment: { payment_status: "SUCCESS" } } });
+        const ok = await call("POST", "/billing/webhook", undefined, event, await cfk.sign(event));
         assertEquals(ok.status, 200);
         await ok.body?.cancel();
         const wp = await getJson("GET", "/me/plan", w.tok);
         assertEquals(wp.body.plan_name, "Week Pass");
         assertEquals(wp.body.interviews_per_month, 5);
         assert(wp.body.upgrade.plans.some((p: { key: string }) => p.key === "pro_monthly"));
-        assertEquals((await getJson("POST", "/billing/subscribe", w.tok, { plan: "pro_monthly" })).status, 200);
+        assertEquals((await getJson("POST", "/billing/subscribe", w.tok, { plan: "pro_monthly", phone: "9876543210" })).status, 200);
       } finally {
-        globalThis.fetch = realFetch;
+        cfk.restore();
       }
     });
 
@@ -390,8 +371,66 @@ Deno.test({
   },
 });
 
-async function hmac(secret: string, message: string): Promise<string> {
+/** In-memory Cashfree PG API (orders, plans, subscriptions) for the billing tests. */
+function fakeCashfree() {
+  const realFetch = globalThis.fetch;
+  const calls: string[] = [];
+  const orders: Record<string, Record<string, unknown>> = {};
+  const plans: Record<string, Record<string, unknown>> = {};
+  const subs: Record<string, Record<string, unknown>> = {};
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (!url.startsWith("https://api.cashfree.com/pg")) return realFetch(input, init);
+    assertEquals(new Headers(init?.headers).get("x-client-secret"), "cf_test_secret");
+    const method = init?.method ?? "GET";
+    const path = url.replace("https://api.cashfree.com/pg", "");
+    calls.push(`${method} ${path}`);
+    const body = init?.body ? JSON.parse(String(init.body)) : {};
+    const nf = () => Response.json({ message: "not found" }, { status: 404 });
+    if (method === "POST" && path === "/orders") {
+      orders[body.order_id] = { ...body, order_status: "ACTIVE", cf_order_id: 1, payment_session_id: "session_" + body.order_id };
+      return Response.json(orders[body.order_id]);
+    }
+    let m = /^\/orders\/([^/]+)(\/payments)?$/.exec(path);
+    if (m) {
+      const o = orders[m[1]];
+      if (!o) return nf();
+      return Response.json(m[2] ? (o.order_status === "PAID" ? [{ cf_payment_id: 777, payment_status: "SUCCESS" }] : []) : o);
+    }
+    if (method === "POST" && path === "/plans") { plans[body.plan_id] = { ...body, plan_status: "ACTIVE" }; return Response.json(plans[body.plan_id]); }
+    m = /^\/plans\/([^/]+)$/.exec(path);
+    if (m) return plans[m[1]] ? Response.json(plans[m[1]]) : nf();
+    if (method === "POST" && path === "/subscriptions") {
+      subs[body.subscription_id] = { ...body, subscription_status: "INITIALIZED", subscription_session_id: "sub_session", next_schedule_date: null,
+        plan_details: { ...plans[body.plan_details.plan_id] }, authorisation_details: { authorization_status: "PENDING" } };
+      return Response.json(subs[body.subscription_id]);
+    }
+    m = /^\/subscriptions\/([^/]+)(\/manage)?$/.exec(path);
+    if (m) {
+      const s = subs[m[1]];
+      if (!s) return nf();
+      if (m[2] && body.action === "CANCEL") s.subscription_status = "CANCELLED";
+      return Response.json(s);
+    }
+    return new Response("not stubbed", { status: 500 });
+  }) as typeof fetch;
+  return {
+    calls, orders, plans, subs,
+    activate(id: string, days: number) {
+      Object.assign(subs[id], { subscription_status: "ACTIVE", next_schedule_date: new Date(Date.now() + days * 86400_000).toISOString(),
+        authorisation_details: { authorization_status: "ACTIVE" } });
+    },
+    // deno-lint-ignore no-explicit-any
+    sign(body: string, forced?: string): any {
+      const ts = String(Date.now());
+      if (forced) return { "x-webhook-timestamp": ts, "x-webhook-signature": forced };
+      return hmacB64("cf_test_secret", ts + body).then((sig) => ({ "x-webhook-timestamp": ts, "x-webhook-signature": sig }));
+    },
+    restore() { globalThis.fetch = realFetch; },
+  };
+}
+
+async function hmacB64(secret: string, message: string): Promise<string> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)));
-  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message)))));
 }
