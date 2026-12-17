@@ -486,3 +486,11 @@ Folder: `images/blog/switching-from-it-support-to-sap-functional-consulting/`
 - [ ] 03: MIRO/MRBR: a blocked invoice and the release screen
 - [ ] 04: SPRO: Logistics Invoice Verification > Invoice Block > Set Tolerance Limits
 - [ ] 05: SE16N: MATDOC or ACDOCA entries after a goods receipt
+
+## Accounts Payable in S/4HANA: Vendor Invoices, Credit Memos and Down Payments
+Folder: `images/blog/accounts-payable-s4hana-vendor-invoices-credit-memos-down-payments/`
+- [ ] 01: MIRO invoice screen with PO reference tab and balance 0 before posting
+- [ ] 02: OMR6 tolerance limits table showing keys PP, DQ and DW
+- [ ] 03: F-48 down payment screen with special G/L indicator A and PO reference
+- [ ] 04: F110 parameters and proposal log with exception list
+- [ ] 05: FBL1N vendor line items showing an invoice, credit memo and cleared down payment
