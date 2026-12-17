@@ -494,3 +494,11 @@ Folder: `images/blog/accounts-payable-s4hana-vendor-invoices-credit-memos-down-p
 - [ ] 03: F-48 down payment screen with special G/L indicator A and PO reference
 - [ ] 04: F110 parameters and proposal log with exception list
 - [ ] 05: FBL1N vendor line items showing an invoice, credit memo and cleared down payment
+
+## ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants
+Folder: `images/blog/abap-restful-application-programming-model-rap-basics/`
+- [ ] 01: ADT Project Explorer showing the table, ZI_PurchaseTrack, ZC_PurchaseTrack, BDEF, behavior pool and service binding objects.
+- [ ] 02: ADT BDEF editor for ZI_PurchaseTrack with the managed implementation, validation and action declarations visible.
+- [ ] 03: ADT behavior pool local types showing the validatePlant method and the failed/reported handling.
+- [ ] 04: ADT Service Binding screen with the Publish button and the Preview link for the PurchaseTrack entity set.
+- [ ] 05: Fiori Elements list report preview showing a purchase tracking row and the Mark Delivered button.

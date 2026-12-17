@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABAP RESTful Application Programming Model (RAP) Basics</title>
+  <meta name="description" content="Learn ABAP RESTful Application Programming Model (RAP) basics: CDS, behavior definitions, handlers, EML and OData binding, with a worked MM example." />
+  <link rel="canonical" href="https://youronementor.com/blog/abap-restful-application-programming-model-rap-basics.html" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://youronementor.com/blog/abap-restful-application-programming-model-rap-basics.html" />
+  <meta property="og:title" content="ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants" />
+  <meta property="og:description" content="Learn ABAP RESTful Application Programming Model (RAP) basics: CDS, behavior definitions, handlers, EML and OData binding, with a worked MM example." />
+  <meta property="og:image" content="https://youronementor.com/blog/covers/abap-restful-application-programming-model-rap-basics.png" />
+  <meta property="og:site_name" content="theTechMentor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="article:published_time" content="2026-12-17" />
+  <meta property="article:modified_time" content="2026-12-17" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="icon" href="../images/logo-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css?v=7" />
+  <link rel="stylesheet" href="ai-article.css?v=3" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants", "description": "Learn ABAP RESTful Application Programming Model (RAP) basics: CDS, behavior definitions, handlers, EML and OData binding, with a worked MM example.", "image": "https://youronementor.com/blog/covers/abap-restful-application-programming-model-rap-basics.png", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@type": "Person", "name": "Anshuman Behuria", "url": "https://www.linkedin.com/in/anshuman-behuria-946860130"}, "publisher": {"@type": "Organization", "name": "theTechMentor", "url": "https://youronementor.com"}, "mainEntityOfPage": "https://youronementor.com/blog/abap-restful-application-programming-model-rap-basics.html", "wordCount": 3687}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://youronementor.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://youronementor.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants", "item": "https://youronementor.com/blog/abap-restful-application-programming-model-rap-basics.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the parts of the ABAP RESTful Application Programming model?", "acceptedAnswer": {"@type": "Answer", "text": "RAP has three parts. The data model uses CDS view entities with compositions, the behavior part uses a behavior definition (BDEF) and an implementation class, and the service part uses a service definition and a service binding that expose the object as OData V2 or V4. Projection views and metadata extensions sit on top for a specific UI."}}, {"@type": "Question", "name": "What is the ABAP restful programming model (RAP) and how is it different from classic ABAP?", "acceptedAnswer": {"@type": "Answer", "text": "RAP is a framework for building transactional, OData-based applications on the ABAP platform. Classic ABAP relies on dynpros, function modules and hand-coded SEGW services, whereas RAP generates the service and handles locking, buffering and saving from declarative CDS and BDEF definitions. You write custom code only for validations, determinations and actions."}}, {"@type": "Question", "name": "Is the SAP RESTful ABAP programming model available in on-premise S/4HANA or only in the cloud?", "acceptedAnswer": {"@type": "Answer", "text": "RAP is available in on-premise S/4HANA and in the ABAP Environment on SAP BTP. The feature set depends on the release, for example draft or OData V4 support, so check your system's release before using newer syntax. Development always happens in ADT for Eclipse, not in SAP GUI."}}, {"@type": "Question", "name": "Do I need to learn RAP if I am an SAP MM or EWM functional consultant?", "acceptedAnswer": {"@type": "Answer", "text": "You do not need to become a developer, but reading CDS views and a BDEF helps you write precise specifications and review custom Fiori apps. Many consultants who can prototype a small RAP object on a sandbox stand out in workshops. Basic ABAP knowledge is enough to start."}}, {"@type": "Question", "name": "Does RAP replace SEGW and BOPF in S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "For new custom development, RAP is the recommended choice. Existing SEGW services and BOPF-based standard objects continue to work and are still supported, so you do not need to migrate them just because RAP exists. Many standard apps use a mix of these technologies."}}, {"@type": "Question", "name": "Do I need JavaScript to build Fiori apps with the ABAP RAP model?", "acceptedAnswer": {"@type": "Answer", "text": "No. With Fiori Elements, the list report and object page are generated from CDS and metadata extension annotations, so an ABAP developer can deliver a working transactional app without front-end code. Custom UI5 is only required for layouts that Fiori Elements cannot produce."}}, {"@type": "Question", "name": "What is EML in RAP?", "acceptedAnswer": {"@type": "Answer", "text": "EML stands for Entity Manipulation Language. It is the ABAP syntax (READ ENTITIES, MODIFY ENTITIES, COMMIT ENTITIES) for working with RAP business objects from handler code, reports or tests. Using EML instead of direct SQL keeps the transactional buffer and the validations intact."}}]}]</script>
+  <script src="../site-config.js"></script>
+  <script src="../tracking.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>
+</head>
+<body class="ai-page" style="--accent:#4f46e5;--accent2:#06b6d4;--accent-soft:#e0e7ff;">
+  <div class="reading-progress" id="reading-progress-bar"></div>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../index.html" class="brand" aria-label="theTechMentor home"><img src="../images/logo-mark.svg" alt="" width="36" height="36" /><span>the<b>Tech</b>Mentor</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="../index.html#courses">Courses</a></li>
+        <li><a href="../digital-products">Digital Products</a></li>
+        <li><a href="../index.html#paths">Career paths</a></li>
+        <li><a href="index.html">Blog</a></li>
+        <li><a href="../index.html#advisor" class="btn btn-ghost btn-sm">Free counselling</a></li>
+        <li><a href="../index.html#courses" class="btn btn-primary btn-sm">Explore courses</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="blog-article-wrap ai-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> &gt; <a href="index.html">Blog</a> &gt; <span>Tutorial</span>
+    </nav>
+
+    <header class="ai-hero">
+      <span class="ai-pill">ABAP RAP TUTORIAL</span>
+      <h1 class="blog-title">ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants</h1>
+      <p class="ai-dek">Understand the ABAP RESTful Application Programming Model (RAP) from CDS to OData: BDEF, behavior pools, actions, EML and a worked MM purchase-tracking app.</p>
+      <div class="blog-meta">
+        <div class="author-chip">
+          <img class="author-photo" src="../images/anshuman-behuria-96.jpg" alt="Anshuman Behuria" width="40" height="40" />
+          <div class="author-info"><strong>Anshuman Behuria</strong><span>Lead SAP Mentor · theTechMentor</span></div>
+        </div>
+        <span>Updated <time datetime="2026-12-17">Dec 17, 2026</time></span>
+      </div>
+      <img class="ai-cover" src="covers/abap-restful-application-programming-model-rap-basics.svg" width="1200" height="630" alt="ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants" />
+    </header>
+
+    <article class="article-content ai-article">
+      <div class="glance"><div><span>Module</span><strong>SAP ABAP</strong></div><div><span>Read time</span><strong>17 min</strong></div><div><span>Level</span><strong>Intermediate</strong></div><div class="glance-codes"><span>T-codes covered</span><p><code>/IWFND/MAINT_SERVICE</code><code>/IWFND/ERROR_LOG</code><code>/IWFND/GW_CLIENT</code></p></div></div>
+
+      <div class="ai-intro"><p>Your business asks for a small custom app: buyers should log delivery follow-ups against purchase orders, validate the plant, and mark a follow-up as delivered, all from a Fiori screen. Ten years ago you would have built a Z-table, a module pool and a SEGW project. Today the answer is RAP, and every S/4HANA job description that mentions ABAP now expects you to know it.</p><p>This guide covers the <strong>ABAP RESTful Application Programming Model (RAP) basics</strong> for MM and EWM consultants and developers moving from classic ABAP. You will learn the layers of a RAP business object, build one with CDS, a behavior definition, a behavior pool and a service binding, and test it with EML. The sample is a purchase follow-up tracker you can rebuild on an S/4HANA sandbox in ABAP Development Tools (ADT) for Eclipse.</p></div>
+
+      <aside class="ai-batch-cta"><div><strong>Learning SAP ABAP?</strong> Join our live mentored batch — free demo class first, real S/4HANA server, max 8 seats.</div><a class="btn btn-primary" href="/?module=abap&amp;utm_source=blog&amp;utm_medium=article_cta&amp;utm_campaign=top&amp;utm_content=abap-restful-application-programming-model-rap-basics#top">See batch &amp; free demo →</a></aside>
+
+      <div class="ai-box ai-takeaways"><div class="box-label">⚡ Key takeaways</div><ul><li>RAP is SAP&#x27;s recommended model for new custom transactional apps in S/4HANA, replacing hand-coded SEGW and module-pool development for new work.</li><li>A RAP business object has three pillars: CDS data model (with composition), behavior definition plus behavior pool, and service definition plus binding.</li><li>Managed behavior gives you CRUD, locking, ETag and persistence from the framework. Use unmanaged only to wrap existing logic such as BAPIs.</li><li>Validations (on save) reject bad data, determinations (on modify) derive values, and actions are custom operations. All of them work on the transactional buffer using EML.</li><li>Test business logic with EML in an if_oo_adt_classrun class before involving Fiori, and never use COMMIT WORK or direct database updates inside handlers.</li></ul></div>
+
+      <div class="flow"><div class="flow-label">Process at a glance</div><ol class="flow-steps"><li><span class="flow-n">1</span><strong>Model data with CDS</strong><span>Create tables, then root and child view entities linked by composition.</span></li><li><span class="flow-n">2</span><strong>Define behavior (BDEF)</strong><span>Declare managed CRUD, actions, validations, determinations, locking and ETag.</span></li><li><span class="flow-n">3</span><strong>Implement behavior pool</strong><span>Write handler methods using EML in local mode and fill failed and reported.</span></li><li><span class="flow-n">4</span><strong>Project and annotate</strong><span>Create projection views, projection BDEF and a metadata extension for the UI.</span></li><li><span class="flow-n">5</span><strong>Publish the service</strong><span>Create the service definition and binding, publish, then preview in Fiori Elements.</span></li></ol></div>
+
+      <nav class="ai-box ai-toc" aria-label="Contents"><div class="box-label">📑 In this guide</div><ol><li><a href="#sec-1"><span>01</span>What RAP Is and Why It Replaced Classic Dialog Development</a></li><li><a href="#sec-2"><span>02</span>RAP Layers and Artifacts at a Glance</a></li><li><a href="#sec-3"><span>03</span>Step 1: Build the CDS Data Model with Composition</a></li><li><a href="#sec-4"><span>04</span>Step 2: Write the Behavior Definition (BDEF)</a></li><li><a href="#sec-5"><span>05</span>Step 3: Implement the Behavior Pool (Validations, Determinations)</a></li><li><a href="#sec-6"><span>06</span>Actions, EML and Testing the Business Object Without a UI</a></li><li><a href="#sec-7"><span>07</span>Step 4: Projection, Metadata Extension, Service Definition and Binding</a></li><li><a href="#sec-8"><span>08</span>Managed vs Unmanaged, Draft and Other Design Choices</a></li><li><a href="#sec-9"><span>09</span>Troubleshooting Common RAP Problems</a></li><li><a href="#sec-10"><span>10</span>Interview Questions on RAP Basics</a></li><li><a href="#faqs"><span>?</span>Frequently asked questions</a></li></ol></nav>
+
+      <h2 id="sec-1"><span class="h2-n">01</span>What RAP Is and Why It Replaced Classic Dialog Development</h2>
+<p>RAP is SAP's recommended programming model for building OData-based, transactional, Fiori-ready applications in ABAP. It runs on the ABAP application server and pushes data logic down to HANA through CDS. It is the model SAP uses for new standard applications, and it is the same model for on-premise S/4HANA and ABAP Environment (BTP). Feature availability differs by release, so always check your system's ABAP release before copying syntax from a blog.</p><p>In classic ABAP you wrote a dynpro, handled PBO/PAI, called function modules and wrote your own locking and save logic. For a Gateway service you added a SEGW project with DPC/MPC classes, as explained in <a href="building-odata-services-segw-cds.html">Building OData Services with SEGW and CDS in SAP S/4HANA</a>. RAP removes most of that plumbing. You declare what the business object can do, and the framework generates the OData service, the transactional buffer, the locking and the save sequence.</p><p>RAP rests on three pillars:</p><ul><li><strong>Data modelling:</strong> CDS view entities, compositions and associations. See <a href="core-data-services-cds-views-beginners-s4hana.html">Core Data Services (CDS) Views for Beginners</a> if you need a refresher.</li><li><strong>Behavior:</strong> a behavior definition (BDEF) that declares operations, plus a behavior implementation class for custom logic.</li><li><strong>Service exposure:</strong> a service definition and a service binding that publish the object as OData V2 or V4 (UI or Web API).</li></ul><aside class="note"><strong>ECC vs S/4HANA:</strong> ECC has no RAP. Classic custom development there means reports, module pools, BAPIs and SEGW. In S/4HANA, SEGW and BOPF still exist, and many standard apps still use them, but RAP is the model to choose for new custom development. Your existing SEGW services keep working. You do not need to rewrite them.</aside><p>For MM and EWM consultants, the practical value is that you can specify, review and even build custom extensions such as delivery exception logs, goods receipt remarks and warehouse task annotations. You can do this without waiting for a separate UI team. A functional consultant who can read a BDEF can also explain precisely what a custom app will validate and when.</p>
+<h2 id="sec-2"><span class="h2-n">02</span>RAP Layers and Artifacts at a Glance</h2>
+<p>Before writing code, learn the naming and layering conventions. SAP's reference apps follow a pattern where the same business object appears in several layers. Interviewers like to ask which artifact belongs where, so keep this table handy.</p><table><thead><tr><th>Layer</th><th>Artifact</th><th>Typical name</th><th>Purpose</th></tr></thead><tbody><tr><td>Persistence</td><td>Database table (SE11 or ADT)</td><td><code>ZPUR_TRACK</code>, <code>ZPUR_TRACK_ITM</code></td><td>Stores the data. Managed RAP writes to it for you.</td></tr><tr><td>Data model</td><td>Root and child CDS view entities</td><td><code>ZI_PurchaseTrack</code>, <code>ZI_PurchaseTrackItem</code></td><td>Reusable business data model with composition and associations.</td></tr><tr><td>Behavior (model)</td><td>Behavior definition (BDEF)</td><td><code>ZI_PurchaseTrack</code></td><td>Declares CRUD, actions, validations, determinations, locking and ETag.</td></tr><tr><td>Behavior (code)</td><td>Behavior pool (global class)</td><td><code>ZBP_I_PURCHASETRACK</code></td><td>Local handler classes with your custom ABAP logic.</td></tr><tr><td>Consumption</td><td>Projection views and projection BDEF</td><td><code>ZC_PurchaseTrack</code></td><td>Use-case-specific view of the object, including UI annotations.</td></tr><tr><td>UI metadata</td><td>Metadata extension (DDLX)</td><td><code>ZC_PurchaseTrack</code></td><td>Keeps <code>@UI</code> annotations separate from the data model.</td></tr><tr><td>Service</td><td>Service definition and service binding</td><td><code>ZUI_PURCHASETRACK</code>, <code>ZUI_PURCHASETRACK_O4</code></td><td>Exposes selected entities as OData V2 or V4.</td></tr></tbody></table><p>The naming prefixes are convention, not syntax. Many teams use <code>I_</code> for interface views and <code>C_</code> for consumption views, following SAP's Virtual Data Model. Agree on one in your project and follow it, because transport reviews and code inspections go faster when everyone reads the same pattern.</p><p>Two terms need clear definitions. A <strong>business object</strong> in RAP is the root entity plus its child entities connected by composition. The <strong>transactional buffer</strong> is the in-memory state the framework keeps while a user edits. Nothing reaches the database until the save sequence runs. Your validations and determinations work on this buffer, not on the database tables, which is why you use EML <code>READ ENTITIES</code> rather than <code>SELECT</code> to see the user's current changes.</p><aside class="tip"><strong>Tip:</strong> Install ADT and connect it to your sandbox before you start. There is no SAP GUI transaction that creates BDEFs or service bindings. You can see a published service in the Gateway tools (<code>/IWFND/MAINT_SERVICE</code>) on a classic Gateway-based system, but you author RAP objects only in ADT.</aside>
+<h2 id="sec-3"><span class="h2-n">03</span>Step 1: Build the CDS Data Model with Composition</h2>
+<p>Start with the persistence tables. In ADT, create <code>ZPUR_TRACK</code> (header) and <code>ZPUR_TRACK_ITM</code> (item) as transparent tables. Include the client field and, on the header, a status field and a <code>timestampl</code> field for the ETag.</p><table><thead><tr><th>Table</th><th>Fields</th><th>Notes</th></tr></thead><tbody><tr><td><code>ZPUR_TRACK</code></td><td><code>client</code>, <code>pur_order</code> (CHAR 10, key), <code>vendor_id</code>, <code>plant</code> (CHAR 4), <code>net_amount</code> (CURR 15,2), <code>currency</code> (CUKY), <code>status</code> (CHAR 1), <code>local_last_changed</code> (TIMESTAMPL)</td><td>Status values: N = New, D = Delivered.</td></tr><tr><td><code>ZPUR_TRACK_ITM</code></td><td><code>client</code>, <code>pur_order</code> (key), <code>item_no</code> (NUMC 5, key), <code>material</code> (CHAR 40), <code>quantity</code> (QUAN 13,3), <code>unit</code> (UNIT)</td><td>Quantity needs a unit reference for the quantity semantics annotation.</td></tr></tbody></table><p>Now create the root CDS view entity. The <code>composition</code> keyword is what makes this a business object with a child node. The header owns the items.</p><pre><code>@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Purchase Tracking - Root'
+define root view entity ZI_PurchaseTrack
+  as select from zpur_track
+  composition [0..*] of ZI_PurchaseTrackItem as _Item
+{
+  key pur_order as PurOrder,
+      vendor_id as VendorId,
+      plant     as Plant,
+      @Semantics.amount.currencyCode: 'Currency'
+      net_amount as NetAmount,
+      currency  as Currency,
+      status    as Status,
+      @Semantics.systemDateTime.localInstanceLastChangedAt: true
+      local_last_changed as LocalLastChanged,
+      _Item
+}</code></pre><p>The child view uses <code>association to parent</code>, so the framework knows the hierarchy:</p><pre><code>@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Purchase Tracking - Item'
+define view entity ZI_PurchaseTrackItem
+  as select from zpur_track_itm
+  association to parent ZI_PurchaseTrack as _Header
+    on $projection.PurOrder = _Header.PurOrder
+{
+  key pur_order as PurOrder,
+  key item_no   as ItemNo,
+      material  as Material,
+      @Semantics.quantity.unitOfMeasure: 'Unit'
+      quantity  as Quantity,
+      unit      as Unit,
+      _Header
+}</code></pre><p>Authorization checks are set to <code>#NOT_REQUIRED</code> here only to keep the sandbox simple. In a real project you add a DCL access control as described in <a href="cds-view-annotations-associations-access-control-dcl.html">CDS View Annotations, Associations and Access Control (DCL)</a>. Typically that means restricting by plant authorization object <code>M_BEST_WRK</code>.</p><aside class="warning"><strong>Common mistake:</strong> Defining the child as a plain <code>define view entity</code> without <code>association to parent</code>. The BDEF then fails to activate because the composition cannot be resolved. The header and child must reference each other.</aside>
+<h2 id="sec-4"><span class="h2-n">04</span>Step 2: Write the Behavior Definition (BDEF)</h2>
+<p>The BDEF is where RAP becomes a transactional framework. In ADT, right-click the root view and choose <em>New Behavior Definition</em>, then select the implementation type. For new development choose <strong>Managed</strong>. The framework provides create, update, delete, locking and the save to the persistent table. Choose <strong>Unmanaged</strong> only when you must wrap existing logic, such as a legacy BAPI, for which you write the interaction and save code yourself.</p><pre><code>managed implementation in class zbp_i_purchasetrack unique;
+strict ( 2 );
+
+define behavior for ZI_PurchaseTrack alias PurchaseTrack
+persistent table zpur_track
+lock master
+authorization master ( global )
+etag master LocalLastChanged
+{
+  create;
+  update;
+  delete;
+  association _Item { create; }
+
+  field ( readonly ) Status, LocalLastChanged;
+  field ( mandatory : create ) PurOrder, Plant;
+  field ( readonly : update ) PurOrder;
+
+  action markDelivered result [1] $self;
+
+  determination setInitialStatus on modify { create; }
+  validation validatePlant on save { create; field Plant; }
+
+  mapping for zpur_track
+  {
+    PurOrder = pur_order;
+    VendorId = vendor_id;
+    Plant = plant;
+    NetAmount = net_amount;
+    Currency = currency;
+    Status = status;
+    LocalLastChanged = local_last_changed;
+  }
+}
+
+define behavior for ZI_PurchaseTrackItem alias Item
+persistent table zpur_track_itm
+lock dependent by _Header
+authorization dependent by _Header
+{
+  update;
+  delete;
+  field ( readonly ) PurOrder;
+  field ( readonly : update ) ItemNo;
+  association _Header;
+
+  mapping for zpur_track
+  {
+    PurOrder = pur_order;
+    ItemNo = item_no;
+    Material = material;
+    Quantity = quantity;
+    Unit = unit;
+  }
+}</code></pre><p>Read the BDEF like a specification. The header is the <em>lock master</em>, so locking the header locks the items. The <code>etag master</code> field gives optimistic concurrency: if two buyers edit the same record, the second save is rejected rather than silently overwriting. The <code>validation</code> runs <em>on save</em> and rejects bad data. The <code>determination</code> runs <em>on modify</em> and derives values, here the initial status.</p><p>In the item block, change the <code>mapping for</code> target to <code>zpur_track_itm</code>. A copy-paste slip here is a very common cause of activation errors.</p><aside class="note"><strong>Strict mode:</strong> <code>strict ( 2 )</code> makes the compiler enforce current best practice, such as requiring authorization and ETag declarations. New BDEFs should use it. Older tutorials with plain <code>strict;</code> or no strict mode may still compile on your release, but they teach habits that newer releases reject.</aside><p>Draft handling (<code>with draft</code>) lets users save unfinished work before it is validated. It adds a draft table and extra actions such as <code>Edit</code>, <code>Activate</code> and <code>Discard</code>. We leave it out here to keep the first object readable, and cover it in the draft section below.</p>
+<h2 id="sec-5"><span class="h2-n">05</span>Step 3: Implement the Behavior Pool (Validations, Determinations)</h2>
+<p>After activating the BDEF, use the quick fix in ADT to generate the behavior pool <code>ZBP_I_PURCHASETRACK</code>. It is a global class that is nearly empty, and the real code lives in its <em>local types</em> include as classes inheriting from <code>cl_abap_behavior_handler</code>. Each handler method name matches a BDEF declaration.</p><p>The determination sets the initial status using a <em>modify in local mode</em> call, which updates the buffer without triggering authorization checks or re-entering the public API:</p><pre><code>CLASS lhc_PurchaseTrack DEFINITION INHERITING FROM cl_abap_behavior_handler.
+  PRIVATE SECTION.
+    METHODS setInitialStatus FOR DETERMINE ON MODIFY
+      IMPORTING keys FOR PurchaseTrack~setInitialStatus.
+    METHODS validatePlant FOR VALIDATE ON SAVE
+      IMPORTING keys FOR PurchaseTrack~validatePlant.
+ENDCLASS.
+
+CLASS lhc_PurchaseTrack IMPLEMENTATION.
+  METHOD setInitialStatus.
+    MODIFY ENTITIES OF ZI_PurchaseTrack IN LOCAL MODE
+      ENTITY PurchaseTrack
+      UPDATE FIELDS ( Status )
+      WITH VALUE #( FOR key IN keys ( %tky = key-%tky Status = 'N' ) ).
+  ENDMETHOD.
+
+  METHOD validatePlant.
+    READ ENTITIES OF ZI_PurchaseTrack IN LOCAL MODE
+      ENTITY PurchaseTrack
+      FIELDS ( Plant )
+      WITH CORRESPONDING #( keys )
+      RESULT DATA(lt_tracks).
+
+    SELECT werks FROM t001w
+      FOR ALL ENTRIES IN @lt_tracks
+      WHERE werks = @lt_tracks-Plant
+      INTO TABLE @DATA(lt_valid).
+
+    LOOP AT lt_tracks INTO DATA(ls_track).
+      IF NOT line_exists( lt_valid[ werks = ls_track-Plant ] ).
+        APPEND VALUE #( %tky = ls_track-%tky ) TO failed-purchasetrack.
+        APPEND VALUE #( %tky = ls_track-%tky
+                        %element-plant = if_abap_behv=&gt;mk-on
+                        %msg = new_message_with_text(
+                                 severity = if_abap_behv_message=&gt;severity-error
+                                 text = |Plant { ls_track-Plant } does not exist| ) )
+          TO reported-purchasetrack.
+      ENDIF.
+    ENDLOOP.
+  ENDMETHOD.
+ENDCLASS.</code></pre><p>Notice that plants are read from <code>T001W</code> using the field <code>WERKS</code>. The CDS alias <code>Plant</code> is only the name in the RAP entity. Mixing the two up is the most common error beginners make.</p><p>Three return structures drive the behavior. <code>failed</code> tells the framework which instances failed, so it stops the save. <code>reported</code> carries the messages shown on the UI. <code>mapped</code> is used when you create instances with new keys. In a validation you fill <code>failed</code> and <code>reported</code> and never write to the database yourself.</p><aside class="warning"><strong>Warning:</strong> Do not call <code>COMMIT WORK</code>, <code>COMMIT ENTITIES</code> or any database <code>UPDATE</code> inside handler methods. The RAP framework controls the save sequence. A stray commit breaks transactional consistency and the runtime raises a short dump.</aside><p>For a complete picture of how plants fit into the enterprise structure that this validation checks, see <a href="sap-mm-organisational-structure-s4hana.html">Mastering SAP MM Organisational Structure in S/4HANA</a>. A custom check that merely reads <code>T001W</code> is fine for learning. In a project, you would usually also check the plant against the user's purchasing authorization.</p>
+<h2 id="sec-6"><span class="h2-n">06</span>Actions, EML and Testing the Business Object Without a UI</h2>
+<p>An <strong>action</strong> is a custom operation on an instance, for example <em>Mark as Delivered</em>. We declared <code>action markDelivered result [1] $self</code> in the BDEF. The handler has a matching method:</p><pre><code>METHODS markDelivered FOR MODIFY
+  IMPORTING keys FOR ACTION PurchaseTrack~markDelivered RESULT result.
+
+METHOD markDelivered.
+  MODIFY ENTITIES OF ZI_PurchaseTrack IN LOCAL MODE
+    ENTITY PurchaseTrack
+    UPDATE FIELDS ( Status )
+    WITH VALUE #( FOR key IN keys ( %tky = key-%tky Status = 'D' ) ).
+
+  READ ENTITIES OF ZI_PurchaseTrack IN LOCAL MODE
+    ENTITY PurchaseTrack ALL FIELDS
+    WITH CORRESPONDING #( keys )
+    RESULT DATA(lt_tracks).
+
+  result = VALUE #( FOR t IN lt_tracks ( %tky = t-%tky %param = t ) ).
+ENDMETHOD.</code></pre><p>Everything you do with <code>READ ENTITIES</code>, <code>MODIFY ENTITIES</code> and <code>COMMIT ENTITIES</code> is called <strong>EML (Entity Manipulation Language)</strong>. EML is also how other ABAP code, such as a report or an API class, talks to your business object. It lets you test the object before any Fiori app exists. Create a class that implements <code>if_oo_adt_classrun</code> and run it with F9 in ADT:</p><pre><code>METHOD if_oo_adt_classrun~main.
+  MODIFY ENTITIES OF ZI_PurchaseTrack
+    ENTITY PurchaseTrack
+    CREATE FIELDS ( PurOrder VendorId Plant NetAmount Currency )
+    WITH VALUE #( ( %cid = 'C1' PurOrder = '4500001234' VendorId = '100045'
+                    Plant = '1010' NetAmount = '15000.00' Currency = 'INR' ) )
+    MAPPED DATA(mapped) FAILED DATA(failed) REPORTED DATA(reported).
+
+  COMMIT ENTITIES RESPONSE OF ZI_PurchaseTrack
+    FAILED DATA(failed_commit) REPORTED DATA(reported_commit).
+
+  IF failed IS INITIAL AND failed_commit IS INITIAL.
+    out-&gt;write( 'Created' ).
+  ELSE.
+    out-&gt;write( 'Validation failed' ).
+  ENDIF.
+ENDMETHOD.</code></pre><p>Run it first with plant <code>1010</code> (a valid plant in your system) and then with <code>XXXX</code>. The second run should hit <code>failed</code> from the validation, and nothing is written to <code>ZPUR_TRACK</code>. This is a quick unit test of your validation logic, and it avoids a trip through the Fiori preview each time.</p><aside class="tip"><strong>Tip:</strong> The <code>%cid</code> is a content ID, a temporary key that you choose for newly created instances within one request. After <code>MAPPED</code> returns, you can look up the real key through it. Interviewers like candidates who can explain <code>%cid</code>, <code>%tky</code> and <code>%key</code> in one sentence each.</aside><p>With EML you can also call RAP business objects from classic code, such as a BAdI implementation in MM, which is how new custom objects coexist with existing ABAP. For the pushdown mindset behind this layering, read <a href="abap-on-hana-code-pushdown-examples.html">ABAP on HANA: Code Pushdown Techniques</a>.</p>
+<h2 id="sec-7"><span class="h2-n">07</span>Step 4: Projection, Metadata Extension, Service Definition and Binding</h2>
+<p>The interface layer (<code>ZI_</code>) is the reusable business object. For one particular app you expose a projection, so that each app can show only the fields it needs. Create the projection view with <code>define root view entity ... as projection on</code>:</p><pre><code>@EndUserText.label: 'Purchase Tracking - Projection'
+@Metadata.allowExtensions: true
+define root view entity ZC_PurchaseTrack
+  provider contract transactional_query
+  as projection on ZI_PurchaseTrack
+{
+  key PurOrder,
+      VendorId,
+      Plant,
+      NetAmount,
+      Currency,
+      Status,
+      LocalLastChanged,
+      _Item : redirected to composition child ZC_PurchaseTrackItem
+}</code></pre><p>Create the child projection <code>ZC_PurchaseTrackItem</code> as a projection on the item view, with <code>_Header : redirected to parent ZC_PurchaseTrack</code>. Then create a projection behavior definition that reuses the operations you want to expose:</p><pre><code>projection;
+strict ( 2 );
+
+define behavior for ZC_PurchaseTrack alias PurchaseTrack
+{
+  use create;
+  use update;
+  use delete;
+  use action markDelivered;
+  use association _Item { create; }
+}
+
+define behavior for ZC_PurchaseTrackItem alias Item
+{
+  use update;
+  use delete;
+  use association _Header;
+}</code></pre><p>UI annotations such as column order, filter fields and the action button belong in a <strong>metadata extension</strong> (DDLX), so the view stays clean. A minimal one adds <code>@UI.lineItem</code>, <code>@UI.selectionField</code> and <code>@UI.lineItem: [{ type: #FOR_ACTION, dataAction: 'markDelivered', label: 'Mark Delivered' }]</code> on the Status or key element.</p><p>Finally, publish the service:</p><ol><li>Create a <strong>Service Definition</strong> <code>ZUI_PURCHASETRACK</code> with <code>expose ZC_PurchaseTrack as PurchaseTrack;</code> and <code>expose ZC_PurchaseTrackItem as PurchaseItem;</code>.</li><li>Create a <strong>Service Binding</strong> of type <em>OData V4 - UI</em> (or V2 if your Fiori setup requires it) and activate it.</li><li>Click <em>Publish</em>. On an on-premise system this also registers the service for the Gateway runtime.</li><li>Select the entity set and click <em>Preview</em> to launch the generated Fiori Elements list report.</li></ol><aside class="interview"><strong>Interview angle:</strong> "What is the difference between a service definition and a service binding?" The definition decides <em>what</em> is exposed (entities and aliases) and is protocol-independent. The binding decides <em>how</em>, meaning the protocol, version and UI or Web API type. One definition can have several bindings, such as V2 for an old launchpad and V4 for a new one.</aside>
+<h2 id="sec-8"><span class="h2-n">08</span>Managed vs Unmanaged, Draft and Other Design Choices</h2>
+<p>Once the first object works, the next question is which RAP flavour to pick for a real requirement. These choices come up in design reviews and interviews alike.</p><table><thead><tr><th>Choice</th><th>Use when</th><th>Trade-off</th></tr></thead><tbody><tr><td>Managed</td><td>Greenfield custom object on its own tables</td><td>Least code. The framework handles buffer, locking and persistence.</td></tr><tr><td>Managed with additional/unmanaged save</td><td>You need to write to your tables and also call legacy logic at save</td><td>More code in the saver class (<code>cl_abap_behavior_saver</code>).</td></tr><tr><td>Unmanaged</td><td>You must reuse existing function modules or BAPIs, such as an MM posting</td><td>You write create, update, delete, lock and save yourself.</td></tr><tr><td>With draft</td><td>Long forms, many fields, users may stop halfway</td><td>Needs draft tables and a draft-aware ETag. More runtime overhead.</td></tr><tr><td>Query-only (custom entity)</td><td>Read data from non-HANA sources or compute it in ABAP</td><td>You implement the query in a class and get no transactional features.</td></tr></tbody></table><p>A typical MM or EWM example is posting a goods movement. You would not reimplement <code>BAPI_GOODSMVT_CREATE</code>. You wrap it in an unmanaged or additional-save scenario so that the standard posting logic stays intact. For a warehouse object with its own tables, such as a delivery-exception log, managed is the natural choice. If you work in EWM, see <a href="embedded-ewm-s4hana-setup-walkthrough.html">Setting Up Embedded EWM in S/4HANA</a> to understand which tables and APIs the standard process owns before extending it.</p><aside class="note"><strong>Clean core:</strong> RAP business objects you build as separate custom objects are consistent with clean-core thinking, because they do not modify standard code. Use released APIs and released CDS views as data sources where they exist, and avoid reading standard tables directly when a released view is available. What is released differs by release and by on-premise or cloud edition, so check the release state in ADT.</aside><p>One more habit to build is to keep business logic in the behavior pool or in separate, testable classes. Do not put it in the UI annotations or the service layer. That lets you test through EML and ABAP Unit, and reuse the logic from background jobs or other APIs.</p>
+<h2 id="sec-9"><span class="h2-n">09</span>Troubleshooting Common RAP Problems</h2>
+<p>RAP error messages are usually precise, but beginners often misread them. The table lists the symptoms we see most often on training sandboxes and how to resolve them. Message wording varies by release, so search for the cause, not the exact text.</p><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>BDEF will not activate and reports a missing implementation class or method</td><td>Behavior pool not generated or a handler method name does not match the BDEF</td><td>Use the quick fix to generate the pool. Check that each handler method matches the BDEF name exactly.</td></tr><tr><td>BDEF activation error about the ETag or a field that cannot be used</td><td><code>etag master</code> field is missing in the view or has no suitable timestamp type</td><td>Use a <code>TIMESTAMPL</code> field annotated <code>@Semantics.systemDateTime.localInstanceLastChangedAt: true</code>.</td></tr><tr><td>Mapping error on a field</td><td>Wrong table in <code>mapping for</code>, or a field is missing in the mapping</td><td>Map each CDS alias to the right database column. Check header versus item.</td></tr><tr><td>Preview opens but the list is empty</td><td>No data in the table, or an access control hides the rows</td><td>Create a record via the EML test class. Check any DCL role and your authorizations.</td></tr><tr><td>Preview shows no action button or no columns</td><td>Missing metadata extension, or <code>@Metadata.allowExtensions: true</code> not set on the projection</td><td>Add the DDLX with the <code>@UI</code> annotations and activate everything.</td></tr><tr><td>Service not found after transport to QA</td><td>Service binding not published in the target system</td><td>Open the binding in the target system and click <em>Publish</em>. On Gateway systems, check <code>/IWFND/MAINT_SERVICE</code>.</td></tr><tr><td>Short dump when saving</td><td><code>COMMIT WORK</code> or direct DB updates inside handler code</td><td>Remove them and use EML in local mode.</td></tr></tbody></table><p>For runtime problems on a Gateway-based system, check <code>/IWFND/ERROR_LOG</code> for backend errors and <code>/IWFND/GW_CLIENT</code> to fire requests manually. For handler code, set breakpoints in the behavior pool in ADT and debug from the Fiori preview session. Always test validation first with the EML class, so you know whether the problem is the logic or the UI.</p><aside class="warning"><strong>Warning:</strong> Transport the whole set together: tables, CDS views, BDEFs, the behavior pool, the DDLX, the service definition and the service binding. A missing object produces confusing activation errors in the target system, and the binding is the object people forget to publish.</aside>
+<h2 id="sec-10"><span class="h2-n">10</span>Interview Questions on RAP Basics</h2>
+<p>RAP appears in S/4HANA ABAP interviews, and increasingly in functional interviews at Indian IT services and captive centres, because functional consultants work closely with developers. Prepare short, structured answers to the following.</p><ol><li><strong>What are the main building blocks of RAP?</strong> CDS data model, behavior definition and implementation, projection and UI metadata, service definition and binding.</li><li><strong>Managed or unmanaged?</strong> Managed for new objects on your own tables. Unmanaged when you must reuse existing logic or APIs.</li><li><strong>What is the difference between a validation and a determination?</strong> A validation checks data and can reject the save. A determination calculates or derives values. Validations run on save, and determinations usually on modify.</li><li><strong>What does <code>IN LOCAL MODE</code> do?</strong> It skips authorization and feature checks and avoids re-triggering outer behavior, so use it inside your own handlers.</li><li><strong>Why do we need ETag?</strong> To detect that another user changed the record since it was read, which prevents lost updates.</li><li><strong>How does RAP differ from SEGW?</strong> SEGW needs hand-coded DPC/MPC implementations. RAP generates the service from CDS and BDEF and gives you a transactional framework.</li><li><strong>How would you test a RAP object without a UI?</strong> With EML in an <code>if_oo_adt_classrun</code> class or an ABAP Unit test.</li></ol><aside class="interview"><strong>Scenario question:</strong> "The business wants a custom follow-up log on inbound deliveries in EWM, with a status action and a plant check. How would you build it?" Answer with the flow: custom table, root and child CDS, managed BDEF with validation and action, projection plus DDLX, then service binding. Mention that you would read standard delivery data through released CDS views or APIs rather than writing to standard tables.</aside><p>If you are building your profile, pair RAP with solid MM or EWM process knowledge. See the <a href="top-30-sap-mm-interview-questions-2026.html">Top 30 SAP MM Interview Questions</a> for the functional side. Practising on an S/4HANA sandbox with ADT matters more than memorising definitions, because interviewers quickly spot someone who has never activated a BDEF.</p>
+
+
+      
+
+      <div class="ai-optin" id="lead-optin">
+        <div class="optin-icon">🎁</div>
+        <strong>Free: SAP MM &amp; EWM video course + interview kit</strong>
+        <p>Get the 40+ lesson playlist, the most-asked interview questions and our 90-day roadmap on WhatsApp.</p>
+        <form class="ttm-optin-form" data-source="blog:abap-restful-application-programming-model-rap-basics">
+          <input name="name" required placeholder="Your name" autocomplete="name" />
+          <input name="phone" required placeholder="WhatsApp number" autocomplete="tel" inputmode="tel" />
+          <input name="email" type="email" placeholder="Email (optional)" autocomplete="email" />
+          <button type="submit" class="btn btn-primary">Send me the free kit</button>
+        </form>
+        <div class="ttm-optin-done" hidden></div>
+      </div>
+
+      <aside class="ai-batch-cta ai-batch-cta-end"><div><strong>Ready to go from reading to doing?</strong> Practise everything in this guide on a live S/4HANA system in our SAP ABAP batch — weekday &amp; weekend options, free demo first.</div><a class="btn btn-primary" href="/?module=abap&amp;utm_source=blog&amp;utm_medium=article_cta&amp;utm_campaign=end&amp;utm_content=abap-restful-application-programming-model-rap-basics#top">Join the free SAP ABAP demo →</a></aside>
+
+      <h2 id="faqs"><span class="h2-n">?</span>Frequently asked questions</h2>
+      <details class="ai-faq"><summary>What are the parts of the ABAP RESTful Application Programming model?</summary><p>RAP has three parts. The data model uses CDS view entities with compositions, the behavior part uses a behavior definition (BDEF) and an implementation class, and the service part uses a service definition and a service binding that expose the object as OData V2 or V4. Projection views and metadata extensions sit on top for a specific UI.</p></details><details class="ai-faq"><summary>What is the ABAP restful programming model (RAP) and how is it different from classic ABAP?</summary><p>RAP is a framework for building transactional, OData-based applications on the ABAP platform. Classic ABAP relies on dynpros, function modules and hand-coded SEGW services, whereas RAP generates the service and handles locking, buffering and saving from declarative CDS and BDEF definitions. You write custom code only for validations, determinations and actions.</p></details><details class="ai-faq"><summary>Is the SAP RESTful ABAP programming model available in on-premise S/4HANA or only in the cloud?</summary><p>RAP is available in on-premise S/4HANA and in the ABAP Environment on SAP BTP. The feature set depends on the release, for example draft or OData V4 support, so check your system&#x27;s release before using newer syntax. Development always happens in ADT for Eclipse, not in SAP GUI.</p></details><details class="ai-faq"><summary>Do I need to learn RAP if I am an SAP MM or EWM functional consultant?</summary><p>You do not need to become a developer, but reading CDS views and a BDEF helps you write precise specifications and review custom Fiori apps. Many consultants who can prototype a small RAP object on a sandbox stand out in workshops. Basic ABAP knowledge is enough to start.</p></details><details class="ai-faq"><summary>Does RAP replace SEGW and BOPF in S/4HANA?</summary><p>For new custom development, RAP is the recommended choice. Existing SEGW services and BOPF-based standard objects continue to work and are still supported, so you do not need to migrate them just because RAP exists. Many standard apps use a mix of these technologies.</p></details><details class="ai-faq"><summary>Do I need JavaScript to build Fiori apps with the ABAP RAP model?</summary><p>No. With Fiori Elements, the list report and object page are generated from CDS and metadata extension annotations, so an ABAP developer can deliver a working transactional app without front-end code. Custom UI5 is only required for layouts that Fiori Elements cannot produce.</p></details><details class="ai-faq"><summary>What is EML in RAP?</summary><p>EML stands for Entity Manipulation Language. It is the ABAP syntax (READ ENTITIES, MODIFY ENTITIES, COMMIT ENTITIES) for working with RAP business objects from handler code, reports or tests. Using EML instead of direct SQL keeps the transactional buffer and the validations intact.</p></details>
+
+      <div class="related"><div class="flow-label">Keep learning</div><div class="rel-grid"><a class="rel-card" href="abap-managed-database-procedures-amdp-step-by-step.html"><img src="covers/abap-managed-database-procedures-amdp-step-by-step.svg" alt="" loading="lazy" /><span>Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide</span></a><a class="rel-card" href="availability-check-atp-s4hana-sd-consultants.html"><img src="covers/availability-check-atp-s4hana-sd-consultants.svg" alt="" loading="lazy" /><span>Mastering Availability Check (ATP) in SAP S/4HANA for SD Consultants</span></a><a class="rel-card" href="document-splitting-configuration-s4hana-step-by-step.html"><img src="covers/document-splitting-configuration-s4hana-step-by-step.svg" alt="" loading="lazy" /><span>Document Splitting Configuration in S/4HANA: A Step-by-Step Guide for Consultants</span></a></div></div>
+
+      <div class="blog-course-cta ai-cta">
+        <h3>Learn SAP hands-on with theTechMentor</h3>
+        <p>Live weekday &amp; weekend batches or 24/7 recorded courses, with S/4HANA practice server access and interview preparation.</p>
+        <div class="blog-cta-actions">
+          <a href="../index.html#pricing" class="btn btn-primary">See programs &amp; fees</a>
+          <a href="../index.html#enroll" class="btn btn-outline">Book a free 15-min call</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand brand-light"><img src="../images/logo-mark.svg" alt="" width="32" height="32" /><span>the<b>Tech</b>Mentor</span></a>
+        <p>Online SAP S/4HANA academy for logistics, procurement and warehouse careers.</p>
+      </div>
+      <div><h4>Courses</h4><ul><li><a href="../index.html#courses">All courses</a></li><li><a href="../index.html#paths">Career paths</a></li><li><a href="../index.html#formats">Live vs self-paced</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="../digital-products">Digital Products</a></li><li><a href="index.html">Blog</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../index.html#advisor">Free counselling</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@youronementor.com">info@youronementor.com</a></li><li><a href="https://wa.me/917848942021" target="_blank" rel="noopener noreferrer">WhatsApp +91 78489 42021</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><p>© 2026 theTechMentor. SAP and S/4HANA are trademarks of SAP SE; theTechMentor is not affiliated with SAP SE.</p></div>
+    <div class="footer-wordmark" aria-hidden="true"><img src="../images/footer-wordmark.webp?v=3" alt="" width="2000" height="306" loading="lazy" /></div>
+  </footer>
+  <script src="blog-leads.js"></script>
+  <script>document.querySelector(".nav-toggle")?.addEventListener("click",function(){var l=document.querySelector(".nav-links");var o=l.classList.toggle("open");this.setAttribute("aria-expanded",String(o));});</script>
+</body>
+</html>

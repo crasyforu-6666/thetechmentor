@@ -383,5 +383,12 @@
   "slug": "accounts-payable-s4hana-vendor-invoices-credit-memos-down-payments",
   "title": "Accounts Payable in S/4HANA: Vendor Invoices, Credit Memos and Down Payments",
   "date": "2026-12-17"
+ },
+ {
+  "topic": "ABAP RESTful Application Programming model (RAP) basics",
+  "module": "ABAP",
+  "slug": "abap-restful-application-programming-model-rap-basics",
+  "title": "ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants",
+  "date": "2026-12-17"
  }
 ]
