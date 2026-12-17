@@ -962,5 +962,29 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-16",
     excerpt: "Moving from L1/L2 support to SAP functional consulting means shifting from fixing tickets to designing processes. A practical plan for MM and EWM learners in India.",
     imageUrl: "https://youronementor.com/blog/covers/switching-from-it-support-to-sap-functional-consulting.svg"
+  },
+  {
+    id: "post_1797501607627",
+    title: "Accounts Payable in S/4HANA: Vendor Invoices, Credit Memos and Down Payments",
+    slug: "accounts-payable-s4hana-vendor-invoices-credit-memos-down-payments",
+    category: "Tutorial",
+    badge: "SAP FI-AP TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 17, 2026",
+    isoDate: "2026-12-17",
+    excerpt: "How accounts payable works in S/4HANA: vendor invoices from MM and FI, credit memos, down payments, payment runs, key configuration and the errors you will meet.",
+    imageUrl: "https://youronementor.com/blog/covers/accounts-payable-s4hana-vendor-invoices-credit-memos-down-payments.svg"
+  },
+  {
+    id: "post_1797525708805",
+    title: "ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants",
+    slug: "abap-restful-application-programming-model-rap-basics",
+    category: "Tutorial",
+    badge: "ABAP RAP TUTORIAL",
+    readTime: "17 min read",
+    date: "Dec 17, 2026",
+    isoDate: "2026-12-17",
+    excerpt: "Understand the ABAP RESTful Application Programming Model (RAP) from CDS to OData: BDEF, behavior pools, actions, EML and a worked MM purchase-tracking app.",
+    imageUrl: "https://youronementor.com/blog/covers/abap-restful-application-programming-model-rap-basics.svg"
   }
 ];
