@@ -3,16 +3,18 @@
 // Free: FREE_QUESTIONS-question interviews, FREE_INTERVIEWS_PER_MONTH per rolling 30 days.
 // Pro: full interviews, 10 per rolling 30 days. ₹699/month monthly, or ₹499/month billed yearly.
 // Unlimited: 30 per rolling 30 days (fair use). ₹1,199/month monthly, or ₹999/month billed yearly.
-// Razorpay Subscriptions: /billing/subscribe -> Checkout -> /billing/verify; the webhook keeps renewals in sync.
-// Day / Week pass: one-time Razorpay Order. /billing/pass -> Checkout -> /billing/pass/verify (webhook: order.paid).
+// Cashfree Subscriptions: /billing/subscribe -> subscriptionsCheckout -> /billing/verify; the webhook keeps renewals in sync.
+// The authorisation payment is the first period's price; Cashfree charges renewals from the next period on.
+// Day / Week pass: one-time Cashfree order. /billing/pass -> checkout -> /billing/pass/verify (webhook: PAYMENT_SUCCESS).
 // A pass gives full interviews (Pro grading) up to its count until it expires; validity starts at payment.
 
 import { settings } from "./config.ts";
 import { sql } from "./db.ts";
 import { HttpError, type User } from "./http.ts";
+import { cashfree, CashfreeError, cf, cfNote, cfPhone, readWebhook } from "../_shared/cashfree.ts";
 
 const WINDOW_MS = 30 * 24 * 3600 * 1000;
-// Statuses that keep the plan until current_period_end ("pending" = Razorpay retrying a failed renewal).
+// Statuses that keep the plan until current_period_end ("pending" = Cashfree ON_HOLD after a failed renewal).
 const PAID_STATUSES = ["active", "pending", "cancelled", "completed"];
 // A late webhook carrying one of these must not undo a subscription that is already paid.
 const PRE_PAYMENT_STATUSES = ["created", "authenticated"];
@@ -36,12 +38,11 @@ const validLabel = (h: number) => (h % 24 === 0 ? (h === 24 ? "24 hours" : `${h 
 function passView(p: PassDef) {
   return {
     key: p.key, name: p.name, price_inr: p.inr, interviews: p.interviews, valid_hours: p.hours,
-    valid_for: validLabel(p.hours), available: settings.razorpayReady,
+    valid_for: validLabel(p.hours), available: cashfree.ready,
   };
 }
 
 const months = (p: PaidPlan) => (p.billing === "yearly" ? 12 : 1);
-const razorpayPlanId = (p: PaidPlan) => settings.razorpayPlans[p.key] ?? "";
 const monthlyInr = (tier: string) => (tier === "pro" ? settings.proMonthlyInr : settings.unlimitedMonthlyInr);
 const perMonthInr = (p: PaidPlan) =>
   p.billing === "yearly" ? (p.tier === "pro" ? settings.proYearlyInrPerMonth : settings.unlimitedYearlyInrPerMonth) : monthlyInr(p.tier);
@@ -64,12 +65,16 @@ function planView(p: PaidPlan) {
     billed_every: p.billing === "yearly" ? "year" : "month",
     save_percent: p.billing === "yearly" ? Math.round(100 * (1 - per / monthlyInr(p.tier))) : 0,
     interviews_per_month: quota(p.tier),
-    available: Boolean(razorpayPlanId(p)),
+    available: settings.paymentsEnabled,
   };
 }
 
-const planForRazorpayId = (id: unknown) =>
-  id ? Object.values(PLANS).find((p) => razorpayPlanId(p) === id)?.key ?? null : null;
+/** Cashfree plan id for a plan at today's price, e.g. ttm_pro_monthly_699. */
+const cashfreePlanId = (p: PaidPlan) => `ttm_${p.key}_${billedInr(p)}`;
+const planFromCashfreeId = (id: unknown) => {
+  const m = /^ttm_([a-z]+_(?:monthly|yearly))_\d+$/.exec(String(id ?? ""));
+  return m && PLANS[m[1]] ? m[1] : null;
+};
 
 /** The plans a user on `current` can move to. */
 export function upgradeOffer(current = "free") {
@@ -87,7 +92,7 @@ export function upgradeOffer(current = "free") {
     plans,
     passes: Object.values(PASSES).map(passView),
     payments_enabled: settings.paymentsEnabled,
-    passes_enabled: settings.razorpayReady,
+    passes_enabled: cashfree.ready,
     subscribe_endpoint: "/billing/subscribe",
     pass_endpoint: "/billing/pass",
   };
@@ -98,7 +103,7 @@ type SubRow = {
   plan_key: string | null; current_period_end: Date | null; raw: Record<string, unknown> | null;
 };
 
-const subPlanKey = (s: SubRow) => s.plan_key ?? planForRazorpayId(s.raw?.plan_id) ?? "pro_monthly";
+const subPlanKey = (s: SubRow) => s.plan_key ?? planFromCashfreeId(s.raw?.plan_id) ?? "pro_monthly";
 
 export async function activeSubscriptions(userId: string): Promise<SubRow[]> {
   return await sql<SubRow[]>`
@@ -213,93 +218,58 @@ export async function userPlan(user: User): Promise<PlanInfo> {
     limit: settings.freeInterviewsPerMonth, pass: null };
 }
 
-// ------------------------------------------------------------------ Razorpay
+// ------------------------------------------------------------------ Cashfree
 
-async function razorpay(method: string, path: string, body?: unknown): Promise<Record<string, unknown>> {
-  if (!settings.razorpayReady) throw new HttpError(503, "Payments are not set up yet");
-  let r: Response;
+async function cashfreeCall(method: string, path: string, body?: unknown, idem?: string): Promise<Record<string, unknown>> {
+  if (!cashfree.ready) throw new HttpError(503, "Payments are not set up yet");
   try {
-    r = await fetch(settings.razorpayApiUrl + path, {
-      method,
-      headers: {
-        Authorization: "Basic " + btoa(`${settings.razorpayKeyId}:${settings.razorpayKeySecret}`),
-        "Content-Type": "application/json",
-      },
-      body: body ? JSON.stringify(body) : undefined,
-      signal: AbortSignal.timeout(20_000),
-    });
+    return await cf(method, path, body, idem);
   } catch (e) {
-    console.warn(`razorpay ${method} ${path} failed: ${e}`);
-    throw new HttpError(502, "Payment service is unreachable, please try again");
+    if (e instanceof CashfreeError) {
+      throw new HttpError(502, e.status === 0 ? "Payment service is unreachable, please try again" : "Payment service refused the request, please try again");
+    }
+    throw e;
   }
-  if (r.status >= 400) {
-    console.warn(`razorpay ${method} ${path} -> ${r.status} ${(await r.text()).slice(0, 500)}`);
-    throw new HttpError(502, "Payment service refused the request, please try again");
-  }
-  return await r.json();
 }
 
-async function hmacHex(secret: string, message: Uint8Array<ArrayBuffer>): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, message));
-  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
-}
+/** Cashfree subscription status -> the statuses this module stores. */
+const STATUS_MAP: Record<string, string> = {
+  INITIALIZED: "created", BANK_APPROVAL_PENDING: "authenticated", ACTIVE: "active", ON_HOLD: "pending",
+  CANCELLED: "cancelled", CUSTOMER_CANCELLED: "cancelled", PAUSED: "cancelled", CUSTOMER_PAUSED: "cancelled",
+  COMPLETED: "completed",
+};
+const mapStatus = (s: unknown) => STATUS_MAP[String(s ?? "").toUpperCase()] ?? "halted";
+const DAY = 24 * 3600 * 1000;
+const periodMs = (key: string | null) => (key && PLANS[key]?.billing === "yearly" ? 366 : 31) * DAY;
 
-function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
-
-async function validSignature(message: string, signature: string) {
-  const secret = settings.razorpayKeySecret;
-  return Boolean(secret) && safeEqual(await hmacHex(secret, new TextEncoder().encode(message)), signature);
-}
-
-/** Subscription Checkout signs `payment_id|subscription_id`. */
-export const validCheckoutSignature = (paymentId: string, subscriptionId: string, signature: string) =>
-  validSignature(`${paymentId}|${subscriptionId}`, signature);
-
-/** Order Checkout (passes) signs `order_id|payment_id`. */
-export const validOrderSignature = (orderId: string, paymentId: string, signature: string) =>
-  validSignature(`${orderId}|${paymentId}`, signature);
-
-export async function validWebhookSignature(body: Uint8Array<ArrayBuffer>, signature: string) {
-  const secret = settings.razorpayWebhookSecret;
-  return Boolean(secret) && safeEqual(await hmacHex(secret, body), signature);
-}
-
-const ts = (v: unknown) => (v ? new Date(Number(v) * 1000) : null);
-
-/** Saves a Razorpay subscription entity. `paid` = a verified Checkout payment was just made. */
+/** Saves a Cashfree subscription entity. `paid` = the buyer just completed checkout and Cashfree shows it ACTIVE. */
 export async function upsertSubscription(
   entity: Record<string, unknown>, opts: { userId?: string; paid?: boolean } = {},
 ): Promise<SubRow | null> {
-  const sid = String(entity.id ?? "");
+  const sid = String(entity.subscription_id ?? "");
   if (!sid) return null;
-  const notes = (entity.notes ?? {}) as Record<string, string>;
+  const tags = (entity.subscription_tags ?? {}) as Record<string, string>;
   const [existing] = await sql<SubRow[]>`select * from interview.subscriptions where provider_subscription_id = ${sid}`;
-  const owner = opts.userId ?? notes.user_id ?? existing?.user_id;
+  const owner = opts.userId ?? tags.user_id ?? existing?.user_id;
   if (!owner || !/^[0-9a-f-]{36}$/i.test(owner)) {
-    console.warn(`razorpay subscription ${sid} has no user, ignored`);
+    console.warn(`cashfree subscription ${sid} has no user, ignored`);
     return null;
   }
-  let status = String(entity.status ?? "created");
-  let end = ts(entity.current_end);
-  const key = notes.plan ?? planForRazorpayId(entity.plan_id) ?? existing?.plan_key ?? null;
-  if (opts.paid && PRE_PAYMENT_STATUSES.includes(status)) {
-    // Checkout succeeded but Razorpay has not marked the charge yet: unlock now, the webhook corrects it.
-    status = "active";
-    end ??= new Date(Date.now() + (key && PLANS[key]?.billing === "yearly" ? 366 : 31) * 24 * 3600 * 1000);
-  }
-  const raw = Object.fromEntries(["id", "plan_id", "status", "current_start", "current_end", "charge_at", "paid_count",
-    "remaining_count", "short_url", "ended_at"].map((k) => [k, entity[k] ?? null])) as never;
+  // deno-lint-ignore no-explicit-any
+  const planId = String((entity.plan_details as any)?.plan_id ?? "");
+  const key = tags.plan ?? planFromCashfreeId(planId) ?? existing?.plan_key ?? null;
   const planKey = key && PLANS[key] ? key : null;
+  const status = mapStatus(entity.subscription_status);
+  // The paid period runs until the next scheduled charge (+1 day so a charge on that day has time to land).
+  const next = entity.next_schedule_date ? new Date(String(entity.next_schedule_date)) : null;
+  let end = status === "active" && next && !isNaN(next.getTime()) ? new Date(next.getTime() + DAY) : null;
+  if (opts.paid && status === "active") end ??= new Date(Date.now() + periodMs(planKey));
+  const raw = Object.fromEntries(["subscription_id", "cf_subscription_id", "subscription_status", "next_schedule_date",
+    "subscription_first_charge_time", "subscription_expiry_time"].map((k) => [k, entity[k] ?? null])) as never;
   if (!existing) {
     const [row] = await sql<SubRow[]>`
       insert into interview.subscriptions (user_id, provider, provider_subscription_id, status, plan_key, current_period_end, raw)
-      values (${owner}, 'razorpay', ${sid}, ${status}, ${planKey}, ${end}, ${sql.json(raw)})
+      values (${owner}, 'cashfree', ${sid}, ${status}, ${planKey}, ${end}, ${sql.json({ ...(raw as object), plan_id: planId } as never)})
       on conflict (provider_subscription_id) do nothing returning *`;
     if (row) return row;
   }
@@ -307,73 +277,133 @@ export async function upsertSubscription(
   const [row] = await sql<SubRow[]>`
     update interview.subscriptions set
       status = case when ${keepStatus} then status else ${status} end,
-      current_period_end = coalesce(${end}, current_period_end),
+      current_period_end = greatest(coalesce(${end}, current_period_end), current_period_end),
       plan_key = coalesce(${planKey}, plan_key),
-      raw = ${sql.json(raw)},
+      raw = ${sql.json({ ...(raw as object), plan_id: planId } as never)},
       updated_at = now()
     where provider_subscription_id = ${sid} returning *`;
   return row ?? null;
 }
 
+/** Creates the Cashfree plan for a price once. Its id carries the price, so a price change makes a new plan. */
+const planReady = new Set<string>();
+async function ensureCashfreePlan(p: PaidPlan): Promise<string> {
+  const id = cashfreePlanId(p);
+  if (planReady.has(id)) return id;
+  try {
+    await cf("GET", `/plans/${encodeURIComponent(id)}`);
+  } catch (e) {
+    if (!(e instanceof CashfreeError) || e.status !== 404) {
+      throw new HttpError(503, "That plan is not available yet");
+    }
+    try {
+      await cf("POST", "/plans", {
+        plan_id: id,
+        plan_name: `AI Mock Interview ${TIER_NAME[p.tier]} ${p.billing === "yearly" ? "Yearly" : "Monthly"}`,
+        plan_type: "PERIODIC",
+        plan_currency: "INR",
+        plan_recurring_amount: billedInr(p),
+        plan_max_amount: billedInr(p),
+        plan_max_cycles: totalCount(p),
+        plan_intervals: 1,
+        plan_interval_type: p.billing === "yearly" ? "YEAR" : "MONTH",
+        plan_note: "youronementor.com AI Mock Interview",
+      }, id);
+    } catch {
+      throw new HttpError(503, "That plan is not available yet");
+    }
+  }
+  planReady.add(id);
+  return id;
+}
+
+function customer(user: User, body: Record<string, unknown>) {
+  const phone = cfPhone(String(body.phone ?? ""));
+  if (!phone) throw new HttpError(422, { message: "Please enter your mobile number to pay", code: "phone_required" });
+  return {
+    customer_name: (user.name || user.email || "Learner").slice(0, 100),
+    customer_email: user.email ?? "",
+    customer_phone: phone,
+  };
+}
+
+/** Where Cashfree sends the buyer back: the site (or a Vercel preview of it) they paid from. */
+const returnUrl = (q: string, body: Record<string, unknown>) => {
+  const o = String(body.return_origin ?? "");
+  const base = /^https:\/\/([a-z0-9-]+\.)*youronementor\.com$|^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(o) ? o : settings.siteUrl.replace(/\/$/, "");
+  return `${base}/mock-interview?${q}`;
+};
+const webhookUrl = () => `${settings.supabaseUrl.replace(/\/$/, "")}/functions/v1/interview/billing/webhook`;
+
 // ------------------------------------------------------------------ routes
 
-export async function subscribe(user: User, planKey: string) {
+export async function subscribe(user: User, planKey: string, body: Record<string, unknown> = {}) {
   const plan = PLANS[planKey];
   if (!plan) throw new HttpError(422, "plan must be one of pro_monthly, pro_yearly, unlimited_monthly, unlimited_yearly");
   const current = await userPlan(user);
   const currentTier = current.source === "pass" ? "free" : current.plan; // a pass does not block buying a plan
   if (TIER_RANK[currentTier] >= TIER_RANK[plan.tier]) throw new HttpError(409, `You already have ${TIER_NAME[currentTier]}`);
   if (!settings.paymentsEnabled) throw new HttpError(503, "Payments are not set up yet");
-  if (!razorpayPlanId(plan)) throw new HttpError(503, "That plan is not available yet");
-  const entity = await razorpay("POST", "/subscriptions", {
-    plan_id: razorpayPlanId(plan), total_count: totalCount(plan), quantity: 1, customer_notify: 1,
-    notes: { user_id: user.id, plan: plan.key, product: "youronementor.com/mock-interview" },
-  });
-  await upsertSubscription(entity, { userId: user.id });
+  const cust = customer(user, body);
+  const planId = await ensureCashfreePlan(plan);
+  const sid = `ttm_sub_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const period = periodMs(plan.key);
+  // The authorisation charge is the first period's price (kept, not refunded); renewals start one period later.
+  const entity = await cashfreeCall("POST", "/subscriptions", {
+    subscription_id: sid,
+    customer_details: cust,
+    plan_details: { plan_id: planId },
+    authorization_details: { authorization_amount: billedInr(plan), authorization_amount_refund: false, payment_methods: ["upi", "card"] },
+    subscription_meta: { return_url: returnUrl(`sub=${sid}`, body), notification_channel: ["EMAIL", "SMS"] },
+    subscription_first_charge_time: new Date(Date.now() + period).toISOString(),
+    subscription_expiry_time: new Date(Date.now() + period * (totalCount(plan) + 1)).toISOString(),
+    subscription_tags: { user_id: user.id, plan: plan.key, product: "youronementor.com/mock-interview" },
+  }, sid);
+  await upsertSubscription({ ...entity, subscription_id: sid, subscription_tags: { user_id: user.id, plan: plan.key } }, { userId: user.id });
   const v = planView(plan);
   return {
-    subscription_id: entity.id,
-    short_url: entity.short_url ?? null,
+    subscription_id: sid,
     checkout: {
-      key: settings.razorpayKeyId,
-      subscription_id: entity.id,
-      name: "YourOneMentor",
+      kind: "subscription",
+      mode: cashfree.mode,
+      subscription_session_id: entity.subscription_session_id,
+      subscription_id: sid,
       description: `AI Mock Interview ${v.name} · ₹${billedInr(plan).toLocaleString("en-IN")}/${v.billed_every}`,
-      prefill: { name: user.name ?? "", email: user.email ?? "" },
-      notes: { user_id: user.id },
     },
   };
 }
 
+async function stopRenewal(sid: string, userId: string) {
+  const e = await cashfreeCall("POST", `/subscriptions/${encodeURIComponent(sid)}/manage`, { subscription_id: sid, action: "CANCEL" });
+  await upsertSubscription({ ...e, subscription_id: sid }, { userId });
+}
+
 export async function verify(user: User, body: Record<string, unknown>) {
-  const pid = String(body.razorpay_payment_id ?? "").slice(0, 64);
-  const sid = String(body.razorpay_subscription_id ?? "").slice(0, 64);
-  const sig = String(body.razorpay_signature ?? "").slice(0, 256);
-  if (!pid || !sid || !sig || !(await validCheckoutSignature(pid, sid, sig))) throw new HttpError(400, "Payment could not be verified");
+  const sid = String(body.subscription_id ?? "").slice(0, 64);
+  if (!sid) throw new HttpError(400, "Payment could not be verified");
   const [row] = await sql<SubRow[]>`select * from interview.subscriptions where provider_subscription_id = ${sid}`;
   if (!row || row.user_id !== user.id) throw new HttpError(404, "Subscription not found");
-  const entity = await razorpay("GET", `/subscriptions/${encodeURIComponent(sid)}`);
-  const fresh = await upsertSubscription(entity, { userId: user.id, paid: true });
-  if (fresh?.plan_key && PLANS[fresh.plan_key]?.tier === "unlimited") {
+  const entity = await cashfreeCall("GET", `/subscriptions/${encodeURIComponent(sid)}`);
+  // deno-lint-ignore no-explicit-any
+  const authOk = String((entity.authorisation_details as any)?.authorization_status ?? "ACTIVE").toUpperCase() === "ACTIVE";
+  const fresh = await upsertSubscription(entity, { userId: user.id, paid: authOk });
+  if (fresh?.status === "active" && fresh.plan_key && PLANS[fresh.plan_key]?.tier === "unlimited") {
     // After an upgrade to Unlimited, the old Pro subscription stops renewing (its paid period still runs out).
     for (const old of await activeSubscriptions(user.id)) {
-      if (old.provider_subscription_id === fresh.provider_subscription_id || old.provider !== "razorpay" || old.status !== "active") continue;
-      try {
-        const e = await razorpay("POST", `/subscriptions/${encodeURIComponent(old.provider_subscription_id)}/cancel`, { cancel_at_cycle_end: 1 });
-        await upsertSubscription(e, { userId: user.id });
-      } catch {
+      if (old.provider_subscription_id === fresh.provider_subscription_id || old.provider !== "cashfree" || old.status !== "active") continue;
+      try { await stopRenewal(old.provider_subscription_id, user.id); } catch {
         console.warn(`could not stop old subscription ${old.provider_subscription_id} after upgrade`);
       }
     }
   }
-  return planInfoView(await userPlan(user));
+  const info = planInfoView(await userPlan(user));
+  return fresh?.status === "active" ? info : { ...info, pending: true };
 }
 
 export async function cancel(user: User) {
   const sub = await activeSubscription(user.id);
-  if (!sub || sub.provider !== "razorpay") throw new HttpError(404, "No active subscription to cancel");
-  const e = await razorpay("POST", `/subscriptions/${encodeURIComponent(sub.provider_subscription_id)}/cancel`, { cancel_at_cycle_end: 1 });
-  await upsertSubscription(e, { userId: user.id });
+  if (!sub || sub.provider !== "cashfree") throw new HttpError(404, "No active subscription to cancel");
+  await stopRenewal(sub.provider_subscription_id, user.id);
   return planInfoView(await userPlan(user));
 }
 
@@ -389,69 +419,80 @@ async function markPassPaid(orderId: string, paymentId: string, userId?: string)
   return rows.length > 0;
 }
 
-export async function buyPass(user: User, passKey: string) {
+/** Asks Cashfree whether a pass order is paid (for the full amount) and unlocks it if so. */
+async function settlePass(orderId: string, userId?: string): Promise<boolean> {
+  const [row] = await sql<{ amount_inr: number }[]>`select amount_inr from interview.passes where provider_order_id = ${orderId}`;
+  if (!row) return false;
+  const order = await cashfreeCall("GET", `/orders/${encodeURIComponent(orderId)}`);
+  if (order.order_status !== "PAID" || Number(order.order_amount) < Number(row.amount_inr)) return false;
+  let pid = "";
+  try {
+    const pays = await cf("GET", `/orders/${encodeURIComponent(orderId)}/payments`) as unknown as Record<string, unknown>[];
+    pid = String((Array.isArray(pays) ? pays : []).find((p) => p.payment_status === "SUCCESS")?.cf_payment_id ?? "");
+  } catch { /* the order is PAID either way */ }
+  await markPassPaid(orderId, pid || String(order.cf_order_id ?? orderId), userId);
+  return true;
+}
+
+export async function buyPass(user: User, passKey: string, body: Record<string, unknown> = {}) {
   const def = PASSES[passKey];
   if (!def) throw new HttpError(422, `pass must be one of ${Object.keys(PASSES).join(", ")}`);
-  if (!settings.razorpayReady) throw new HttpError(503, "Payments are not set up yet");
+  if (!cashfree.ready) throw new HttpError(503, "Payments are not set up yet");
   const current = await userPlan(user);
   if (current.plan === "unlimited") throw new HttpError(409, "You already have Unlimited");
-  const amount = def.inr * 100; // paise
-  const order = await razorpay("POST", "/orders", {
-    amount, currency: "INR", receipt: `pass_${crypto.randomUUID().slice(0, 12)}`,
-    notes: { user_id: user.id, pass: def.key, product: "youronementor.com/mock-interview" },
-  });
-  const orderId = String(order.id ?? "");
-  if (!orderId) throw new HttpError(502, "Payment service refused the request, please try again");
+  const cust = customer(user, body);
+  const orderId = `pass_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
   await sql`
-    insert into interview.passes (user_id, pass_key, interviews, valid_hours, amount_inr, provider_order_id)
-    values (${user.id}, ${def.key}, ${def.interviews}, ${def.hours}, ${def.inr}, ${orderId})`;
+    insert into interview.passes (user_id, pass_key, interviews, valid_hours, amount_inr, provider, provider_order_id)
+    values (${user.id}, ${def.key}, ${def.interviews}, ${def.hours}, ${def.inr}, 'cashfree', ${orderId})`;
+  const order = await cashfreeCall("POST", "/orders", {
+    order_id: orderId,
+    order_amount: def.inr,
+    order_currency: "INR",
+    customer_details: { customer_id: `u${user.id.replace(/-/g, "")}`.slice(0, 50), ...cust },
+    order_meta: { return_url: returnUrl(`pass_order=${orderId}`, body), notify_url: webhookUrl() },
+    order_note: cfNote(`AI Mock Interview ${def.name} ${def.interviews} interviews`),
+    order_tags: { user_id: user.id, pass: def.key, product: "youronementor.com/mock-interview" },
+  }, orderId);
   return {
     order_id: orderId,
     checkout: {
-      key: settings.razorpayKeyId,
+      kind: "order",
+      mode: cashfree.mode,
+      payment_session_id: order.payment_session_id,
       order_id: orderId,
-      amount,
-      currency: "INR",
-      name: "YourOneMentor",
       description: `AI Mock Interview ${def.name} · ${def.interviews} full interviews in ${validLabel(def.hours)}`,
-      prefill: { name: user.name ?? "", email: user.email ?? "" },
-      notes: { user_id: user.id },
     },
   };
 }
 
 export async function verifyPass(user: User, body: Record<string, unknown>) {
-  const pid = String(body.razorpay_payment_id ?? "").slice(0, 64);
-  const oid = String(body.razorpay_order_id ?? "").slice(0, 64);
-  const sig = String(body.razorpay_signature ?? "").slice(0, 256);
-  if (!pid || !oid || !sig || !(await validOrderSignature(oid, pid, sig))) throw new HttpError(400, "Payment could not be verified");
+  const oid = String(body.order_id ?? "").slice(0, 64);
+  if (!oid) throw new HttpError(400, "Payment could not be verified");
   const [row] = await sql<{ user_id: string }[]>`select user_id from interview.passes where provider_order_id = ${oid}`;
   if (!row || row.user_id !== user.id) throw new HttpError(404, "Pass not found");
-  await markPassPaid(oid, pid, user.id);
-  return planInfoView(await userPlan(user));
+  const ok = await settlePass(oid, user.id);
+  const info = planInfoView(await userPlan(user));
+  return ok ? info : { ...info, pending: true };
 }
 
 export async function webhook(req: Request) {
-  const body = new Uint8Array(await req.arrayBuffer());
-  if (!(await validWebhookSignature(body, req.headers.get("x-razorpay-signature") ?? ""))) throw new HttpError(400, "Bad signature");
-  let event: Record<string, unknown>;
-  try {
-    event = JSON.parse(new TextDecoder().decode(body));
-  } catch {
-    throw new HttpError(400, "Bad JSON");
-  }
-  if (String(event.event ?? "").startsWith("subscription.")) {
-    // deno-lint-ignore no-explicit-any
-    const entity = (event.payload as any)?.subscription?.entity ?? {};
-    await upsertSubscription(entity);
-  } else if (event.event === "order.paid") {
-    // A pass paid while the browser closed before /billing/pass/verify.
-    // deno-lint-ignore no-explicit-any
-    const p = event.payload as any;
-    const order = p?.order?.entity ?? {}, payment = p?.payment?.entity ?? {};
-    if (order.id && payment.id && Number(order.amount_paid ?? 0) >= Number(order.amount ?? Infinity)) {
-      await markPassPaid(String(order.id), String(payment.id));
+  const event = await readWebhook(req);
+  if (!event) throw new HttpError(400, "Bad signature");
+  const type = String(event.type ?? "");
+  // deno-lint-ignore no-explicit-any
+  const data = (event.data ?? {}) as any;
+  if (type.startsWith("SUBSCRIPTION_")) {
+    const sid = String(data?.subscription_details?.subscription_id ?? data?.subscription_id ?? "");
+    if (sid) {
+      // Never trust the payload's state: read the subscription back from Cashfree.
+      const entity = await cashfreeCall("GET", `/subscriptions/${encodeURIComponent(sid)}`);
+      await upsertSubscription(entity, { paid: String(entity.subscription_status) === "ACTIVE" });
     }
+  } else if (type.startsWith("PAYMENT_SUCCESS")) {
+    // A pass paid while the browser closed before /billing/pass/verify.
+    const oid = String(data?.order?.order_id ?? "");
+    if (oid.startsWith("pass_")) await settlePass(oid);
   }
   return { ok: true };
 }

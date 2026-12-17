@@ -119,7 +119,7 @@
       sum.innerHTML = '<div class="dp-line"><span>' + esc(catLabel[product.category]) + " · " + esc(product.format) + " · " + product.pages + ' pages</span><strong>' + inr(product.price) + '</strong></div>' +
         '<div class="dp-line dp-total"><span>Total</span><strong>' + inr(product.price) + "</strong></div>";
       $("dp-submit").textContent = "Proceed to pay " + inr(product.price);
-      $("dp-fineprint").innerHTML = 'Secure checkout via Razorpay · Digital product — all sales final, <a href="refund.html" target="_blank">no refunds</a>.';
+      $("dp-fineprint").innerHTML = 'Secure checkout via Cashfree · Digital product — all sales final, <a href="refund.html" target="_blank">no refunds</a>.';
     } else {
       var q = active.quote;
       $("dp-modal-kind").textContent = "Order summary";
@@ -162,8 +162,11 @@
       return;
     }
     close(modal);
-    if (typeof window.payWithRazorpay === "function") {
-      window.payWithRazorpay(amount, itemName(), user);
+    if (typeof window.payNow === "function") {
+      var item = active.kind === "server"
+        ? { kind: "server", module: active.quote.module.id, duration: active.quote.duration.id }
+        : { kind: "digital", product: active.product.id };
+      window.payNow(item, user);
     } else {
       window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi, I'd like to buy: " + itemName() + " (" + inr(amount) + ")"), "_blank");
     }

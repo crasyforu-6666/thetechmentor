@@ -40,7 +40,9 @@ export const links = {
   refund: "refund.html",
   fonts:
     "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
-  razorpayCheckout: "https://checkout.razorpay.com/v1/checkout.js",
+  cashfreeSdk: "https://sdk.cashfree.com/js/v3/cashfree.js",
+  /** Cashfree checkout API: the Supabase Edge Function `pay` (supabase/functions/pay). */
+  payApi: process.env.NEXT_PUBLIC_PAY_API || "https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/pay",
 };
 
 /** wa.me link with the same encoding as the legacy site (parentheses escaped too). */
@@ -645,7 +647,7 @@ export const admin = {
     modules: "WhatsApp batch joins by module",
     products: "Digital products",
     pages: "Top pages",
-    payments: "Recent payments (Razorpay)",
+    payments: "Recent payments (Cashfree)",
   },
   eventLabels: {
     lead: "Counselling form submitted",
@@ -663,8 +665,8 @@ export const admin = {
   countLabel: "Count",
   noData: "No data yet for this period.",
   modulesHint: "To see the module split, register \"module_name\" as a custom dimension in GA4 (Admin → Custom definitions → Create custom dimension, scope Event, parameter module_name).",
-  paymentsHint: "Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Vercel to see verified payments here. Until then, paid users and revenue come from purchase events in Google Analytics.",
-  sourceLabel: (fromRazorpay: boolean) => (fromRazorpay ? "Verified by Razorpay" : "From Google Analytics"),
+  paymentsHint: "Verified Cashfree payments appear under Leads as type \"sale\". Revenue here comes from purchase events in Google Analytics.",
+  sourceLabel: (fromCashfree: boolean) => (fromCashfree ? "Verified by Cashfree" : "From Google Analytics"),
   setupTitle: "Connect Google Analytics",
   setupIntro: "The dashboard reads your Google Analytics data on the server, so nothing private is exposed in the browser. One-time setup (about 10 minutes):",
   setupSteps: [
@@ -673,7 +675,6 @@ export const admin = {
     "Google Analytics → Admin → Property access management → + → add the service account's email (…@….iam.gserviceaccount.com) as Viewer.",
     "Google Analytics → Admin → Property details → copy the numeric Property ID (not the G- ID).",
     "Vercel → your project → Settings → Environment Variables → add GA4_PROPERTY_ID (the number) and GA_SERVICE_ACCOUNT_JSON (paste the whole .json file content). Then redeploy.",
-    "Optional: add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET (Razorpay → Settings → API Keys) for verified payments and revenue.",
   ],
   missingLabel: "Still missing:",
   gaErrorTitle: "Google Analytics returned an error",
@@ -751,7 +752,7 @@ export const coursePages = {
   },
   learnTitle: "What you'll learn",
   buyTitle: "Buy this course",
-  buyNote: "Pay securely with UPI, card, net banking or wallet via Razorpay.",
+  buyNote: "Pay securely with UPI, card, net banking or wallet via Cashfree.",
   nameLabel: "Full name",
   emailLabel: "Email",
   phoneLabel: "WhatsApp number",

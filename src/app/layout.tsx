@@ -49,7 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Script src="/tracking.js" strategy="afterInteractive" />
-        <Script src={links.razorpayCheckout} strategy="lazyOnload" />
       </body>
     </html>
   );

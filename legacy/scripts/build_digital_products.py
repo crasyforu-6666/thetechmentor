@@ -390,9 +390,9 @@ def build():
   </div>
 
   <script type="application/json" id="dp-data">{payload}</script>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="script.js?v=8" defer></script>
-  <script src="digital-products.js?v=1" defer></script>
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+  <script src="script.js?v=9" defer></script>
+  <script src="digital-products.js?v=2" defer></script>
 </body>
 </html>
 '''

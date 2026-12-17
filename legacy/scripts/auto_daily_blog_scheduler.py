@@ -1299,7 +1299,6 @@ def render_article_html(topic: dict) -> str:
   <meta property="og:image" content="https://youronementor.com/images/og-cover.png" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="blog.css" />
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
   <div class="reading-progress" id="reading-progress-bar"></div>

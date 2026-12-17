@@ -1,4 +1,5 @@
 // Runtime settings from the function's secrets / environment. Same names and defaults as the Python backend.
+import { cashfree } from "../_shared/cashfree.ts";
 
 const env = (k: string, d = "") => (Deno.env.get(k) ?? d).trim();
 const num = (k: string, d: number) => {
@@ -69,23 +70,15 @@ export const settings = {
   proInterviewsPerMonth: num("PRO_INTERVIEWS_PER_MONTH", 10),
   unlimitedInterviewsPerMonth: num("UNLIMITED_INTERVIEWS_PER_MONTH", 30),
 
-  // payments (Razorpay). Empty key = payments off.
-  razorpayKeyId: env("RAZORPAY_KEY_ID"),
-  razorpayKeySecret: env("RAZORPAY_KEY_SECRET"),
-  razorpayWebhookSecret: env("RAZORPAY_WEBHOOK_SECRET"),
-  razorpayApiUrl: env("RAZORPAY_API_URL", "https://api.razorpay.com/v1"),
-  razorpayPlans: {
-    pro_monthly: env("RAZORPAY_PLAN_PRO_MONTHLY"),
-    pro_yearly: env("RAZORPAY_PLAN_PRO_YEARLY"),
-    unlimited_monthly: env("RAZORPAY_PLAN_UNLIMITED_MONTHLY"),
-    unlimited_yearly: env("RAZORPAY_PLAN_UNLIMITED_YEARLY"),
-  } as Record<string, string>,
+  // payments: Cashfree (secrets CASHFREE_APP_ID / CASHFREE_SECRET_KEY, read in ../_shared/cashfree.ts).
+  // CASHFREE_SUBSCRIPTIONS=off hides the monthly / yearly plans (e.g. until Cashfree Subscriptions is enabled).
+  cashfreeSubscriptions: env("CASHFREE_SUBSCRIPTIONS", "on") !== "off",
   proMonthlyInr: num("PRO_MONTHLY_INR", 699),
   proYearlyInrPerMonth: num("PRO_YEARLY_INR_PER_MONTH", 499),
   unlimitedMonthlyInr: num("UNLIMITED_MONTHLY_INR", 1199),
   unlimitedYearlyInrPerMonth: num("UNLIMITED_YEARLY_INR_PER_MONTH", 999),
   monthlyTotalCount: num("MONTHLY_TOTAL_COUNT", 60),
-  // one-time passes (Razorpay Orders): full interviews for a short time
+  // one-time passes (Cashfree orders): full interviews for a short time
   dayPassInr: num("DAY_PASS_INR", 149),
   dayPassInterviews: num("DAY_PASS_INTERVIEWS", 3),
   dayPassHours: num("DAY_PASS_HOURS", 24),
@@ -94,11 +87,8 @@ export const settings = {
   weekPassHours: num("WEEK_PASS_HOURS", 168),
   yearlyTotalCount: num("YEARLY_TOTAL_COUNT", 5),
 
-  get razorpayReady(): boolean {
-    return Boolean(this.razorpayKeyId && this.razorpayKeySecret);
-  },
   get paymentsEnabled(): boolean {
-    return Boolean(this.razorpayKeyId && this.razorpayKeySecret && Object.values(this.razorpayPlans).some(Boolean));
+    return cashfree.ready && this.cashfreeSubscriptions;
   },
   get jwksUrl(): string {
     return this.jwtJwksUrl || `${this.supabaseUrl.replace(/\/$/, "")}/auth/v1/.well-known/jwks.json`;

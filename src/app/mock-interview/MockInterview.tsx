@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { brand, contact, links, mockInterview as t } from "@/content/site";
+import { brand, contact, mockInterview as t } from "@/content/site";
+import { loadCashfree } from "@/lib/cashfree";
 import { sb } from "@/lib/supabase";
 
 /* ---------- API types (interview backend /api/v1) ---------- */
@@ -55,9 +56,13 @@ async function token(): Promise<string | null> {
   return data.session?.access_token ?? null;
 }
 
+/** Vercel preview builds talk to the `interview-staging` function, so live users are never affected by a preview. */
+const apiBase = () =>
+  typeof window !== "undefined" && window.location.hostname.endsWith(".vercel.app") ? t.api.replace(/\/interview$/, "/interview-staging") : t.api;
+
 async function api(path: string, init: RequestInit = {}): Promise<Response> {
   const tok = await token();
-  const r = await fetch(t.api + path, {
+  const r = await fetch(apiBase() + path, {
     ...init,
     headers: { "Content-Type": "application/json", ...(tok ? { Authorization: `Bearer ${tok}` } : {}), ...(init.headers || {}) },
   });
@@ -74,16 +79,18 @@ async function api(path: string, init: RequestInit = {}): Promise<Response> {
   return r;
 }
 
-/* ---------- Razorpay Checkout ---------- */
-type RzpResponse = { razorpay_payment_id: string; razorpay_signature: string; razorpay_subscription_id?: string; razorpay_order_id?: string };
-declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void; on: (e: string, cb: () => void) => void } } }
-function loadCheckout(): Promise<void> {
-  if (window.Razorpay) return Promise.resolve();
-  return new Promise((ok, fail) => {
-    const s = document.createElement("script");
-    s.src = links.razorpayCheckout; s.onload = () => ok(); s.onerror = () => fail(new Error("Could not load the payment window."));
-    document.head.append(s);
-  });
+/* ---------- Cashfree Checkout ---------- */
+type Checkout =
+  | { kind: "order"; mode: "sandbox" | "production"; payment_session_id: string; order_id: string }
+  | { kind: "subscription"; mode: "sandbox" | "production"; subscription_session_id: string; subscription_id: string };
+/** Cashfree needs a mobile number for every payment; asked once and remembered on this device. */
+function askPhone(): string | null {
+  let saved = "";
+  try { saved = localStorage.getItem("ttm_phone") || ""; } catch { /* ignore */ }
+  const v = (saved || window.prompt("Your mobile number (for the payment receipt):") || "").trim();
+  if (!/^[0-9+ \-]{10,20}$/.test(v)) return null;
+  try { localStorage.setItem("ttm_phone", v); } catch { /* ignore */ }
+  return v;
 }
 const waPass = (p: PassOffer, email?: string) =>
   `${contact.whatsappUrl}?text=${encodeURIComponent(`Hi Anshuman, I${email ? ` (${email})` : ""} want the AI Mock Interview ${p.name} (${inr(p.price_inr)}, ${p.interviews} interviews in ${p.valid_for}).`)}`;
@@ -201,7 +208,7 @@ export default function MockInterview() {
 
   /* first load: login state, price list, resume an unfinished interview */
   useEffect(() => {
-    fetch(t.api + "/plans").then((r) => (r.ok ? r.json() : null)).then((o) => o && setOffer(o)).catch(() => {});
+    fetch(apiBase() + "/plans").then((r) => (r.ok ? r.json() : null)).then((o) => o && setOffer(o)).catch(() => {});
     setVoiceOk(Boolean(makeRecog()));
     try { setSpeakOn(localStorage.getItem("ttm_voice") === "1"); } catch { /* ignore */ }
     (async () => {
@@ -211,6 +218,7 @@ export default function MockInterview() {
       const meta = data.session.user.user_metadata as { full_name?: string; name?: string } | undefined;
       setName(meta?.full_name || meta?.name || "");
       try { await refreshPlan(); } catch (e) { setErr((e as Error).message); }
+      if (await finishReturn()) return setStage("setup");
       const prev = stored();
       if (prev) resume(prev); else setStage("setup");
     })();
@@ -364,27 +372,46 @@ export default function MockInterview() {
     setBuying(p.key); setErr("");
     const pass = isPass(p);
     try {
-      await loadCheckout();
-      const started = pass
-        ? await (await api("/billing/pass", { method: "POST", body: JSON.stringify({ pass: p.key }) })).json()
-        : await (await api("/billing/subscribe", { method: "POST", body: JSON.stringify({ plan: p.key }) })).json();
-      const rzp = new window.Razorpay!({
-        ...started.checkout,
-        theme: { color: "#1f4fd8" },
-        handler: async (resp: RzpResponse) => {
-          try {
-            const after = (await (await api(pass ? "/billing/pass/verify" : "/billing/verify", { method: "POST", body: JSON.stringify(resp) })).json()) as Plan;
-            setPlan(after); setCard(null); setStage("setup");
-          } catch (e) { setErr((e as Error).message); }
-        },
-        modal: { ondismiss: () => setBuying(null) },
-      });
-      rzp.open();
+      const phone = askPhone();
+      if (!phone) { setErr("Please enter a valid mobile number to pay."); return; }
+      const body = { phone, return_origin: window.location.origin, ...(pass ? { pass: p.key } : { plan: p.key }) };
+      const started = await (await api(pass ? "/billing/pass" : "/billing/subscribe", { method: "POST", body: JSON.stringify(body) })).json();
+      const ck = started.checkout as Checkout;
+      const cashfree = await loadCashfree(ck.mode);
+      if (ck.kind === "subscription") {
+        // Mandate set-up (UPI AutoPay / card) runs on Cashfree's page; it comes back to ?sub=<id>.
+        await cashfree.subscriptionsCheckout({ subsSessionId: ck.subscription_session_id, redirectTarget: "_self" });
+        return;
+      }
+      const res = await cashfree.checkout({ paymentSessionId: ck.payment_session_id, redirectTarget: "_modal" });
+      if (res?.redirect) return; // comes back to ?pass_order=<id>
+      const after = (await (await api("/billing/pass/verify", { method: "POST", body: JSON.stringify({ order_id: ck.order_id }) })).json()) as Plan & { pending?: boolean };
+      if (after.pending) {
+        if (res?.paymentDetails || !res?.error) setErr("Payment didn't go through. No money was taken — please try again.");
+        return;
+      }
+      setPlan(after); setCard(null); setStage("setup");
     } catch (e) {
       setErr((e as Error).message);
     } finally {
       setBuying(null);
     }
+  }
+
+  /** Back from Cashfree's page: confirm the subscription / pass with the server, then tidy the URL. */
+  async function finishReturn(): Promise<boolean> {
+    const q = new URLSearchParams(window.location.search);
+    const sub = q.get("sub"), order = q.get("pass_order");
+    if (!sub && !order) return false;
+    window.history.replaceState(null, "", window.location.pathname);
+    try {
+      const after = (await (await api(sub ? "/billing/verify" : "/billing/pass/verify", {
+        method: "POST", body: JSON.stringify(sub ? { subscription_id: sub } : { order_id: order }),
+      })).json()) as Plan & { pending?: boolean };
+      setPlan(after);
+      if (after.pending) setErr(sub ? "Your plan isn't active yet. If you approved the payment, it will switch on within a few minutes — refresh to check." : "Payment didn't go through. No money was taken — please try again.");
+    } catch (e) { setErr((e as Error).message); }
+    return true;
   }
 
   const answering = phase === "awaiting_answer" || phase === "awaiting_probe_answer";

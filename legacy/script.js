@@ -1,96 +1,60 @@
 (function () {
   "use strict";
 
-  const RAZORPAY_KEY_ID = "rzp_live_TIR6aQnG0gjmV8";
-  const RAZORPAY_URL = "https://razorpay.me/@anshumanbehuria";
+  const PAY_API = "https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/pay";
+  const WA_NUMBER = (window.TTM_CONFIG && window.TTM_CONFIG.WHATSAPP_NUMBER) || "917848942021";
   const YOUTUBE_PLAYLIST = "https://www.youtube.com/playlist?list=PL71i23QiQd9VSrHTuXQyiOlLsi8NnGbSp";
 
-  function payWithRazorpay(amountInRupees, programName, userDetails = {}) {
-    if (typeof window.Razorpay !== "undefined") {
-      const options = {
-        key: RAZORPAY_KEY_ID,
-        amount: (amountInRupees || 4999) * 100, // amount in paise
-        currency: "INR",
-        name: "YourOneMentor · Anshuman Behuria",
-        description: programName || "SAP MM — Recorded Session",
-        image: "https://youronementor.com/images/og-cover.png",
-        prefill: {
-          name: userDetails.name || "",
-          email: userDetails.email || "",
-          contact: userDetails.phone || ""
-        },
-        notes: {
-          program: programName || "SAP MM — Recorded Session"
-        },
-        theme: {
-          color: "#0070b8"
-        },
-        handler: function (response) {
-          try {
-            const currentSales = JSON.parse(localStorage.getItem("ttm_admin_sales") || "[]");
-            currentSales.unshift({
-              id: response.razorpay_payment_id || ("pay_" + Date.now().toString(36)),
-              date: new Date().toISOString().replace("T", " ").substring(0, 16),
-              name: userDetails.name || "Enrolled Student",
-              email: userDetails.email || "student@example.com",
-              phone: userDetails.phone || "",
-              course: programName || "SAP MM & EWM Track",
-              amount: amountInRupees || 4999,
-              status: "Paid",
-              method: "Razorpay Checkout"
-            });
-            localStorage.setItem("ttm_admin_sales", JSON.stringify(currentSales));
-          } catch (e) {
-            console.error(e);
-          }
-          const paidProgram = programName || "SAP MM — Recorded Session";
-          const paidAmount = amountInRupees || 4999;
-          const paymentId = response.razorpay_payment_id || "";
-          if (window.ttmTrack) {
-            window.ttmTrack("purchase", { value: paidAmount, content_name: paidProgram, transaction_id: paymentId });
-          }
-          const sent = window.ttmSend
-            ? window.ttmSend({
-                type: "sale",
-                name: userDetails.name || "",
-                email: userDetails.email || "",
-                phone: userDetails.phone || "",
-                program: paidProgram,
-                amount: paidAmount,
-                payment_id: paymentId,
-                status: "Paid"
-              })
-            : Promise.resolve();
-          const goToThankYou = () => {
-            const qs = new URLSearchParams({ pid: paymentId, program: paidProgram, amount: String(paidAmount) });
-            window.location.href = "thank-you.html?" + qs.toString();
-          };
-          // Give the notification a moment to leave the browser, but never block the buyer.
-          Promise.race([sent, new Promise((r) => setTimeout(r, 1500))]).then(goToThankYou, goToThankYou);
-        }
-      };
+  function loadCashfree() {
+    if (window.Cashfree) return Promise.resolve();
+    return new Promise(function (ok, fail) {
+      const s = document.createElement("script");
+      s.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+      s.onload = function () { ok(); };
+      s.onerror = function () { fail(new Error("Could not load the payment window.")); };
+      document.head.appendChild(s);
+    });
+  }
+  async function payApi(path, body) {
+    const r = await fetch(PAY_API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(j.detail || "Payment could not start. Please try again.");
+    return j;
+  }
 
-      if (window.ttmTrack) {
-        window.ttmTrack("begin_checkout", { value: amountInRupees || 4999, content_name: programName || "" });
+  /**
+   * Cashfree checkout for anything the `pay` Edge Function sells. `item` is {kind:"digital", product} or
+   * {kind:"server", module, duration} (or {kind:"course", slug, addons}). The server sets the price; the sale is
+   * recorded on the server once Cashfree confirms it, then the buyer goes to the thank-you page.
+   */
+  async function payNow(item, userDetails) {
+    const user = userDetails || {};
+    const test = new URLSearchParams(window.location.search).get("paytest") || undefined;
+    try {
+      await loadCashfree();
+      const order = await payApi("/order", Object.assign({}, item, {
+        name: user.name || "", email: user.email || "", phone: user.phone || "", page: window.location.href, test: test,
+      }));
+      if (window.ttmTrack) window.ttmTrack("begin_checkout", { value: order.amount, content_name: order.program });
+      const cashfree = window.Cashfree({ mode: order.mode });
+      const result = await cashfree.checkout({ paymentSessionId: order.payment_session_id, redirectTarget: "_modal" });
+      if (result && result.redirect) return; // Cashfree sends the buyer to the thank-you page itself.
+      const v = await payApi("/verify", { order_id: order.order_id });
+      if (!v.paid) {
+        if (result && result.error && !result.paymentDetails) return; // closed the window without paying
+        alert("Payment didn't go through. No money was taken — please try again.");
+        return;
       }
-      const rzp = new window.Razorpay(options);
-      rzp.open();
-    } else {
-      window.open(RAZORPAY_URL, "_blank");
+      if (window.ttmTrack) window.ttmTrack("purchase", { value: v.amount, content_name: v.program, transaction_id: v.payment_id || v.order_id });
+      const qs = new URLSearchParams({ pid: v.payment_id || v.order_id, program: v.program, amount: String(v.amount) });
+      window.location.href = "thank-you.html?" + qs.toString();
+    } catch (e) {
+      alert((e && e.message) || "Payment could not start. Please try again.");
+      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hi, I'd like to pay for: " + (item.product || item.slug || item.module || "a course")), "_blank");
     }
   }
 
-  window.payWithRazorpay = payWithRazorpay;
-
-  document.querySelectorAll(".razorpay-link").forEach((link) => {
-    link.href = RAZORPAY_URL;
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const amount = parseInt(link.dataset.amount || "4999", 10);
-      const program = link.dataset.program || "SAP MM — Recorded Session";
-      payWithRazorpay(amount, program);
-    });
-  });
+  window.payNow = payNow;
 
   const playlistYoutubeLink = document.getElementById("playlist-youtube-link");
   if (playlistYoutubeLink && playlistYoutubeLink.getAttribute("href") === "#") {

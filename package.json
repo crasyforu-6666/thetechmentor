@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/sync-legacy.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-legacy.mjs",
+    "prebuild": "node scripts/sync-legacy.mjs && node scripts/build-pay-catalog.mjs",
     "build": "next build",
     "start": "npx serve out"
   },
