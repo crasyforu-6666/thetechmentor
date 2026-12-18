@@ -510,3 +510,11 @@ Folder: `images/blog/delivery-shipping-point-determination-sap-sd/`
 - [ ] 03: VA01 item Shipping tab showing delivering plant and shipping point
 - [ ] 04: VOV8: delivery type and shipping condition on the sales document type
 - [ ] 05: 0VLP: delivery item category determination entries
+
+## SAP MM vs EWM Career Guide: Which Course Should You Choose in 2026?
+Folder: `images/blog/sap-mm-vs-ewm-career-guide/`
+- [ ] 01: <code>ME21N</code> purchase order screen showing item overview and delivery tab
+- [ ] 02: <code>MIGO</code> goods receipt against a PO with movement type 101
+- [ ] 03: <code>/SCWM/MON</code> warehouse monitor showing inbound deliveries and warehouse tasks
+- [ ] 04: SPRO path for Extended Warehouse Management showing the warehouse structure nodes
+- [ ] 05: <code>/SCWM/RFUI</code> RF screen for a putaway confirmation
