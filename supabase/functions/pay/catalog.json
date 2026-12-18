@@ -193,6 +193,14 @@
     "label": "SAP BASIS (System Administration)",
     "tier": "core"
    },
+   "qm": {
+    "label": "SAP QM (Quality Management)",
+    "tier": "core"
+   },
+   "pm": {
+    "label": "SAP PM (Plant Maintenance)",
+    "tier": "core"
+   },
    "ewm": {
     "label": "SAP EWM (Embedded EWM)",
     "tier": "specialized"

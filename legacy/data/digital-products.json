@@ -32,6 +32,16 @@
     "tier": "core"
    },
    {
+    "id": "qm",
+    "label": "SAP QM (Quality Management)",
+    "tier": "core"
+   },
+   {
+    "id": "pm",
+    "label": "SAP PM (Plant Maintenance)",
+    "tier": "core"
+   },
+   {
     "id": "ewm",
     "label": "SAP EWM (Embedded EWM)",
     "tier": "specialized"

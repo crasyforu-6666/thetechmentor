@@ -13,7 +13,9 @@ const tables: Record<string, Record<string, unknown>[]> = { pay_orders: [], lead
 function q(table: string) {
   const filters: [string, unknown][] = [];
   let patch: Record<string, unknown> | null = null;
-  const rows = () => tables[table].filter((r) => filters.every(([k, v]) => r[k] === v));
+  const get = (r: Record<string, unknown>, k: string) =>
+    k.startsWith("data->>") ? (r.data as Record<string, unknown> | undefined)?.[k.slice(7)] : r[k];
+  const rows = () => tables[table].filter((r) => filters.every(([k, v]) => get(r, k) === v));
   const api = {
     insert: (row: Record<string, unknown>) => { tables[table].push({ ...row, status: row.status ?? "created" }); return Promise.resolve({ error: null }); },
     select: () => api,
@@ -23,7 +25,7 @@ function q(table: string) {
     then: (ok: (v: unknown) => unknown) => {
       const hit = rows();
       if (patch) hit.forEach((r) => Object.assign(r, patch));
-      return Promise.resolve({ data: hit, error: null }).then(ok);
+      return Promise.resolve({ data: hit, count: hit.length, error: null }).then(ok);
     },
   };
   return api;
@@ -117,4 +119,26 @@ Deno.test("₹1 owner test only with the secret token", async () => {
   const t = await (await call("/order", { kind: "course", slug: "sap-mm-recorded", test: "owner-token", ...buyer })).json();
   assertEquals(t.amount, 1);
   assert(t.program.startsWith("[TEST ₹1]"));
+});
+
+Deno.test("coupon S4B: 3-month MM/SD/FICO/QM/PM server only, ₹1500, max 30 paid sales", async () => {
+  const srv = (module: string, duration: string, coupon = "s4b") => ({ kind: "server", module, duration, coupon });
+  for (const m of ["mm", "sd", "fico", "qm", "pm"]) assertEquals(price(srv(m, "3m")).amount, 1500);
+  assertEquals(price({ kind: "server", module: "mm", duration: "3m" }).amount, 2099);
+  for (const bad of [srv("abap", "3m"), srv("ewm", "3m"), srv("mm", "1m"), srv("mm", "3m", "NOPE"),
+    { kind: "digital", product: Object.keys((await import("../pay/catalog.json", { with: { type: "json" } })).default.products)[0], coupon: "S4B" },
+    { kind: "course", slug: "sap-mm-recorded", coupon: "S4B" }]) {
+    let threw = false; try { price(bad); } catch { threw = true; } assert(threw, JSON.stringify(bad));
+  }
+  const post = (path: string, b: unknown) => handle(new Request("https://x/pay" + path, { method: "POST", body: JSON.stringify(b) }));
+  let r = await post("/coupon", srv("sd", "3m"));
+  assertEquals(r.status, 200); const j = await r.json(); assertEquals([j.amount, j.list, j.remaining], [1500, 2099, 30]);
+  r = await post("/order", { ...srv("qm", "3m"), name: "Asha", email: "asha@example.com", phone: "9876543210" });
+  assertEquals(r.status, 200); const o = await r.json(); assertEquals(o.amount, 1500);
+  const row = tables.pay_orders.find((x) => x.order_id === o.order_id)!;
+  assertEquals((row.data as Record<string, unknown>).coupon, "S4B");
+  for (let i = 0; i < 30; i++) tables.pay_orders.push({ order_id: "ttm_fill" + i, status: "paid", test: false, data: { coupon: "S4B" } });
+  r = await post("/coupon", srv("mm", "3m")); assertEquals(r.status, 410); await r.body?.cancel();
+  r = await post("/order", { ...srv("mm", "3m"), name: "Ravi", email: "ravi@example.com", phone: "9876543211" });
+  assertEquals(r.status, 410); await r.body?.cancel();
 });

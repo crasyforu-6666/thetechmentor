@@ -1,0 +1,3 @@
+{
+ "S4B": { "kind": "server", "duration": "3m", "modules": ["mm", "sd", "fico", "qm", "pm"], "amount": 1500, "limit": 30 }
+}

@@ -121,21 +121,50 @@
       $("dp-submit").textContent = "Proceed to pay " + inr(product.price);
       $("dp-fineprint").innerHTML = 'Secure checkout via Cashfree · Digital product — all sales final, <a href="refund.html" target="_blank">no refunds</a>.';
     } else {
-      var q = active.quote;
       $("dp-modal-kind").textContent = "Order summary";
       $("dp-modal-title").textContent = SRV.title;
-      sum.innerHTML = '<div class="dp-line"><span>Module</span><strong>' + esc(q.module.label) + "</strong></div>" +
-        '<div class="dp-line"><span>Duration</span><strong>' + esc(q.duration.label) + "</strong></div>" +
-        (q.save ? '<div class="dp-line"><span>Saving vs monthly</span><strong class="dp-free-text">' + q.save + "% (" + inr(q.monthlyTotal - q.price) + ")</strong></div>" : "") +
-        '<div class="dp-line dp-total"><span>Total</span><strong>' + inr(q.price) + "</strong></div>";
-      $("dp-submit").textContent = "Proceed to pay " + inr(q.price);
+      renderServerSummary();
       $("dp-fineprint").innerHTML = 'Credentials within 2 hours on WhatsApp &amp; email · Digital product — all sales final, <a href="refund.html" target="_blank">no refunds</a>.';
     }
     open(modal);
   }
 
+  /* ---------------- Coupon (server orders; the pay function decides if it applies) ---------------- */
+  var PAY_API = "https://wvlivgyvuvtjejlxxllv.supabase.co/functions/v1/pay";
+  function serverTotal() { return active.coupon ? active.coupon.amount : active.quote.price; }
+  function renderServerSummary(msg, bad) {
+    var q = active.quote, c = active.coupon;
+    $("dp-modal-summary").innerHTML = '<div class="dp-line"><span>Module</span><strong>' + esc(q.module.label) + "</strong></div>" +
+      '<div class="dp-line"><span>Duration</span><strong>' + esc(q.duration.label) + "</strong></div>" +
+      (q.save && !c ? '<div class="dp-line"><span>Saving vs monthly</span><strong class="dp-free-text">' + q.save + "% (" + inr(q.monthlyTotal - q.price) + ")</strong></div>" : "") +
+      (c ? '<div class="dp-line"><span>Coupon ' + esc(c.code) + '</span><strong class="dp-free-text">− ' + inr(q.price - c.amount) + "</strong></div>" : "") +
+      '<div class="dp-line dp-total"><span>Total</span><strong>' + (c ? '<s style="opacity:.55;font-weight:500;font-size:.85em">' + inr(q.price) + "</s> " : "") + inr(serverTotal()) + "</strong></div>" +
+      '<div class="dp-coupon" style="display:flex;gap:.5rem;margin-top:.6rem">' +
+      '<input id="dp-coupon" placeholder="Coupon code" autocomplete="off" style="flex:1;min-width:0;text-transform:uppercase" value="' + esc(c ? c.code : "") + '"' + (c ? " disabled" : "") + " />" +
+      '<button type="button" class="btn btn-ghost" id="dp-coupon-btn">' + (c ? "Remove" : "Apply") + "</button></div>" +
+      (msg ? '<p class="fineprint" style="margin:.35rem 0 0;color:' + (bad ? "#dc2626" : "var(--green)") + '">' + esc(msg) + "</p>" : "");
+    $("dp-submit").textContent = "Proceed to pay " + inr(serverTotal());
+    $("dp-coupon-btn").addEventListener("click", applyCoupon);
+    $("dp-coupon").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } });
+  }
+  function applyCoupon() {
+    if (active.coupon) { active.coupon = null; renderServerSummary(); return; }
+    var code = ($("dp-coupon").value || "").trim().toUpperCase();
+    if (!code) { renderServerSummary("Enter a coupon code", true); return; }
+    var btn = $("dp-coupon-btn"); btn.disabled = true; btn.textContent = "Checking…";
+    fetch(PAY_API + "/coupon", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "server", module: active.quote.module.id, duration: active.quote.duration.id, coupon: code }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { renderServerSummary(res.j.detail || "Coupon not valid", true); $("dp-coupon").value = code; return; }
+        active.coupon = { code: res.j.coupon, amount: res.j.amount };
+        renderServerSummary("Coupon applied! Only " + res.j.remaining + " left at this price.");
+      })
+      .catch(function () { renderServerSummary("Could not check the coupon, please try again", true); $("dp-coupon").value = code; });
+  }
+
   function itemName() {
-    if (active.kind === "server") return SRV.title + " — " + active.quote.module.label + " — " + active.quote.duration.label;
+    if (active.kind === "server") return SRV.title + " — " + active.quote.module.label + " — " + active.quote.duration.label + (active.coupon ? " (coupon " + active.coupon.code + ")" : "");
     return active.product.title;
   }
 
@@ -144,7 +173,7 @@
     var form = e.target;
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var user = { name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim() };
-    var amount = active.kind === "server" ? active.quote.price : (active.product ? active.product.price : 0);
+    var amount = active.kind === "server" ? serverTotal() : (active.product ? active.product.price : 0);
     var lead = {
       type: "lead", name: user.name, email: user.email, phone: user.phone,
       program: "Digital: " + itemName(), amount: amount,
@@ -164,7 +193,7 @@
     close(modal);
     if (typeof window.payNow === "function") {
       var item = active.kind === "server"
-        ? { kind: "server", module: active.quote.module.id, duration: active.quote.duration.id }
+        ? { kind: "server", module: active.quote.module.id, duration: active.quote.duration.id, coupon: active.coupon ? active.coupon.code : undefined }
         : { kind: "digital", product: active.product.id };
       window.payNow(item, user);
     } else {

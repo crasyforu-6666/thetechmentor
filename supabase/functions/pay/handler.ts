@@ -11,6 +11,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { cashfree, CashfreeError, cf, cfNote, cfPhone, readWebhook } from "../_shared/cashfree.ts";
 import catalog from "./catalog.json" with { type: "json" };
+import coupons from "./coupons.json" with { type: "json" };
 
 type Catalog = {
   courses: Record<string, { name: string; short: string; format: string; label: string; amount: number }>;
@@ -24,6 +25,8 @@ type Catalog = {
   };
 };
 const C = catalog as Catalog;
+type Coupon = { kind: string; duration: string; modules: string[]; amount: number; limit: number };
+const COUPONS = coupons as Record<string, Coupon>;
 
 const SITE = Deno.env.get("PAY_SITE_URL") ?? "https://youronementor.com";
 const TEST_TOKEN = Deno.env.get("PAY_TEST_TOKEN") ?? ""; // ?paytest=<token> on the site charges ₹1 (owner test)
@@ -59,11 +62,43 @@ const json = (req: Request, body: unknown, status = 200) =>
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const emailOk = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length >= 6 && e.length <= 100;
 
-type Priced = { kind: "course" | "digital" | "server"; item: string; program: string; amount: number; format: string | null; addons: string[] };
+type Priced = {
+  kind: "course" | "digital" | "server"; item: string; program: string; amount: number; format: string | null; addons: string[];
+  coupon?: string; list?: number;
+};
+
+/** Checks a coupon against the item; throws a clear message when it does not apply. */
+function couponFor(code: string, kind: string, module: string, duration: string): Coupon {
+  const c = COUPONS[code];
+  if (!c) throw new Bad(422, "Invalid coupon code");
+  if (c.kind !== kind || c.duration !== duration || !c.modules.includes(module)) {
+    throw new Bad(422, `Coupon ${code} is valid only for the 3-month server of ${c.modules.map((m) => m.toUpperCase()).join(", ")}`);
+  }
+  return c;
+}
+
+/** Paid (non-test) sales that used the coupon, and how many are left. */
+async function couponLeft(code: string): Promise<number> {
+  const c = COUPONS[code];
+  const { count, error } = await db().from("pay_orders").select("order_id", { count: "exact", head: true })
+    .eq("status", "paid").eq("test", false).eq("data->>coupon", code);
+  if (error) { console.error("coupon count", error.message); throw new Bad(500, "Could not check the coupon, please try again"); }
+  return Math.max(0, c.limit - (count ?? 0));
+}
+
+/** Preview for the checkout: is the coupon valid for this item, and what is the price. */
+async function checkCoupon(b: Record<string, unknown>) {
+  const p = price(b);
+  if (!p.coupon) throw new Bad(422, "Enter a coupon code");
+  const left = await couponLeft(p.coupon);
+  if (left <= 0) throw new Bad(410, `Coupon ${p.coupon} is sold out`);
+  return { ok: true, coupon: p.coupon, amount: p.amount, list: p.list, remaining: left };
+}
 
 /** Works out what is being bought and what it costs, from the server's price list only. */
 export function price(b: Record<string, unknown>): Priced {
   const kind = str(b.kind, 20);
+  if (kind !== "server" && str(b.coupon, 30)) couponFor(str(b.coupon, 30).toUpperCase(), kind, "", "");
   if (kind === "course") {
     const slug = str(b.slug, 80);
     const course = C.courses[slug];
@@ -87,10 +122,14 @@ export function price(b: Record<string, unknown>): Priced {
     const mod = C.server.modules[str(b.module, 40)], dur = C.server.durations[str(b.duration, 10)];
     const amount = mod && dur ? C.server.pricing[mod.tier]?.[str(b.duration, 10)] : undefined;
     if (!mod || !dur || !amount) throw new Bad(422, "Unknown server plan");
-    return {
-      kind, item: `${str(b.module, 40)}:${str(b.duration, 10)}`, format: null, addons: [], amount,
-      program: `Digital: ${C.server.title} — ${mod.label} — ${dur.label}`,
-    };
+    const program = `Digital: ${C.server.title} — ${mod.label} — ${dur.label}`;
+    const item = `${str(b.module, 40)}:${str(b.duration, 10)}`;
+    const code = str(b.coupon, 30).toUpperCase();
+    if (code) {
+      const c = couponFor(code, kind, str(b.module, 40), str(b.duration, 10));
+      return { kind, item, format: null, addons: [], amount: c.amount, list: amount, coupon: code, program: `${program} (coupon ${code})` };
+    }
+    return { kind, item, format: null, addons: [], amount, program };
   }
   throw new Bad(422, "kind must be course, digital or server");
 }
@@ -98,6 +137,7 @@ export function price(b: Record<string, unknown>): Priced {
 async function createOrder(req: Request, b: Record<string, unknown>) {
   if (!cashfree.ready) throw new Bad(503, "Payments are not set up yet");
   const p = price(b);
+  if (p.coupon && await couponLeft(p.coupon) <= 0) throw new Bad(410, `Coupon ${p.coupon} is sold out`);
   const name = str(b.name, 100), email = str(b.email, 100), phone = cfPhone(str(b.phone, 30));
   if (name.length < 2) throw new Bad(422, "Please enter your name");
   if (!emailOk(email)) throw new Bad(422, "Please enter a valid email");
@@ -109,7 +149,7 @@ async function createOrder(req: Request, b: Record<string, unknown>) {
 
   const { error } = await db().from("pay_orders").insert({
     order_id: orderId, kind: p.kind, item: p.item, program: program.slice(0, 300), amount_inr: amount, name, email,
-    phone, format: p.format, addons: p.addons, test, data: { page: str(b.page, 300), list_amount: p.amount },
+    phone, format: p.format, addons: p.addons, test, data: { page: str(b.page, 300), list_amount: p.list ?? p.amount, ...(p.coupon ? { coupon: p.coupon } : {}) },
   });
   if (error) { console.error("pay_orders insert", error.message); throw new Bad(500, "Could not start the payment, please try again"); }
 
@@ -134,7 +174,7 @@ async function createOrder(req: Request, b: Record<string, unknown>) {
     if (e instanceof CashfreeError) throw new Bad(502, "Payment service refused the request, please try again");
     throw e;
   }
-  return { order_id: orderId, payment_session_id: order.payment_session_id, mode: cashfree.mode, amount, program, format: p.format };
+  return { order_id: orderId, payment_session_id: order.payment_session_id, mode: cashfree.mode, amount, program, format: p.format, coupon: p.coupon ?? null };
 }
 
 /** Asks Cashfree for the order; if PAID, records the sale once. Safe to call any number of times. */
@@ -194,6 +234,7 @@ export async function handle(req: Request): Promise<Response> {
   const path = new URL(req.url).pathname.replace(/\/+$/, "").replace(/^(\/functions\/v1)?\/pay/, "") || "/";
   try {
     if (req.method === "GET" && path === "/health") return json(req, { ok: true, payments: cashfree.ready, mode: cashfree.mode });
+    if (req.method === "POST" && path === "/coupon") return json(req, await checkCoupon(await body(req)));
     if (req.method === "POST" && path === "/order") return json(req, await createOrder(req, await body(req)));
     if (req.method === "POST" && path === "/verify") {
       const id = str((await body(req)).order_id, 60);
