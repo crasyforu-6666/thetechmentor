@@ -986,5 +986,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-17",
     excerpt: "Understand the ABAP RESTful Application Programming Model (RAP) from CDS to OData: BDEF, behavior pools, actions, EML and a worked MM purchase-tracking app.",
     imageUrl: "https://youronementor.com/blog/covers/abap-restful-application-programming-model-rap-basics.svg"
+  },
+  {
+    id: "post_1797576156875",
+    title: "Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting",
+    slug: "delivery-shipping-point-determination-sap-sd",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 18, 2026",
+    isoDate: "2026-12-18",
+    excerpt: "How SAP decides where an order ships from: shipping point determination, delivery type and item category logic, config paths, worked example and common errors.",
+    imageUrl: "https://youronementor.com/blog/covers/delivery-shipping-point-determination-sap-sd.svg"
   }
 ];

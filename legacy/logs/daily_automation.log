@@ -835,3 +835,14 @@
 [2026-12-17 16:41:48] ✅ Updated homepage index.html with new blog card
 [2026-12-17 16:41:48] ✅ Updated blog/index.html hub with new blog card
 [2026-12-17 16:41:48] 🎉 Successfully published article 'ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants'!
+[2026-12-18 06:41:31] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-18 06:41:31] 🎯 Target SAP Domain : [EWM] SAP EWM / Warehouse Logistics
+[2026-12-18 06:41:31] 📌 Selected Trending Topic: Delivery and shipping point determination in SAP SD
+[2026-12-18 06:41:31] 📌 Primary SEO Keyword : delivery and shipping point determination in sap sd
+[2026-12-18 06:41:31] 📌 Target Article Slug  : delivery-and-shipping-point-determination-in-sap-sd
+[2026-12-18 06:42:36] ✍️ Article written: Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting (2509 words)
+[2026-12-18 06:42:36] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/delivery-shipping-point-determination-sap-sd.html
+[2026-12-18 06:42:36] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-18 06:42:36] ✅ Updated homepage index.html with new blog card
+[2026-12-18 06:42:36] ✅ Updated blog/index.html hub with new blog card
+[2026-12-18 06:42:36] 🎉 Successfully published article 'Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting'!

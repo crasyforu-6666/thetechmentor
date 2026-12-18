@@ -390,5 +390,12 @@
   "slug": "abap-restful-application-programming-model-rap-basics",
   "title": "ABAP RESTful Application Programming Model (RAP) Basics: A Hands-On Guide for S/4HANA Consultants",
   "date": "2026-12-17"
+ },
+ {
+  "topic": "Delivery and shipping point determination in SAP SD",
+  "module": "SD",
+  "slug": "delivery-shipping-point-determination-sap-sd",
+  "title": "Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting",
+  "date": "2026-12-18"
  }
 ]

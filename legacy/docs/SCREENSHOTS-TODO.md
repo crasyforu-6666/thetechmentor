@@ -502,3 +502,11 @@ Folder: `images/blog/abap-restful-application-programming-model-rap-basics/`
 - [ ] 03: ADT behavior pool local types showing the validatePlant method and the failed/reported handling.
 - [ ] 04: ADT Service Binding screen with the Publish button and the Preview link for the PurchaseTrack entity set.
 - [ ] 05: Fiori Elements list report preview showing a purchase tracking row and the Mark Delivered button.
+
+## Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting
+Folder: `images/blog/delivery-shipping-point-determination-sap-sd/`
+- [ ] 01: OVXC: assignment of shipping point to plant
+- [ ] 02: SPRO node: Assign Shipping Point showing shipping condition, loading group and plant entries
+- [ ] 03: VA01 item Shipping tab showing delivering plant and shipping point
+- [ ] 04: VOV8: delivery type and shipping condition on the sales document type
+- [ ] 05: 0VLP: delivery item category determination entries
