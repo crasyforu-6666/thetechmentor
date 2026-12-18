@@ -13,13 +13,25 @@ function SkipLink() {
 }
 
 function Announce() {
+  // Two identical copies side by side scroll left forever; the second is hidden from screen readers.
+  const items = (hidden: boolean) => (
+    <ul className="marquee-run" aria-hidden={hidden || undefined}>
+      {announce.offers.map((o) => (
+        <li key={o.text}>
+          <span className="dot" aria-hidden="true"></span>
+          <span>{o.text}</span>
+          <a href={o.link.href} tabIndex={hidden ? -1 : undefined}>{o.link.label}</a>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <div className="announce">
-      <div className="wrap">
-        <span>
-          <span className="dot" aria-hidden="true"></span> {announce.text}
-        </span>
-        <a href={announce.link.href}>{announce.link.label}</a>
+    <div className="announce" role="region" aria-label={announce.label}>
+      <div className="marquee">
+        <div className="marquee-track">
+          {items(false)}
+          {items(true)}
+        </div>
       </div>
     </div>
   );

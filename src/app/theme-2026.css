@@ -197,3 +197,16 @@ h2 { letter-spacing: -0.035em; }
 .nf-help a { color: #c4b5fd; }
 /* company names in the employer strip: readable contrast on the dark theme */
 .strip li { color: #a5a2c9; }
+
+/* Scrolling offers bar */
+.announce .marquee { overflow: hidden; padding: .5rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.announce .marquee-track { display: flex; width: max-content; animation: offers-scroll 45s linear infinite; }
+.announce .marquee:hover .marquee-track, .announce .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.announce .marquee-run { display: flex; list-style: none; margin: 0; padding: 0; }
+.announce .marquee-run li { display: flex; align-items: center; gap: .55rem; white-space: nowrap; padding-right: 3.5rem; font-size: .88rem; }
+.announce .marquee-run a { display: inline !important; color: #fde047; font-weight: 700; text-decoration: none; }
+.announce .marquee-run a:hover { text-decoration: underline; }
+@keyframes offers-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .announce .marquee-track { animation: offers-scroll 90s linear infinite !important; }
+}

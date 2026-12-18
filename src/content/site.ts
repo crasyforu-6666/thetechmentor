@@ -91,9 +91,19 @@ export const brand = {
 
 export const skipLink = { label: "Skip to content", href: "#main" };
 
+/** Offers in the scrolling bar at the top of the homepage. Edit this list to change what runs. */
 export const announce = {
-  text: "New weekday & weekend live batches enrolling now — limited seats",
-  link: { label: "Talk to a career advisor →", href: "#advisor" },
+  label: "Current offers",
+  offers: [
+    { text: "🔥 SAP S/4HANA server for 3 months at just ₹1,500 (was ₹2,099) — use code S4B · MM, SD, FICO, QM, PM · only 30 seats",
+      link: { label: "Grab the offer →", href: "/digital-products.html#sap-practice-server" } },
+    { text: "New weekday & weekend live batches enrolling now — limited seats",
+      link: { label: "See courses →", href: "#courses" } },
+    { text: "Recorded courses from ₹4,999 — add a practice server or live classes at checkout",
+      link: { label: "Explore →", href: "#courses" } },
+    { text: "Free career counselling with an SAP mentor",
+      link: { label: "Talk to a career advisor →", href: "#advisor" } },
+  ],
 };
 
 export const nav = {
