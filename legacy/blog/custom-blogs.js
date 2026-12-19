@@ -998,5 +998,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-18",
     excerpt: "How SAP decides where an order ships from: shipping point determination, delivery type and item category logic, config paths, worked example and common errors.",
     imageUrl: "https://youronementor.com/blog/covers/delivery-shipping-point-determination-sap-sd.svg"
+  },
+  {
+    id: "post_1797667199191",
+    title: "Mastering Situation Handling in S/4HANA for MM and EWM",
+    slug: "situation-handling-s4hana-mm-ewm",
+    category: "Tutorial",
+    badge: "SAP S/4HANA TUTORIAL",
+    readTime: "8 min read",
+    date: "Dec 19, 2026",
+    isoDate: "2026-12-19",
+    excerpt: "Master situation handling in S/4HANA for MM and EWM. Learn how to configure automated alerts, resolve bottlenecks, and streamline supply chain exceptions.",
+    imageUrl: "https://youronementor.com/blog/covers/situation-handling-s4hana-mm-ewm.svg"
   }
 ];

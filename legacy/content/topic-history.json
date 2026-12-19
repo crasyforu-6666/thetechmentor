@@ -397,5 +397,12 @@
   "slug": "delivery-shipping-point-determination-sap-sd",
   "title": "Delivery and Shipping Point Determination in SAP SD: Configuration, Logic and Troubleshooting",
   "date": "2026-12-18"
+ },
+ {
+  "topic": "Situation handling in S/4HANA for MM and EWM",
+  "module": "AI",
+  "slug": "situation-handling-s4hana-mm-ewm",
+  "title": "Mastering Situation Handling in S/4HANA for MM and EWM",
+  "date": "2026-12-19"
  }
 ]

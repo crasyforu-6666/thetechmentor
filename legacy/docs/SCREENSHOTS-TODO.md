@@ -518,3 +518,10 @@ Folder: `images/blog/sap-mm-vs-ewm-career-guide/`
 - [ ] 03: <code>/SCWM/MON</code> warehouse monitor showing inbound deliveries and warehouse tasks
 - [ ] 04: SPRO path for Extended Warehouse Management showing the warehouse structure nodes
 - [ ] 05: <code>/SCWM/RFUI</code> RF screen for a putaway confirmation
+
+## Mastering Situation Handling in S/4HANA for MM and EWM
+Folder: `images/blog/situation-handling-s4hana-mm-ewm/`
+- [ ] 01: Fiori Launchpad: Manage Situation Types app overview showing MM and EWM templates
+- [ ] 02: Manage Situation Types detail screen: Configuring trigger conditions for delayed inbound deliveries
+- [ ] 03: SAP GUI: SPRO path for cross-application components situation handling
+- [ ] 04: Fiori My Situations widget showing active procurement bottlenecks in MM
