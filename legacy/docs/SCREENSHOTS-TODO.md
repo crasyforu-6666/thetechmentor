@@ -525,3 +525,10 @@ Folder: `images/blog/situation-handling-s4hana-mm-ewm/`
 - [ ] 02: Manage Situation Types detail screen: Configuring trigger conditions for delayed inbound deliveries
 - [ ] 03: SAP GUI: SPRO path for cross-application components situation handling
 - [ ] 04: Fiori My Situations widget showing active procurement bottlenecks in MM
+
+## Mastering Outline Agreements in SAP MM: Scheduling Agreements vs Contracts
+Folder: `images/blog/outline-agreements-scheduling-agreements-contracts-sap-mm/`
+- [ ] 01: ME31K Initial Screen displaying Agreement Type (WK/MK) and Vendor details
+- [ ] 02: ME38 Delivery Schedule maintenance screen showing target quantities and dates
+- [ ] 03: SE16N table view of EKKO and EKPO showing agreement category 'K' and 'L'
+- [ ] 04: ME2N report filtering purchase orders by outline agreement reference

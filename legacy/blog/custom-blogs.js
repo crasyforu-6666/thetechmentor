@@ -1010,5 +1010,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-19",
     excerpt: "Master situation handling in S/4HANA for MM and EWM. Learn how to configure automated alerts, resolve bottlenecks, and streamline supply chain exceptions.",
     imageUrl: "https://youronementor.com/blog/covers/situation-handling-s4hana-mm-ewm.svg"
+  },
+  {
+    id: "post_1797689801995",
+    title: "Mastering Outline Agreements in SAP MM: Scheduling Agreements vs Contracts",
+    slug: "outline-agreements-scheduling-agreements-contracts-sap-mm",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 19, 2026",
+    isoDate: "2026-12-19",
+    excerpt: "Master outline agreements in SAP MM by understanding the core differences, configuration steps, and database tables for scheduling agreements and contracts.",
+    imageUrl: "https://youronementor.com/blog/covers/outline-agreements-scheduling-agreements-contracts-sap-mm.svg"
   }
 ];

@@ -404,5 +404,12 @@
   "slug": "situation-handling-s4hana-mm-ewm",
   "title": "Mastering Situation Handling in S/4HANA for MM and EWM",
   "date": "2026-12-19"
+ },
+ {
+  "topic": "Outline agreements: scheduling agreements vs contracts in SAP MM",
+  "module": "MM",
+  "slug": "outline-agreements-scheduling-agreements-contracts-sap-mm",
+  "title": "Mastering Outline Agreements in SAP MM: Scheduling Agreements vs Contracts",
+  "date": "2026-12-19"
  }
 ]
