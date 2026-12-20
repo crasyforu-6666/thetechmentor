@@ -1022,5 +1022,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-19",
     excerpt: "Master outline agreements in SAP MM by understanding the core differences, configuration steps, and database tables for scheduling agreements and contracts.",
     imageUrl: "https://youronementor.com/blog/covers/outline-agreements-scheduling-agreements-contracts-sap-mm.svg"
+  },
+  {
+    id: "post_1797773315814",
+    title: "Automatic Payment Program (F110) Configuration in SAP S/4HANA: A Complete Guide",
+    slug: "automatic-payment-program-f110-configuration-s4hana",
+    category: "Tutorial",
+    badge: "SAP FICO TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 20, 2026",
+    isoDate: "2026-12-20",
+    excerpt: "Master the complete automatic payment program (F110) configuration in SAP S/4HANA. Learn FBZP settings, bank determination, and troubleshooting payment runs.",
+    imageUrl: "https://youronementor.com/blog/covers/automatic-payment-program-f110-configuration-s4hana.svg"
   }
 ];

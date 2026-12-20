@@ -411,5 +411,12 @@
   "slug": "outline-agreements-scheduling-agreements-contracts-sap-mm",
   "title": "Mastering Outline Agreements in SAP MM: Scheduling Agreements vs Contracts",
   "date": "2026-12-19"
+ },
+ {
+  "topic": "Automatic payment program (F110) configuration in S/4HANA",
+  "module": "FICO",
+  "slug": "automatic-payment-program-f110-configuration-s4hana",
+  "title": "Automatic Payment Program (F110) Configuration in SAP S/4HANA: A Complete Guide",
+  "date": "2026-12-20"
  }
 ]

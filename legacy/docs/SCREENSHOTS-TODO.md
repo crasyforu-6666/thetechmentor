@@ -532,3 +532,9 @@ Folder: `images/blog/outline-agreements-scheduling-agreements-contracts-sap-mm/`
 - [ ] 02: ME38 Delivery Schedule maintenance screen showing target quantities and dates
 - [ ] 03: SE16N table view of EKKO and EKPO showing agreement category 'K' and 'L'
 - [ ] 04: ME2N report filtering purchase orders by outline agreement reference
+
+## Automatic Payment Program (F110) Configuration in SAP S/4HANA: A Complete Guide
+Folder: `images/blog/automatic-payment-program-f110-configuration-s4hana/`
+- [ ] 01: FBZP main menu screen showing the 6 configuration tabs: All company codes, Paying company codes, Payment methods in country, Payment methods in company code, Bank determination, and House banks.
+- [ ] 02: Transaction F110 initial screen displaying Parameters tab with Company Code, Payment Method, and Next Payment Date populated.
+- [ ] 03: F110 Proposal Log screen showing exception messages like 'No valid payment method found' or 'Posting date not in fiscal year'.
