@@ -457,14 +457,14 @@ export const mentor = {
   roleLead: "Lead SAP",
   roleFocus: "MM & EWM Mentor",
   role: "Lead SAP MM & EWM Mentor, theTechMentor",
-  bio: "Anshuman has delivered SAP MM and EWM implementations across manufacturing, retail and 3PL — from greenfield S/4HANA rollouts to brownfield migrations — and has trained 1,000+ learners through theTechMentor and corporate batches.",
+  bio: "Anshuman brings hands-on SAP MM and EWM experience across manufacturing, retail and 3PL — from greenfield S/4HANA rollouts to brownfield migrations — and mentors the theTechMentor community, sharing real-project know-how with 1,000+ SAP learners.",
   /** Same bio, split so key phrases can be highlighted. */
   bioParts: [
-    { text: "Anshuman has delivered " },
-    { text: "SAP MM and EWM implementations", hl: true },
-    { text: " across manufacturing, retail and 3PL — from greenfield S/4HANA rollouts to brownfield migrations — and has trained " },
-    { text: "1,000+ learners", hl: true },
-    { text: " through theTechMentor and corporate batches." },
+    { text: "Anshuman brings hands-on " },
+    { text: "SAP MM and EWM experience", hl: true },
+    { text: " across manufacturing, retail and 3PL — from greenfield S/4HANA rollouts to brownfield migrations — and mentors the theTechMentor community, sharing real-project know-how with " },
+    { text: "1,000+ SAP learners", hl: true },
+    { text: "." },
   ] as { text: string; hl?: boolean }[],
   stats: [
     { value: "12+ yrs", label: "SAP experience" },
