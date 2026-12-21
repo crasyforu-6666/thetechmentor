@@ -1,0 +1,115 @@
+{
+ "seo_title": "Warehouse Tasks vs Warehouse Orders in SAP EWM Explained",
+ "h1": "Warehouse Tasks vs Warehouse Orders in SAP EWM: What Each One Does and How They Connect",
+ "meta_description": "Warehouse tasks vs warehouse orders in SAP EWM: learn the difference, tables, creation rules, RF flow and interview answers with examples.",
+ "slug": "warehouse-tasks-vs-warehouse-orders-sap-ewm",
+ "category": "Tutorial",
+ "module": "EWM",
+ "level": "Intermediate",
+ "badge": "SAP EWM TUTORIAL",
+ "excerpt": "A warehouse task moves one product from one bin to another. A warehouse order bundles tasks for one worker. See how they differ, how orders are built, and how to answer it in interviews.",
+ "intro_html": "<p>Almost every EWM beginner mixes up warehouse tasks and warehouse orders. Both appear in the monitor, both are created during putaway and picking, and both carry the word \"warehouse\". In interviews and in project work, though, confusing them leads to wrong design decisions, especially around RF picking and worker productivity.</p><p>This article explains <strong>warehouse tasks vs warehouse orders in SAP EWM</strong> from a practical angle. You will see what each object contains, which tables hold them, how the warehouse order creation rule groups tasks, how an RF user actually works with them, and which errors you will meet. It also covers the \"warehouse executive vs supervisor\" question that people search for. By the end you should be able to explain the difference in one minute and configure the grouping logic in a sandbox.</p>",
+ "sections": [
+  {
+   "heading": "What is a warehouse task in SAP EWM?",
+   "html": "<p>A warehouse task (WT) is the smallest executable unit of work in EWM. It instructs someone to move a specific quantity of one product, or one handling unit, from a source bin to a destination bin. Think of it as one line on a pick list: \"take 20 PC of material RM-100 from bin 0010-01-05 and put it at the goods issue zone\".</p><p>A WT always carries these core data points:</p><ul><li><strong>Product, quantity and unit of measure</strong> (and batch, if the product is batch managed).</li><li><strong>Source and destination</strong> storage type, section and bin.</li><li><strong>Warehouse process type</strong>, which controls how the movement behaves. See <a href=\"sap-ewm-warehouse-process-types.html\">warehouse process types in EWM</a>.</li><li><strong>Activity</strong> (for example putaway, picking, posting change) and the <strong>warehouse request reference</strong> such as the delivery item.</li><li><strong>Status</strong>: open, confirmed, or cancelled; plus handling unit data when HUs are involved.</li></ul><p>A WT is created by different triggers: an inbound or outbound delivery (<code>/SCWM/TODLV_I</code>, <code>/SCWM/TODLV_O</code>), an ad hoc movement (<code>/SCWM/ADHOC</code>), a wave release, a replenishment run, or a posting change. Once physically executed, it is confirmed (<code>/SCWM/TO_CONF</code> or via RF), and the stock moves in the bin.</p><aside class=\"note\"><strong>ECC vs S/4HANA:</strong> In ECC WM the transfer order (TO) played the role of the WT, and the transfer requirement fed it. EWM replaces both with warehouse requests and warehouse tasks, and adds the warehouse order layer on top. The same concept exists in embedded and decentralized EWM.</aside>"
+  },
+  {
+   "heading": "What is a warehouse order in SAP EWM?",
+   "html": "<p>A warehouse order (WO) is a work package that groups one or more warehouse tasks so that a single person (or resource) can execute them together in one go. It answers the question \"who does this and in what bundle?\", whereas the WT answers \"what has to move?\".</p><p>A warehouse order holds:</p><ul><li>A list of warehouse tasks (its items).</li><li>The <strong>activity area</strong> and <strong>queue</strong> the work belongs to.</li><li>Assignment data: the processor or executing resource, plus status.</li><li>Totals and limits such as weight, volume and number of tasks, used when the order was built.</li><li>An optional <strong>consolidation group</strong> and a <strong>pick-HU</strong> context for picking.</li></ul><p>You can see warehouse orders in the warehouse management monitor (<code>/SCWM/MON</code>) under the work package nodes. Orders are the unit that the RF framework (<code>/SCWM/RFUI</code>) hands to the worker. When someone logs on to an RF device and asks for work, EWM assigns a warehouse order, not a single task.</p><p>Without warehouse orders, a picker with 40 picking tasks would have to take them one by one in random sequence. With orders, the system bundles tasks by area, sorts them by bin sequence, and respects limits like the capacity of the picking cart.</p><aside class=\"tip\">Remember it as: task = line item of movement, order = the picker's \"trip sheet\". Tasks are created for the stock; orders are created for the people.</aside>"
+  },
+  {
+   "heading": "Warehouse task vs warehouse order: side-by-side comparison",
+   "html": "<p>The table below is the quickest way to hold the difference in your head, and it is the structure I use when teaching it.</p><table><thead><tr><th>Aspect</th><th>Warehouse task (WT)</th><th>Warehouse order (WO)</th></tr></thead><tbody><tr><td>Purpose</td><td>Describes one stock movement</td><td>Bundles tasks into one work package</td></tr><tr><td>Granularity</td><td>One product/HU, one source, one destination</td><td>Many tasks, possibly many products and bins</td></tr><tr><td>Created from</td><td>Warehouse request, wave, ad hoc, replenishment</td><td>Automatically from tasks via warehouse order creation rule</td></tr><tr><td>Key tables</td><td><code>/SCWM/ORDIM_O</code> (open), <code>/SCWM/ORDIM_C</code> (confirmed)</td><td><code>/SCWM/WHO</code></td></tr><tr><td>Controlled by</td><td>Process type, storage type, putaway/removal strategy</td><td>Warehouse order creation rule, queue, activity area</td></tr><tr><td>Assigned to</td><td>Nobody directly</td><td>Processor or resource</td></tr><tr><td>Confirmed</td><td>Yes, per task (or per HU)</td><td>Implicitly, when all its tasks are confirmed</td></tr><tr><td>Main user</td><td>Planner, consultant, system</td><td>Warehouse supervisor, RF worker</td></tr></tbody></table><p>A warehouse order cannot exist without at least one task, but a task can briefly exist before it is assigned to an order, for instance when the order creation is deferred or the task is created in a non-order-relevant situation.</p><aside class=\"interview\"><strong>Interview angle:</strong> \"Can one warehouse task belong to two warehouse orders?\" No. A task belongs to a single order, while an order contains many tasks. Say this crisply and then explain why: an order is assigned to one resource.</aside>"
+  },
+  {
+   "heading": "How a warehouse order is built: creation rules, queues and limits",
+   "html": "<p>The grouping logic lives in the <strong>warehouse order creation rule</strong>. Configure it in <code>SPRO &gt; Extended Warehouse Management &gt; Cross-Process Settings &gt; Warehouse Task &gt; Define Warehouse Order Creation Rule</code>. Related settings, such as the activity area and queue determination, sit nearby in the same Warehouse Task and Resource Management branches. If you are new to wave-based release, read <a href=\"sap-ewm-wave-management-wocr-configuration.html\">wave management and WOCR configuration</a> first, because waves and order rules often interact.</p><p>A typical rule defines the following:</p><table><thead><tr><th>Setting</th><th>What it does</th><th>Sample value</th></tr></thead><tbody><tr><td>Filter</td><td>Decides which tasks the rule applies to</td><td>Activity = Picking, process type 2010</td></tr><tr><td>Grouping criteria</td><td>Tasks with equal values go into the same order</td><td>Activity area, queue, route</td></tr><tr><td>Sorting</td><td>Sequence of tasks inside the order</td><td>Bin sort field ascending</td></tr><tr><td>Limit values</td><td>Maximum size of one order</td><td>Max 15 tasks, 120 kg, 1.2 m³</td></tr><tr><td>Split options</td><td>Whether orders may be split by HU, delivery or consolidation group</td><td>Split by consolidation group</td></tr></tbody></table><p><strong>Queues</strong> are another important concept. A queue is determined for each task from the process type, storage type or activity area. Workers are assigned to queues in resource management, so a forklift driver sees putaway queues while a picker sees picking queues. Storage control, covered in <a href=\"sap-ewm-posc-losc-storage-control-deep-dive.html\">POSC vs LOSC storage control</a>, can generate several tasks for one goods movement (for example inbound to a pick point, then to the final bin), and each leg may land in a different order.</p><aside class=\"warning\">Setting the limit values too tightly makes the system create many tiny orders, and pickers keep walking back to the pick point. Setting them too loosely produces huge orders that block one worker for an hour. Test with real delivery volumes before go-live.</aside>"
+  },
+  {
+   "heading": "End-to-end example: outbound pick of five items",
+   "html": "<p>Let us take a concrete scenario in a warehouse numbered 1710. An outbound delivery order has five items, all picked from storage type 0020 with process type 2010. The steps below show where tasks and orders appear. The wider flow is described in <a href=\"outbound-delivery-process-in-ewm-end-to-end.html\">the EWM outbound delivery process</a>.</p><ol><li>The delivery is distributed from S/4HANA to EWM as an outbound delivery request, and the outbound delivery order is created.</li><li>Stock removal strategy finds bins. See <a href=\"sap-ewm-stock-removal-strategies-fifo-lifo.html\">stock removal strategies in EWM</a>.</li><li>Picking WTs are created, five in total, either automatically, via a wave, or manually in <code>/SCWM/TODLV_O</code>. Each WT has its own source bin.</li><li>The warehouse order creation rule groups them. If the limit is 15 tasks and all five are in one activity area, you get one warehouse order with five items, sorted by bin.</li><li>The picker logs on to the RF device, requests work, and receives the warehouse order. The RF screens guide them through each task in the sorted sequence.</li><li>The picker confirms each task. When the fifth is confirmed, the order is complete and stock sits in the goods issue zone, ready for loading and goods issue.</li></ol><p>If the delivery had items in two activity areas (say, a high-bay and a mezzanine), you would get two warehouse orders, one for each area, and different people could pick them in parallel. The WTs are the same either way. Only the grouping changes.</p><aside class=\"tip\">In the monitor, enter the delivery number, drill into Documents &gt; Warehouse Task, and compare the order number column across tasks. Tasks sharing a number are in one order. This is the quickest way to prove the grouping to a client.</aside>"
+  },
+  {
+   "heading": "Warehouse executive vs warehouse supervisor in EWM terms",
+   "html": "<p>\"Warehouse executive vs warehouse supervisor\" is a role question rather than an SAP object, but it maps neatly onto tasks and orders. Job titles vary by company, so treat the mapping below as a common pattern rather than a rule.</p><table><thead><tr><th>Aspect</th><th>Warehouse executive / operator</th><th>Warehouse supervisor</th></tr></thead><tbody><tr><td>Main job</td><td>Physically executes the movement</td><td>Plans, assigns and monitors work</td></tr><tr><td>SAP interface</td><td>RF device (<code>/SCWM/RFUI</code>) or desktop confirmation</td><td>Monitor (<code>/SCWM/MON</code>), resource management, queue overview</td></tr><tr><td>Works with</td><td>One warehouse order at a time, task by task</td><td>Many orders, queues and resources</td></tr><tr><td>Typical actions</td><td>Scan bin, scan product, confirm quantity, report differences</td><td>Assign or reassign orders, release waves, handle stuck tasks, cancel or recreate</td></tr><tr><td>Authorisation</td><td>Limited to RF and confirm</td><td>Broader: change order, cancel task, run monitor</td></tr></tbody></table><p>As a consultant, you translate these roles into authorisation roles and resource types. Resource management (<code>/SCWM/RSRC</code>) lets you define resources, resource groups and queue assignments, so the executive only sees tasks he is allowed to do.</p><aside class=\"note\">Authorisation objects for warehouse activities are checked against warehouse number and activity, so involve the security team early. Giving executives monitor change rights is a frequent audit finding.</aside>"
+  },
+  {
+   "heading": "Common mistakes and troubleshooting",
+   "html": "<p>These are issues that I see repeatedly in projects and training labs.</p><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>WT exists but no warehouse order is visible</td><td>Creation rule filter does not match, or order creation not triggered</td><td>Check the rule filter on activity, process type and activity area; recheck the WT creation settings</td></tr><tr><td>RF user gets \"no work\" although open tasks exist</td><td>Queue not assigned to the user's resource, or order is locked or assigned elsewhere</td><td>Check resource queue assignment in <code>/SCWM/RSRC</code> and the order's processor</td></tr><tr><td>Too many one-task orders</td><td>Grouping criteria too fine (for example grouping by delivery and route and HU)</td><td>Reduce grouping fields or raise limit values</td></tr><tr><td>Cannot cancel a WT</td><td>Task already confirmed, or HU is already moved on</td><td>Cancel follow-up tasks first, or create a reverse movement</td></tr><tr><td>Confirmation deviates from planned quantity</td><td>Difference or exception code entered</td><td>Review the difference handling and the follow-up WTs the system creates</td></tr></tbody></table><p>Also avoid the conceptual mistake of treating the warehouse order as a document you \"create\" manually. In normal operation you configure the rule and let the system build orders. Manual intervention is for exceptions.</p><aside class=\"warning\">Never delete data from <code>/SCWM/ORDIM_O</code> or <code>/SCWM/WHO</code> directly in a test system to \"clean up\". Use cancel functions, or the stock and bin data will become inconsistent with the open work.</aside>"
+  },
+  {
+   "heading": "Interview questions on this topic",
+   "html": "<p>These come up regularly in EWM interviews. More are listed in <a href=\"top-25-sap-ewm-interview-questions-2026.html\">the top 25 SAP EWM interview questions</a>.</p><ol><li><strong>Define a warehouse task and a warehouse order.</strong> Give the one-line distinction first (movement vs work package), then the tables.</li><li><strong>Where do you configure how tasks are grouped?</strong> The warehouse order creation rule, plus queue and activity area determination.</li><li><strong>What limits can you set on an order?</strong> Number of tasks, weight and volume, plus split criteria such as consolidation group.</li><li><strong>How does an RF user receive work?</strong> The RF framework assigns a warehouse order based on queue and resource, and guides the user through its tasks.</li><li><strong>What changed from ECC WM?</strong> The transfer order was replaced by the WT, and the order layer for worker assignment is new.</li></ol><aside class=\"interview\">A strong answer includes a scenario: \"In one project we grouped picking tasks by activity area and consolidation group, with a limit of 12 tasks, so that each picker's cart was filled sensibly.\" Practical numbers show you have worked with the rule, which is what interviewers look for. Practising these steps on an S/4HANA sandbox helps you speak from experience.</aside><p>For the wider picture of how this fits in the embedded setup, see <a href=\"embedded-ewm-s4hana-setup-walkthrough.html\">the embedded EWM setup walkthrough</a>.</p>"
+  }
+ ],
+ "key_takeaways": [
+  "A warehouse task (WT) is one stock movement: product, quantity, source bin, destination bin.",
+  "A warehouse order (WO) is a work package that groups several WTs for one worker or resource.",
+  "Grouping is controlled by the warehouse order creation rule, queues, activity areas and limit values.",
+  "Open WTs sit in /SCWM/ORDIM_O, confirmed ones in /SCWM/ORDIM_C, and orders in /SCWM/WHO.",
+  "RF users receive warehouse orders, not single tasks; supervisors monitor and reassign them via /SCWM/MON and resource management.",
+  "In ECC WM the transfer order roughly equals the WT; the warehouse order layer is new in EWM."
+ ],
+ "faqs": [
+  {
+   "question": "What is a warehouse task in SAP EWM?",
+   "answer": "A warehouse task is the smallest unit of work in EWM. It describes moving a quantity of one product or handling unit from a source bin to a destination bin. It is created from deliveries, waves, replenishment or ad hoc movements, and confirmed once the movement is physically done."
+  },
+  {
+   "question": "What is a warehouse order in SAP EWM?",
+   "answer": "A warehouse order is a work package that groups one or more warehouse tasks for execution by one processor or resource. It is built automatically by the warehouse order creation rule using activity area, queue and limit values. RF users are assigned warehouse orders."
+  },
+  {
+   "question": "What is the difference between a warehouse task and a warehouse order in SAP EWM?",
+   "answer": "The task defines what must move; the order defines who executes which set of tasks. One order holds many tasks, but each task belongs to only one order. Tasks are stored in /SCWM/ORDIM_O and /SCWM/ORDIM_C, orders in /SCWM/WHO."
+  },
+  {
+   "question": "What is the difference between a warehouse executive and a warehouse supervisor?",
+   "answer": "A warehouse executive carries out physical movements and confirms them, usually on an RF device. A supervisor plans and monitors work, assigns or reassigns orders, and resolves exceptions using the monitor and resource management. Exact titles vary by company."
+  },
+  {
+   "question": "Which transactions are used for warehouse tasks in SAP?",
+   "answer": "Common ones are /SCWM/TODLV_I and /SCWM/TODLV_O to create tasks for deliveries, /SCWM/ADHOC for ad hoc movements, /SCWM/TO_CONF to confirm tasks, and /SCWM/MON to monitor them. RF execution runs through /SCWM/RFUI."
+  },
+  {
+   "question": "Can I create a warehouse order manually?",
+   "answer": "Normally no. Warehouse orders are created automatically when tasks are created, based on the order creation rule. You adjust the rule rather than creating orders by hand, and manual changes are reserved for exceptions."
+  },
+  {
+   "question": "Does the concept differ between embedded and decentralized EWM?",
+   "answer": "No. Warehouse tasks and orders work the same way in both. The difference lies in how deliveries and stock data are exchanged with the ERP system, not in task and order handling."
+  }
+ ],
+ "process_flow": [
+  {
+   "title": "Delivery request arrives",
+   "detail": "The ERP delivery is replicated as a warehouse request in EWM."
+  },
+  {
+   "title": "Create warehouse tasks",
+   "detail": "Strategies find bins and WTs are created via /SCWM/TODLV_O, wave or automatically."
+  },
+  {
+   "title": "Build warehouse orders",
+   "detail": "The creation rule groups tasks by activity area, queue and limits."
+  },
+  {
+   "title": "Assign to resource",
+   "detail": "The RF framework or supervisor assigns the order to a worker."
+  },
+  {
+   "title": "Execute and confirm",
+   "detail": "The worker confirms each task and the order completes."
+  }
+ ],
+ "screenshot_ideas": [
+  "/SCWM/MON: delivery node expanded to show warehouse tasks with the warehouse order number column",
+  "SPRO: Define Warehouse Order Creation Rule showing filter, grouping and limit values",
+  "/SCWM/TODLV_O: creating picking WTs for an outbound delivery",
+  "/SCWM/RSRC: resource and queue assignment for an RF user",
+  "/SCWM/RFUI: RF screen showing the first task of an assigned warehouse order"
+ ],
+ "word_count": 1978,
+ "published": "2026-12-21"
+}

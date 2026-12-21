@@ -1034,5 +1034,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-20",
     excerpt: "Master the complete automatic payment program (F110) configuration in SAP S/4HANA. Learn FBZP settings, bank determination, and troubleshooting payment runs.",
     imageUrl: "https://youronementor.com/blog/covers/automatic-payment-program-f110-configuration-s4hana.svg"
+  },
+  {
+    id: "post_1797843850283",
+    title: "Warehouse Tasks vs Warehouse Orders in SAP EWM: What Each One Does and How They Connect",
+    slug: "warehouse-tasks-vs-warehouse-orders-sap-ewm",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "9 min read",
+    date: "Dec 21, 2026",
+    isoDate: "2026-12-21",
+    excerpt: "A warehouse task moves one product from one bin to another. A warehouse order bundles tasks for one worker. See how they differ, how orders are built, and how to answer it in interviews.",
+    imageUrl: "https://youronementor.com/blog/covers/warehouse-tasks-vs-warehouse-orders-sap-ewm.svg"
   }
 ];

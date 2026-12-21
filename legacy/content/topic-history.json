@@ -418,5 +418,12 @@
   "slug": "automatic-payment-program-f110-configuration-s4hana",
   "title": "Automatic Payment Program (F110) Configuration in SAP S/4HANA: A Complete Guide",
   "date": "2026-12-20"
+ },
+ {
+  "topic": "Warehouse tasks vs warehouse orders in SAP EWM",
+  "module": "EWM",
+  "slug": "warehouse-tasks-vs-warehouse-orders-sap-ewm",
+  "title": "Warehouse Tasks vs Warehouse Orders in SAP EWM: What Each One Does and How They Connect",
+  "date": "2026-12-21"
  }
 ]

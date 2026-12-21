@@ -538,3 +538,11 @@ Folder: `images/blog/automatic-payment-program-f110-configuration-s4hana/`
 - [ ] 01: FBZP main menu screen showing the 6 configuration tabs: All company codes, Paying company codes, Payment methods in country, Payment methods in company code, Bank determination, and House banks.
 - [ ] 02: Transaction F110 initial screen displaying Parameters tab with Company Code, Payment Method, and Next Payment Date populated.
 - [ ] 03: F110 Proposal Log screen showing exception messages like 'No valid payment method found' or 'Posting date not in fiscal year'.
+
+## Warehouse Tasks vs Warehouse Orders in SAP EWM: What Each One Does and How They Connect
+Folder: `images/blog/warehouse-tasks-vs-warehouse-orders-sap-ewm/`
+- [ ] 01: /SCWM/MON: delivery node expanded to show warehouse tasks with the warehouse order number column
+- [ ] 02: SPRO: Define Warehouse Order Creation Rule showing filter, grouping and limit values
+- [ ] 03: /SCWM/TODLV_O: creating picking WTs for an outbound delivery
+- [ ] 04: /SCWM/RSRC: resource and queue assignment for an RF user
+- [ ] 05: /SCWM/RFUI: RF screen showing the first task of an assigned warehouse order
