@@ -140,7 +140,7 @@ export const hero = {
     { label: "Live batches", href: "#live", jump: "live" },
   ] as { label: string; href: string; jump?: string }[],
   proof: [
-    { strong: "1,000+", text: " learners trained" },
+    { strong: "1,000+", text: " SAP learners in our community" },
     { strong: "12+ yrs", text: " SAP project experience" },
     { strong: "Live", text: " S/4HANA practice server" },
   ],
@@ -338,7 +338,7 @@ export const filterKeys = ["recorded", "live", "functional", "technical", "suppl
 
 /* ---------- Stats / Why ---------- */
 export const stats = [
-  { value: "1,000+", label: "Learners trained" },
+  { value: "1,000+", label: "Community learners" },
   { value: "12+ yrs", label: "SAP implementation experience" },
   { value: "20+", label: "Full-cycle S/4HANA projects" },
   { value: "24/7", label: "Practice server access" },
@@ -448,15 +448,15 @@ export const mentor = {
   photo: "/images/anshuman-behuria-cutout.webp",
   photoWidth: 848,
   photoHeight: 900,
-  photoAlt: "Anshuman Behuria, lead SAP mentor at theTechMentor",
-  eyebrow: "Meet your lead mentor",
+  photoAlt: "Anshuman Behuria, SAP community mentor at theTechMentor",
+  eyebrow: "Meet the mentor",
   greeting: "Hello, I'm",
   firstName: "Anshuman",
   lastName: "Behuria",
   name: "Anshuman Behuria",
-  roleLead: "Lead SAP",
-  roleFocus: "MM & EWM Mentor",
-  role: "Lead SAP MM & EWM Mentor, theTechMentor",
+  roleLead: "SAP MM & EWM",
+  roleFocus: "Community Mentor",
+  role: "SAP MM & EWM Community Mentor, theTechMentor",
   bio: "Anshuman brings hands-on SAP MM and EWM experience across manufacturing, retail and 3PL — from greenfield S/4HANA rollouts to brownfield migrations — and mentors the theTechMentor community, sharing real-project know-how with 1,000+ SAP learners.",
   /** Same bio, split so key phrases can be highlighted. */
   bioParts: [
@@ -468,7 +468,7 @@ export const mentor = {
   ] as { text: string; hl?: boolean }[],
   stats: [
     { value: "12+ yrs", label: "SAP experience" },
-    { value: "1,000+", label: "Learners trained" },
+    { value: "1,000+", label: "Community learners" },
     { value: "20+", label: "Implementations" },
   ],
   ticks: ["SAP certified — MM & EWM (S/4HANA)", "20+ full-cycle implementation projects", "6,900+ LinkedIn followers"],
