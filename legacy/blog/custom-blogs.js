@@ -1046,5 +1046,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-21",
     excerpt: "A warehouse task moves one product from one bin to another. A warehouse order bundles tasks for one worker. See how they differ, how orders are built, and how to answer it in interviews.",
     imageUrl: "https://youronementor.com/blog/covers/warehouse-tasks-vs-warehouse-orders-sap-ewm.svg"
+  },
+  {
+    id: "post_1797930242778",
+    title: "Creating a Fiori Elements App from a CDS View: An End-to-End Guide for S/4HANA Consultants",
+    slug: "creating-a-fiori-elements-app-from-a-cds-view",
+    category: "Tutorial",
+    badge: "ABAP RAP TUTORIAL",
+    readTime: "12 min read",
+    date: "Dec 22, 2026",
+    isoDate: "2026-12-22",
+    excerpt: "Build a Purchase Order monitor in S/4HANA: CDS views, UI annotations, OData V4 binding, Fiori tools, Launchpad deployment and error fixes.",
+    imageUrl: "https://youronementor.com/blog/covers/creating-a-fiori-elements-app-from-a-cds-view.svg"
   }
 ];

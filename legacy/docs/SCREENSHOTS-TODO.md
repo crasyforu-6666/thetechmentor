@@ -546,3 +546,11 @@ Folder: `images/blog/warehouse-tasks-vs-warehouse-orders-sap-ewm/`
 - [ ] 03: /SCWM/TODLV_O: creating picking WTs for an outbound delivery
 - [ ] 04: /SCWM/RSRC: resource and queue assignment for an RF user
 - [ ] 05: /SCWM/RFUI: RF screen showing the first task of an assigned warehouse order
+
+## Creating a Fiori Elements App from a CDS View: An End-to-End Guide for S/4HANA Consultants
+Folder: `images/blog/creating-a-fiori-elements-app-from-a-cds-view/`
+- [ ] 01: ADT: ZI_POHeader source with the composition to ZI_POItem, alongside the F8 data preview.
+- [ ] 02: ADT: metadata extension for ZC_POHeader showing @UI.facet, lineItem and selectionField.
+- [ ] 03: ADT: service binding ZUI_PO_MONITOR_O4 after publishing, with the entity set selected and the Preview button visible.
+- [ ] 04: Browser: List Report filtered on purchasing organisation 1000 and the Object Page with coloured delivery status.
+- [ ] 05: /IWFND/V4_ADMIN: the published service group for the PO monitor.
