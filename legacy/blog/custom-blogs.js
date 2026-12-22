@@ -1058,5 +1058,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-22",
     excerpt: "Build a Purchase Order monitor in S/4HANA: CDS views, UI annotations, OData V4 binding, Fiori tools, Launchpad deployment and error fixes.",
     imageUrl: "https://youronementor.com/blog/covers/creating-a-fiori-elements-app-from-a-cds-view.svg"
+  },
+  {
+    id: "post_1797958541670",
+    title: "Returns and Credit Memo Process in SAP SD: From Customer Complaint to FI Posting",
+    slug: "returns-and-credit-memo-process-sap-sd",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "13 min read",
+    date: "Dec 22, 2026",
+    isoDate: "2026-12-22",
+    excerpt: "Run customer returns, credit memos and debit memos in SAP SD: configuration, stock movements, FI and GST impact, and fixes for common errors.",
+    imageUrl: "https://youronementor.com/blog/covers/returns-and-credit-memo-process-sap-sd.svg"
   }
 ];

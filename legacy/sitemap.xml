@@ -22,7 +22,7 @@
   <url><loc>https://youronementor.com/course/sap-logistics-live</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/course/sap-logistics-recorded</loc><lastmod>2026-12-22</lastmod><priority>0.9</priority></url>
   <url><loc>https://youronementor.com/digital-products</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://youronementor.com/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
+  <url><loc>https://youronementor.com/</loc><lastmod>2026-12-22</lastmod><priority>1.0</priority></url>
   <url><loc>https://youronementor.com/privacy.html</loc><lastmod>2026-12-17</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/refund.html</loc><lastmod>2026-12-17</lastmod><priority>0.2</priority></url>
   <url><loc>https://youronementor.com/terms.html</loc><lastmod>2026-12-17</lastmod><priority>0.2</priority></url>
@@ -50,7 +50,7 @@
   <url><loc>https://youronementor.com/blog/how-to-master-sap-mm-in-3-months.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/inbound-delivery-process-in-ewm-end-to-end.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/inbound-logistics-s4hana-po-to-goods-receipt-ewm.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://youronementor.com/blog/</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://youronementor.com/blog/material-master-views-s4hana-field-by-field-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/new-general-ledger-s4hana-ledgers-groups-parallel-accounting.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/outbound-delivery-process-in-ewm-end-to-end.html</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
@@ -59,6 +59,7 @@
   <url><loc>https://youronementor.com/blog/procure-to-pay-to-order-to-cash-s4hana-supply-chain-flow.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/purchase-order-release-strategy-s4hana-flexible-workflow-classic.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/purchasing-info-records-standard-subcontracting-consignment-pipeline.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/returns-and-credit-memo-process-sap-sd.html</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/s4hana-2026-embedded-ewm-vs-decentral-ewm-matrix.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-business-ai-use-cases-s4hana-logistics.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-ewm-posc-losc-storage-control-deep-dive.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>

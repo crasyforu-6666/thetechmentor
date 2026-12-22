@@ -554,3 +554,11 @@ Folder: `images/blog/creating-a-fiori-elements-app-from-a-cds-view/`
 - [ ] 03: ADT: service binding ZUI_PO_MONITOR_O4 after publishing, with the entity set selected and the Preview button visible.
 - [ ] 04: Browser: List Report filtered on purchasing organisation 1000 and the Object Page with coloured delivery status.
 - [ ] 05: /IWFND/V4_ADMIN: the published service group for the PO monitor.
+
+## Returns and Credit Memo Process in SAP SD: From Customer Complaint to FI Posting
+Folder: `images/blog/returns-and-credit-memo-process-sap-sd/`
+- [ ] 01: VA01: returns order created with reference to a billing document, showing item category REN, order reason and billing block
+- [ ] 02: VTAF: item-level copy control from F2 to RE with the pricing type field highlighted
+- [ ] 03: VOV6: schedule line category DN showing movement type 651
+- [ ] 04: VA03: document flow from original order through returns delivery and returns credit
+- [ ] 05: VF03 and FB03: returns billing document with its accounting entry for customer, revenue and GST lines
