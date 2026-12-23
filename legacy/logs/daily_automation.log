@@ -929,3 +929,15 @@
 [2026-12-23 10:17:59] ✅ Updated homepage index.html with new blog card
 [2026-12-23 10:17:59] ✅ Updated blog/index.html hub with new blog card
 [2026-12-23 10:17:59] 🎉 Successfully published article 'HANA System Replication for High Availability: Setup, Takeover and What MM/EWM Teams Must Check'!
+[2026-12-23 17:25:04] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-23 17:25:04] 🎯 Target SAP Domain : [SD] SAP SD / Order-to-Cash
+[2026-12-23 17:25:05] 📌 Selected Trending Topic: Freight order management in S/4HANA TM
+[2026-12-23 17:25:05] 📌 Primary SEO Keyword : freight order management in s/4hana tm
+[2026-12-23 17:25:05] 📌 Target Article Slug  : freight-order-management-in-s-4hana-tm
+[2026-12-23 17:25:05] 📌 Google PAA Questions : 4 FAQs integrated
+[2026-12-23 17:26:42] ✍️ Article written: Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement (2565 words)
+[2026-12-23 17:26:44] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/freight-order-management-s4hana-tm-guide.html
+[2026-12-23 17:26:44] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-23 17:26:44] ✅ Updated homepage index.html with new blog card
+[2026-12-23 17:26:44] ✅ Updated blog/index.html hub with new blog card
+[2026-12-23 17:26:44] 🎉 Successfully published article 'Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement'!

@@ -1082,5 +1082,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-23",
     excerpt: "How HSR keeps S/4HANA running when a server fails: replication modes, setup commands, takeover, and the MM/EWM checks that follow.",
     imageUrl: "https://youronementor.com/blog/covers/hana-system-replication-high-availability.svg"
+  },
+  {
+    id: "post_1798046804117",
+    title: "Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement",
+    slug: "freight-order-management-s4hana-tm-guide",
+    category: "Tutorial",
+    badge: "SAP TM TUTORIAL",
+    readTime: "12 min read",
+    date: "Dec 23, 2026",
+    isoDate: "2026-12-23",
+    excerpt: "Follow a freight order from transportation demand to carrier tendering, EWM loading and freight settlement, with a worked Pune to Bengaluru example.",
+    imageUrl: "https://youronementor.com/blog/covers/freight-order-management-s4hana-tm-guide.svg"
   }
 ];

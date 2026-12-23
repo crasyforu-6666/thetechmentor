@@ -570,3 +570,11 @@ Folder: `images/blog/hana-system-replication-high-availability/`
 - [ ] 03: Terminal: systemReplicationStatus.py output with the per-service status table
 - [ ] 04: DBACOCKPIT: SQL editor showing the M_SERVICE_REPLICATION query result
 - [ ] 05: /SCWM/MON: open warehouse tasks filtered for a post-takeover verification
+
+## Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement
+Folder: `images/blog/freight-order-management-s4hana-tm-guide/`
+- [ ] 01: SPRO: Define Freight Order Types, showing the custom type ZFO1 and its main settings
+- [ ] 02: Transportation cockpit: freight units being assigned to a vehicle, with capacity utilisation visible
+- [ ] 03: Freight order: subcontracting area showing the carrier, tendering history and statuses
+- [ ] 04: /SCWM/TU: transportation unit linked to the shipment, with check-in and door assignment
+- [ ] 05: Freight order charges and the resulting freight settlement document with amounts

@@ -446,5 +446,12 @@
   "slug": "hana-system-replication-high-availability",
   "title": "HANA System Replication for High Availability: Setup, Takeover and What MM/EWM Teams Must Check",
   "date": "2026-12-23"
+ },
+ {
+  "topic": "Freight order management in S/4HANA TM",
+  "module": "TM",
+  "slug": "freight-order-management-s4hana-tm-guide",
+  "title": "Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement",
+  "date": "2026-12-23"
  }
 ]
