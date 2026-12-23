@@ -469,9 +469,9 @@ export const mentor = {
   stats: [
     { value: "12+ yrs", label: "SAP experience" },
     { value: "1,000+", label: "Community learners" },
-    { value: "20+", label: "Implementations" },
+    { value: "S/4HANA", label: "Hands-on experience" },
   ],
-  ticks: ["SAP certified — MM & EWM (S/4HANA)", "20+ full-cycle implementation projects", "6,900+ LinkedIn followers"],
+  ticks: ["SAP certified — MM & EWM (S/4HANA)", "Hands-on S/4HANA project experience", "6,900+ LinkedIn followers"],
   cta: { label: "View LinkedIn profile ↗", href: links.linkedin },
 };
 
