@@ -439,5 +439,12 @@
   "slug": "returns-and-credit-memo-process-sap-sd",
   "title": "Returns and Credit Memo Process in SAP SD: From Customer Complaint to FI Posting",
   "date": "2026-12-22"
+ },
+ {
+  "topic": "HANA system replication for high availability",
+  "module": "BASIS",
+  "slug": "hana-system-replication-high-availability",
+  "title": "HANA System Replication for High Availability: Setup, Takeover and What MM/EWM Teams Must Check",
+  "date": "2026-12-23"
  }
 ]

@@ -1070,5 +1070,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-22",
     excerpt: "Run customer returns, credit memos and debit memos in SAP SD: configuration, stock movements, FI and GST impact, and fixes for common errors.",
     imageUrl: "https://youronementor.com/blog/covers/returns-and-credit-memo-process-sap-sd.svg"
+  },
+  {
+    id: "post_1798021079941",
+    title: "HANA System Replication for High Availability: Setup, Takeover and What MM/EWM Teams Must Check",
+    slug: "hana-system-replication-high-availability",
+    category: "Tutorial",
+    badge: "SAP HANA TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 23, 2026",
+    isoDate: "2026-12-23",
+    excerpt: "How HSR keeps S/4HANA running when a server fails: replication modes, setup commands, takeover, and the MM/EWM checks that follow.",
+    imageUrl: "https://youronementor.com/blog/covers/hana-system-replication-high-availability.svg"
   }
 ];

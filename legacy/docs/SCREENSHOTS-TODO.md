@@ -562,3 +562,11 @@ Folder: `images/blog/returns-and-credit-memo-process-sap-sd/`
 - [ ] 03: VOV6: schedule line category DN showing movement type 651
 - [ ] 04: VA03: document flow from original order through returns delivery and returns credit
 - [ ] 05: VF03 and FB03: returns billing document with its accounting entry for customer, revenue and GST lines
+
+## HANA System Replication for High Availability: Setup, Takeover and What MM/EWM Teams Must Check
+Folder: `images/blog/hana-system-replication-high-availability/`
+- [ ] 01: SAP HANA cockpit: system replication overview showing both sites, replication mode and ACTIVE status
+- [ ] 02: Terminal as <sid>adm: output of hdbnsutil -sr_state on primary and secondary
+- [ ] 03: Terminal: systemReplicationStatus.py output with the per-service status table
+- [ ] 04: DBACOCKPIT: SQL editor showing the M_SERVICE_REPLICATION query result
+- [ ] 05: /SCWM/MON: open warehouse tasks filtered for a post-takeover verification
