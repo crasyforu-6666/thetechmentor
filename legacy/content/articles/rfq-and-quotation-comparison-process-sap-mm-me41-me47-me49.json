@@ -1,0 +1,93 @@
+{
+ "seo_title": "RFQ and Quotation Comparison Process in SAP MM (ME41, ME47",
+ "h1": "Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)",
+ "meta_description": "Learn the complete RFQ and quotation comparison process in SAP MM using ME41, ME47, and ME49 with this practical consultant guide.",
+ "slug": "rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49",
+ "category": "Tutorial",
+ "module": "MM",
+ "level": "Intermediate",
+ "process_flow": [
+  {
+   "title": "Create RFQ (ME41)",
+   "detail": "Issue request for quotation to multiple vendors for required materials."
+  },
+  {
+   "title": "Maintain Quotation (ME47)",
+   "detail": "Enter pricing and delivery terms received from vendor responses."
+  },
+  {
+   "title": "Compare Quotations (ME49)",
+   "detail": "Evaluate and rank competing vendor bids side-by-side."
+  },
+  {
+   "title": "Award and PO (ME21N)",
+   "detail": "Reject losing bids and convert winning quotation into a Purchase Order."
+  }
+ ],
+ "screenshot_ideas": [
+  "ME41 initial screen showing RFQ creation with purchasing organization and quotation deadline date",
+  "ME47 maintaining item pricing, delivery date, and vendor details for an active RFQ",
+  "ME49 price comparison list displaying ranked vendor quotations and evaluation scores",
+  "ME21N referencing winning RFQ via 'To Order' document overview window"
+ ],
+ "badge": "SAP MM TUTORIAL",
+ "excerpt": "Master the Request for Quotation (RFQ) and quotation comparison process in SAP MM using transactions ME41, ME47, and ME49.",
+ "intro_html": "<p>When procurement teams source high-value materials or services in SAP MM, relying on a single vendor leaves money on the table. Managing competitive bidding through Requests for Quotations (RFQs) and evaluating them efficiently is a core responsibility for any S/4HANA functional consultant. Whether you are setting up procurement for a new manufacturing plant or advising clients on cost-saving measures, knowing how to execute the RFQ cycle end-to-end is non-negotiable.</p><p>In this comprehensive guide, we will walk through the exact mechanics of the rfq and quotation comparison process in sap mm (me41, me47, me49). You will learn how to create RFQs, maintain vendor responses, run side-by-side price comparisons, and cleanly convert the winning bid into a purchase order while rejecting losing vendors.</p>",
+ "sections": [
+  {
+   "heading": "Understanding the RFQ and Quotation Lifecycle in SAP MM",
+   "html": "<p>The procurement lifecycle before PO creation often begins with a Purchase Requisition. When the requirement demands competitive sourcing, the purchasing department generates an RFQ document. This document acts as an invitation to prospective vendors to submit bids detailing their pricing, delivery dates, and commercial terms. In SAP S/4HANA, the RFQ holds a unique document type (like <code>AN</code> for standard RFQs) and tracks mandatory deadline dates to ensure compliance.</p><p>Once vendors respond, their quotations are recorded against the RFQ. SAP treats the vendor's price response as an update to the original RFQ item rather than a separate database object. This architecture ensures that all historical bids remain linked for audit purposes. <aside class=\"note\"><strong>ECC vs S/4HANA Note:</strong> While Fiori apps like 'Manage RFQs' are widely deployed in S/4HANA for browser-based procurement, the classic SAP GUI transactions <code>ME41</code>, <code>ME47</code>, and <code>ME49</code> remain the backbone of the procurement engine and are essential troubleshooting tools for consultants.</aside> Before jumping into execution, ensure your purchasing organization and purchasing group are correctly mapped in enterprise structure SPRO settings. You can review foundational setup steps in <a href=\"sap-mm-organisational-structure-s4hana.html\">Mastering SAP MM Organisational Structure in S/4HANA</a> to ensure your purchasing org is assigned to the correct plant.</p><p>In high-volume manufacturing environments across India, sourcing teams often handle hundreds of RFQs weekly. Setting up correct document types and partner determination profiles ensures that when the supplier responds, data flows seamlessly without manual intervention. Understanding this master data flow prevents discrepancies between purchasing info records and active quotations during later evaluation phases.</p>"
+  },
+  {
+   "heading": "Step 1: Creating and Issuing RFQs Using ME41",
+   "html": "<p>The first operational step in competitive bidding is creating the RFQ document. Navigate to transaction code <code>ME41</code> or use the SAP Easy Access path: <code>Logistics &gt; Materials Management &gt; Purchasing &gt; Quotation &gt; Request for Quotation &gt; ME41 - Create</code>. On the initial screen, enter your RFQ type (e.g., <code>AN</code> for standard), quotation deadline date, purchasing organization, purchasing group, and plant.</p><p>Next, you populate the header data and item selection. You can manually enter material numbers, target quantities, and delivery dates, or you can pull data directly from an existing Purchase Requisition using the document overview screen. Once you save the RFQ, SAP generates a document number starting with <code>600000xxxx</code>. You then print or electronically transmit this RFQ to multiple prospective vendors. <aside class=\"tip\"><strong>Pro Tip:</strong> Always set realistic quotation deadline dates in <code>ME41</code>. If the deadline passes, SAP blocks quotation maintenance in <code>ME47</code> unless configuration permits late entries.</aside> For automated requisition handling before this step, check out <a href=\"sap-mm-automatic-po-creation-me59n-pr-automation.html\">SAP MM Automatic Purchase Order Creation (ME59N)</a> to see how standard requirements bypass manual sourcing altogether.</p><p>When dealing with project-based procurement or engineered goods, ensure your item category reflects the procurement type (e.g., standard 'B' or subcontracting 'L'). This ensures the invited vendors quote against the correct technical specifications and service boundaries.</p>"
+  },
+  {
+   "heading": "Step 2: Entering Vendor Bids with ME47",
+   "html": "<p>After your vendors submit their commercial proposals, you must record their pricing data into the system. Use transaction code <code>ME47</code> (Maintain Quotation) or follow the menu path: <code>Logistics &gt; Materials Management &gt; Purchasing &gt; Quotation &gt; Quotation &gt; ME47 - Maintain</code>. Input your RFQ number and the specific vendor account number to access the quotation screen.</p><p>Within <code>ME47</code>, you enter the net price quoted by the vendor, applicable discounts, delivery costs, and the confirmed delivery date. If the vendor quotes for only a partial quantity or specifies a minimum order value, capture those details here. Saving the quotation updates the RFQ record for that specific vendor. Repeat this transaction for every vendor who responded to your RFQ. <aside class=\"warning\"><strong>Common Mistake:</strong> Entering quotations without updating the validity period or delivery date fields in <code>ME47</code> often causes pricing errors when converting the final bid to a Purchase Order.</aside> If you encounter pricing condition issues during this entry phase, reviewing <a href=\"sap-mm-pricing-procedure-schema-s4hana-guide.html\">SAP MM Pricing Procedure Configuration Guide for S/4HANA</a> will help you understand how condition types flow into the quotation schema.</p><p>Consultants must also verify that tax codes and freight conditions are correctly factored into the quotation screen. If freight is extra, adding condition type <code>PBXX</code> or custom freight conditions ensures accurate comparisons later in <code>ME49</code>.</p>"
+  },
+  {
+   "heading": "Step 3: Comparing Quotations Side-by-Side Using ME49",
+   "html": "<p>With all vendor responses entered into the system, the evaluation phase begins. Transaction code <code>ME49</code> (Price Comparison List) is your primary tool for evaluating bids side-by-side. Access it via <code>Logistics &gt; Materials Management &gt; Purchasing &gt; Quotation &gt; Price Comparison &gt; ME49 - Price Comparison List</code>. Enter your RFQ number or a range of RFQs along with your purchasing organization.</p><p>SAP generates a comprehensive comparison grid displaying the competing vendors, their offered unit prices, total values, delivery dates, and evaluation scores. The system automatically ranks the vendors from lowest price to highest price based on effective price calculations. This matrix gives procurement managers clear visibility into cost variances across suppliers. <aside class=\"interview\"><strong>Interview Angle:</strong> Interviewers frequently ask: \"How does SAP calculate the ranking in ME49?\" Explain that SAP evaluates the effective price, which includes base price plus freight, discounts, and surcharges defined in the pricing schema.</aside> The configuration table below summarizes the key transaction codes used throughout this entire sourcing workflow.</p><table><thead><tr><th>Step</th><th>Transaction Code</th><th>Description</th><th>Key SPRO / Menu Path</th></tr></thead><tbody><tr><td>1</td><td><code>ME41</code></td><td>Create Request for Quotation</td><td>Logistics &gt; MM &gt; Purchasing &gt; Quotation &gt; RFQ &gt; Create</td></tr><tr><td>2</td><td><code>ME47</code></td><td>Maintain Vendor Quotation</td><td>Logistics &gt; MM &gt; Purchasing &gt; Quotation &gt; Quotation &gt; Maintain</td></tr><tr><td>3</td><td><code>ME49</code></td><td>Price Comparison List</td><td>Logistics &gt; MM &gt; Purchasing &gt; Quotation &gt; Price Comparison</td></tr><tr><td>4</td><td><code>ME21N</code></td><td>Create Purchase Order (Award)</td><td>Logistics &gt; MM &gt; Purchasing &gt; Purchase Order &gt; Create</td></tr></tbody></table><p>Evaluating bids through <code>ME49</code> allows procurement committees to factor in non-price elements such as delivery lead times. By configuring custom evaluation criteria, companies can weight delivery reliability alongside unit cost.</p>"
+  },
+  {
+   "heading": "Step 4: Awarding the Bid and Rejection Handling",
+   "html": "<p>Once you identify the winning vendor in <code>ME49</code>, the final operational phase involves awarding the contract and rejecting the losing bids. SAP does not automatically convert the best quotation into a PO; a buyer must initiate the conversion. Open transaction code <code>ME21N</code>, open the document overview pane on the left, and search for your RFQ number. Drag and drop the winning RFQ item into the shopping cart area of the PO screen.</p><p>When you save the Purchase Order, SAP automatically flags the winning quotation item as accepted. For the losing quotations, SAP provides a rejection indicator flag at the item level in <code>ME47</code> or via mass maintenance. Setting the rejection indicator ensures that audit trails remain transparent and prevents accidental ordering against expired losing bids. Proper closing of RFQs is essential for clean inventory and purchasing analytics reporting in S/4HANA.</p><p>Auditors frequently inspect procurement records to verify that competitive bidding rules were strictly followed. Ensuring that all losing bids carry the rejection status code protects the organization against compliance breaches and internal audit flags.</p>"
+  },
+  {
+   "heading": "Troubleshooting Common RFQ and Quotation Errors",
+   "html": "<p>Even experienced consultants run into roadblocks during the RFQ lifecycle. Below are three frequent errors encountered during quotation maintenance and comparison, along with their resolution steps:</p><ul><li><strong>Error ME 391 (No quotation exists for RFQ):</strong> This occurs when you attempt to run price comparison <code>ME49</code> or create a PO before entering vendor prices in <code>ME47</code>. Fix: Ensure at least one quotation has been maintained with valid pricing data via <code>ME47</code>.</li><li><strong>Error 06 042 (Quotation deadline has expired):</strong> Triggered when trying to maintain a quotation past the date specified in <code>ME41</code>. Fix: Extend the deadline date in the RFQ header using transaction <code>ME42</code> (Change RFQ).</li><li><strong>Condition value evaluates to zero:</strong> Happens when pricing condition types in the quotation schema are missing access sequences or condition records. Fix: Check your pricing procedure configuration in SPRO under <code>MM &gt; Purchasing &gt; Conditions</code>.</li></ul><p>Thorough testing in a sandbox environment before deploying these transaction routines to production ensures your end users will not face unexpected validation blocks during month-end closing cycles.</p>"
+  },
+  {
+   "heading": "Best Practices for S/4HANA Procurement Sourcing",
+   "html": "<p>Optimizing the RFQ process goes beyond mastering transaction codes; it requires a structured approach to master data and vendor collaboration. In modern S/4HANA implementations, integrating procurement with SAP Ariba or using embedded analytics ensures that sourcing cycles are transparent and measurable. Procurement managers should review lead times regularly and maintain active info records so that baseline prices are always available for reference during quote evaluations.</p><p>Furthermore, training end-users to consistently apply rejection indicators in <code>ME47</code> prevents open commitments from skewing material requirement planning (MRP) runs. When requirements are fully cleared, inventory controllers gain accurate visibility into future liabilities, preventing stockouts and over-purchasing across multi-plant landscapes.</p>"
+  }
+ ],
+ "key_takeaways": [
+  "Use ME41 to create Requests for Quotation and distribute them to prospective vendors with clear deadline dates.",
+  "Record vendor pricing, discounts, and delivery dates using transaction ME47 to update the RFQ item level.",
+  "Execute ME49 (Price Comparison List) to evaluate competing vendor bids side-by-side based on effective price ranking.",
+  "Convert winning quotations into Purchase Orders via ME21N while ensuring losing bids are marked with rejection indicators.",
+  "Mastering these classic SAP GUI transactions is vital for troubleshooting S/4HANA procurement processes."
+ ],
+ "faqs": [
+  {
+   "question": "What is the difference between ME41, ME47, and ME49 in SAP MM?",
+   "answer": "ME41 is used to create Requests for Quotation (RFQs) sent to vendors. ME47 is used to enter and maintain the specific prices and delivery terms received from each vendor's quotation response. ME49 is the price comparison report that ranks all vendor bids side-by-side based on effective pricing."
+  },
+  {
+   "question": "Can I convert an RFQ directly into a Purchase Order in SAP?",
+   "answer": "Yes. After evaluating bids in ME49, you open transaction ME21N and reference the winning RFQ via the document overview screen to convert it into a standard Purchase Order."
+  },
+  {
+   "question": "How does SAP handle losing vendor quotations after awarding a contract?",
+   "answer": "Losing quotations should be marked with a rejection indicator in transaction ME47. This documents the bidding history for audit purposes and prevents buyers from accidentally creating POs against expired losing bids."
+  },
+  {
+   "question": "Why does transaction ME49 show a 'No quotation exists' error?",
+   "answer": "This error occurs when you run the price comparison report before any vendor responses have been entered into the system using transaction ME47. Ensure quotations are maintained before comparing prices."
+  }
+ ],
+ "word_count": 1509,
+ "published": "2026-12-24"
+}

@@ -578,3 +578,10 @@ Folder: `images/blog/freight-order-management-s4hana-tm-guide/`
 - [ ] 03: Freight order: subcontracting area showing the carrier, tendering history and statuses
 - [ ] 04: /SCWM/TU: transportation unit linked to the shipment, with check-in and door assignment
 - [ ] 05: Freight order charges and the resulting freight settlement document with amounts
+
+## Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)
+Folder: `images/blog/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49/`
+- [ ] 01: ME41 initial screen showing RFQ creation with purchasing organization and quotation deadline date
+- [ ] 02: ME47 maintaining item pricing, delivery date, and vendor details for an active RFQ
+- [ ] 03: ME49 price comparison list displaying ranked vendor quotations and evaluation scores
+- [ ] 04: ME21N referencing winning RFQ via 'To Order' document overview window

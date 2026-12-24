@@ -1094,5 +1094,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-23",
     excerpt: "Follow a freight order from transportation demand to carrier tendering, EWM loading and freight settlement, with a worked Pune to Bengaluru example.",
     imageUrl: "https://youronementor.com/blog/covers/freight-order-management-s4hana-tm-guide.svg"
+  },
+  {
+    id: "post_1798082630778",
+    title: "Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)",
+    slug: "rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 24, 2026",
+    isoDate: "2026-12-24",
+    excerpt: "Master the Request for Quotation (RFQ) and quotation comparison process in SAP MM using transactions ME41, ME47, and ME49.",
+    imageUrl: "https://youronementor.com/blog/covers/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49.svg"
   }
 ];

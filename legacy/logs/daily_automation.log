@@ -941,3 +941,15 @@
 [2026-12-23 17:26:44] ✅ Updated homepage index.html with new blog card
 [2026-12-23 17:26:44] ✅ Updated blog/index.html hub with new blog card
 [2026-12-23 17:26:44] 🎉 Successfully published article 'Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement'!
+[2026-12-24 03:23:23] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-24 03:23:23] 🎯 Target SAP Domain : [MM] SAP MM / Sourcing & Procurement
+[2026-12-24 03:23:23] ⏭️ Skipping 'Outbound logistics in S/4HANA: sales order to delivery, EWM picking and TM shipment' — too similar to existing post 'Mastering the Outbound Delivery Process in EWM End to End in SAP S/4HANA' (0.85)
+[2026-12-24 03:23:24] 📌 Selected Trending Topic: RFQ and quotation comparison process in SAP MM (ME41, ME47, ME49)
+[2026-12-24 03:23:24] 📌 Primary SEO Keyword : rfq and quotation comparison process in sap mm (me41, me47, me49)
+[2026-12-24 03:23:24] 📌 Target Article Slug  : rfq-and-quotation-comparison-process-in-sap-mm-me41-me47-me49
+[2026-12-24 03:23:50] ✍️ Article written: Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49) (1509 words)
+[2026-12-24 03:23:50] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49.html
+[2026-12-24 03:23:50] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-24 03:23:50] ✅ Updated homepage index.html with new blog card
+[2026-12-24 03:23:50] ✅ Updated blog/index.html hub with new blog card
+[2026-12-24 03:23:50] 🎉 Successfully published article 'Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)'!

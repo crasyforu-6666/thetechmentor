@@ -453,5 +453,19 @@
   "slug": "freight-order-management-s4hana-tm-guide",
   "title": "Freight Order Management in S/4HANA TM: Configuration, Execution and Settlement",
   "date": "2026-12-23"
+ },
+ {
+  "topic": "Outbound logistics in S/4HANA: sales order to delivery, EWM picking and TM shipment",
+  "module": "LOG",
+  "slug": "outbound-delivery-process-in-ewm-end-to-end",
+  "title": "(skipped: already covered)",
+  "date": "2026-12-24"
+ },
+ {
+  "topic": "RFQ and quotation comparison process in SAP MM (ME41, ME47, ME49)",
+  "module": "MM",
+  "slug": "rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49",
+  "title": "Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)",
+  "date": "2026-12-24"
  }
 ]
