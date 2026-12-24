@@ -474,5 +474,12 @@
   "slug": "sap-bp-dynpro-not-found-saplbuss-busp-fix",
   "title": "SAP BP Error DYNPRO_NOT_FOUND in SAPLBUSS: How to Fix It with BUSP",
   "date": "2026-12-24"
+ },
+ {
+  "topic": "Handling unit management and packaging specifications in EWM",
+  "module": "EWM",
+  "slug": "handling-unit-management-packaging-specifications-ewm",
+  "title": "Handling Unit Management and Packaging Specifications in EWM",
+  "date": "2026-12-24"
  }
 ]

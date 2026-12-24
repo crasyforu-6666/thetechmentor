@@ -593,3 +593,11 @@ Folder: `images/blog/configure-purchase-order-cycle-s4hana/`
 - [ ] 03: ME21N: item Conditions tab showing the worked example with the Analysis button
 - [ ] 04: MIGO 101 accounting document: inventory, GR/IR and freight clearing lines
 - [ ] 05: OMR6: tolerance keys PP and DQ for the test company code
+
+## Handling Unit Management and Packaging Specifications in EWM
+Folder: `images/blog/handling-unit-management-packaging-specifications-ewm/`
+- [ ] 01: /SCWM/PACKSPEC: two-level shampoo specification showing carton and pallet levels with quantities
+- [ ] 02: MM01/MM03: packaging material with tare weight and permitted loading weight and volume
+- [ ] 03: /SCWM/PRDI: inbound delivery showing the pallet and carton HU hierarchy
+- [ ] 04: /SCWM/PACK: work center with source HU and new shipping HU
+- [ ] 05: /SCWM/MON: handling unit node showing contents and storage bin
