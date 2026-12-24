@@ -1106,5 +1106,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-24",
     excerpt: "Master the Request for Quotation (RFQ) and quotation comparison process in SAP MM using transactions ME41, ME47, and ME49.",
     imageUrl: "https://youronementor.com/blog/covers/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49.svg"
+  },
+  {
+    id: "post_1798132868794",
+    title: "SAP BP Error DYNPRO_NOT_FOUND in SAPLBUSS: How to Fix It with BUSP",
+    slug: "sap-bp-dynpro-not-found-saplbuss-busp-fix",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 24, 2026",
+    isoDate: "2026-12-24",
+    excerpt: "Transaction BP dumps the moment you click Organization? Regenerate the missing screens with BUSP, then create and check your business partner.",
+    imageUrl: "https://youronementor.com/blog/covers/sap-bp-dynpro-not-found-saplbuss-busp-fix.svg"
   }
 ];

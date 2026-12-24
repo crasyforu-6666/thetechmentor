@@ -467,5 +467,12 @@
   "slug": "rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49",
   "title": "Mastering the RFQ and Quotation Comparison Process in SAP MM (ME41, ME47, ME49)",
   "date": "2026-12-24"
+ },
+ {
+  "topic": "SAP BP Error DYNPRO_NOT_FOUND in SAPLBUSS: How to Fix It with BUSP",
+  "module": "MM",
+  "slug": "sap-bp-dynpro-not-found-saplbuss-busp-fix",
+  "title": "SAP BP Error DYNPRO_NOT_FOUND in SAPLBUSS: How to Fix It with BUSP",
+  "date": "2026-12-24"
  }
 ]

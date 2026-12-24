@@ -37,7 +37,7 @@
   <url><loc>https://youronementor.com/blog/building-odata-services-segw-cds.html</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/business-partner-vendors-s4hana-roles-grouping-number-ranges.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/cds-view-annotations-associations-access-control-dcl.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
-  <url><loc>https://youronementor.com/blog/configure-purchase-order-cycle-s4hana.html</loc><lastmod>2026-12-17</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/configure-purchase-order-cycle-s4hana.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/core-data-services-cds-views-beginners-s4hana.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/creating-a-fiori-elements-app-from-a-cds-view.html</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/credit-management-s4hana-fscm-configuration-guide.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
@@ -65,6 +65,7 @@
   <url><loc>https://youronementor.com/blog/returns-and-credit-memo-process-sap-sd.html</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/s4hana-2026-embedded-ewm-vs-decentral-ewm-matrix.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://youronementor.com/blog/sap-bp-dynpro-not-found-saplbuss-busp-fix.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-business-ai-use-cases-s4hana-logistics.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-ewm-posc-losc-storage-control-deep-dive.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://youronementor.com/blog/sap-ewm-slotting-rearrangement-optimization.html</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
