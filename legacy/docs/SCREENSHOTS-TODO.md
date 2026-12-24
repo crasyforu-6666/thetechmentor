@@ -585,3 +585,11 @@ Folder: `images/blog/rfq-and-quotation-comparison-process-sap-mm-me41-me47-me49/
 - [ ] 02: ME47 maintaining item pricing, delivery date, and vendor details for an active RFQ
 - [ ] 03: ME49 price comparison list displaying ranked vendor quotations and evaluation scores
 - [ ] 04: ME21N referencing winning RFQ via 'To Order' document overview window
+
+## How to Configure a Complete Purchase Order Cycle in SAP S/4HANA: Step-by-Step Guide
+Folder: `images/blog/configure-purchase-order-cycle-s4hana/`
+- [ ] 01: SPRO Define Document Types: ZDOM showing number range, item interval, field selection key and allowed item categories
+- [ ] 02: M/08: calculation schema ZRM001 with gross price, discount and freight steps
+- [ ] 03: ME21N: item Conditions tab showing the worked example with the Analysis button
+- [ ] 04: MIGO 101 accounting document: inventory, GR/IR and freight clearing lines
+- [ ] 05: OMR6: tolerance keys PP and DQ for the test company code
