@@ -37,7 +37,7 @@ def inr(n: int) -> str:
     return "₹" + ",".join(parts) + "," + tail
 
 
-ICONS = {"resumes": "📄", "interview": "🎯", "notes": "📘"}
+ICONS = {"resumes": "📄", "interview": "🎯", "notes": "📘", "prompts": "🤖"}
 
 
 def slug(p):
@@ -392,7 +392,7 @@ def build():
   <script type="application/json" id="dp-data">{payload}</script>
   <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
   <script src="script.js?v=9" defer></script>
-  <script src="digital-products.js?v=2" defer></script>
+  <script src="digital-products.js?v=3" defer></script>
 </body>
 </html>
 '''

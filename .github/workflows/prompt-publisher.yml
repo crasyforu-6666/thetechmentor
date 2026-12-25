@@ -1,0 +1,57 @@
+name: AI x SAP prompt packs (1 free product a day)
+
+on:
+  schedule:
+    # Zapier releases the next day's prompts at 11:00 PM IST (17:30 UTC).
+    - cron: '47 17 * * *'
+    # Backup run in case GitHub skips the first one.
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prompt-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PROMPT_MANIFEST_ID: 1IiSbb54E88YHfHpnyPkg0tv3Srvh2fzH
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install "cairosvg>=2.7" pillow
+
+      - name: Add new prompt packs to the store
+        working-directory: legacy
+        run: |
+          python3 scripts/sync_prompt_packs.py
+          if git diff --quiet -- data/digital-products.json; then exit 0; fi
+          python3 scripts/build_digital_products.py
+          python3 scripts/build_sitemap.py
+          # Keep the existing preview images; only new ones get committed.
+          git diff --name-only --relative -- products/og | xargs -r git checkout --
+
+      # Vercel deploys every push to main.
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A legacy/data/digital-products.json legacy/digital-products.html legacy/products legacy/sitemap.xml legacy/robots.txt vercel.json
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "feat(store): new AI for SAP prompt pack"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

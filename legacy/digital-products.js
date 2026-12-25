@@ -84,10 +84,10 @@
     b.addEventListener("click", function () { current = b.dataset.dpFilter; applyFilter(); });
   });
   $("dp-free-only").addEventListener("change", applyFilter);
-  // deep links: /digital-products#servers, #free, #resumes, #interview, #notes
+  // deep links: /digital-products#servers, #free, #resumes, #interview, #notes, #prompts
   var hash = (location.hash || "").slice(1);
   if (hash === "free") $("dp-free-only").checked = true;
-  else if (["servers", "resumes", "interview", "notes"].indexOf(hash) !== -1) current = hash;
+  else if (["servers", "resumes", "interview", "notes", "prompts"].indexOf(hash) !== -1) current = hash;
   applyFilter();
 
   /* ---------------- Modals ---------------- */

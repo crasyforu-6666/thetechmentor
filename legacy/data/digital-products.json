@@ -100,6 +100,10 @@
   {
    "id": "notes",
    "label": "Study & Config Notes (PDF)"
+  },
+  {
+   "id": "prompts",
+   "label": "AI Prompts (PDF)"
   }
  ],
  "products": [
@@ -331,6 +335,25 @@
     "User & role administration (SU01, PFCG)",
     "Troubleshooting authorisations (SU53)"
    ]
+  },
+  {
+   "id": "ai-sap-day-01-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 01 Prompts: AI SAP consultant ki job khayega? 2026 ka sach",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 01 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 4,
+   "file": null,
+   "preview": [
+    "Your 15-Minute Personal 10-Task Audit",
+    "Generic UAT Test Script Outline Builder",
+    "Anonymized Workshop Notes to Action Items",
+    "SAP Business Process Study Tutor (Freshers and Switchers)",
+    "SAP Role Mock Interview Practice",
+    "Stakeholder Alignment Prep Checklist (Human-Led Work)"
+   ],
+   "link": "https://docs.google.com/document/d/1AvrDAxfO45WTmTSY_d_WMhwg3GIAeNN7_6Sz-81syUw/export?format=pdf"
   }
  ]
 }
