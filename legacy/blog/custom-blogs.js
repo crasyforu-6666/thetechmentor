@@ -1142,5 +1142,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-25",
     excerpt: "Comprehensive breakdown of SAP MM consultant salaries in India. Explore fresher packages, mid-level jumps, senior architect earnings, and key negotiation strategies.",
     imageUrl: "https://youronementor.com/blog/covers/sap-mm-consultant-salary-in-india-fresher-to-senior.svg"
+  },
+  {
+    id: "post_1798220988616",
+    title: "Mastering Accounts Receivable in SAP S/4HANA: Customer Invoices, Incoming Payments and Dunning",
+    slug: "accounts-receivable-customer-invoices-incoming-payments-dunning",
+    category: "Tutorial",
+    badge: "SAP FICO TUTORIAL",
+    readTime: "8 min read",
+    date: "Dec 25, 2026",
+    isoDate: "2026-12-25",
+    excerpt: "Master accounts receivable in SAP S/4HANA covering customer billing, incoming cash clearing, dunning runs, and Universal Journal integration.",
+    imageUrl: "https://youronementor.com/blog/covers/accounts-receivable-customer-invoices-incoming-payments-dunning.svg"
   }
 ];

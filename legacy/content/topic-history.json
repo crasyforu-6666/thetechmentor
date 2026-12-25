@@ -488,5 +488,12 @@
   "slug": "sap-mm-consultant-salary-in-india-fresher-to-senior",
   "title": "SAP MM Consultant Salary in India: Fresher to Senior Breakdown",
   "date": "2026-12-25"
+ },
+ {
+  "topic": "Accounts receivable: customer invoices, incoming payments and dunning",
+  "module": "FICO",
+  "slug": "accounts-receivable-customer-invoices-incoming-payments-dunning",
+  "title": "Mastering Accounts Receivable in SAP S/4HANA: Customer Invoices, Incoming Payments and Dunning",
+  "date": "2026-12-25"
  }
 ]

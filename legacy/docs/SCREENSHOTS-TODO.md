@@ -607,3 +607,10 @@ Folder: `images/blog/sap-mm-consultant-salary-in-india-fresher-to-senior/`
 - [ ] 01: Salary benchmarking report from Indian tech portals showing SAP MM bands
 - [ ] 02: Sample S/4HANA project staffing structure highlighting MM functional lead roles
 - [ ] 03: Certification verification page for SAP Certified Application Associate - S/4HANA Sourcing and Procurement
+
+## Mastering Accounts Receivable in SAP S/4HANA: Customer Invoices, Incoming Payments and Dunning
+Folder: `images/blog/accounts-receivable-customer-invoices-incoming-payments-dunning/`
+- [ ] 01: F-28 Incoming Payment Screen showing Open Items selection and residual items tab
+- [ ] 02: F150 Dunning Proposal Log showing dunning levels and customer blocking reasons
+- [ ] 03: FB70 Customer Invoice Entry showing company code, customer account, and G/L line items
+- [ ] 04: FBL5N Customer Line Item Display showing open items, cleared items, and special G/L indicators
