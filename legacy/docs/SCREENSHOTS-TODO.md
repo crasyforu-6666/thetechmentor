@@ -601,3 +601,9 @@ Folder: `images/blog/handling-unit-management-packaging-specifications-ewm/`
 - [ ] 03: /SCWM/PRDI: inbound delivery showing the pallet and carton HU hierarchy
 - [ ] 04: /SCWM/PACK: work center with source HU and new shipping HU
 - [ ] 05: /SCWM/MON: handling unit node showing contents and storage bin
+
+## SAP MM Consultant Salary in India: Fresher to Senior Breakdown
+Folder: `images/blog/sap-mm-consultant-salary-in-india-fresher-to-senior/`
+- [ ] 01: Salary benchmarking report from Indian tech portals showing SAP MM bands
+- [ ] 02: Sample S/4HANA project staffing structure highlighting MM functional lead roles
+- [ ] 03: Certification verification page for SAP Certified Application Associate - S/4HANA Sourcing and Procurement

@@ -1130,5 +1130,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-24",
     excerpt: "Learn how EWM builds cartons and pallets: HU master data, PackSpec levels, determination, a worked example and troubleshooting.",
     imageUrl: "https://youronementor.com/blog/covers/handling-unit-management-packaging-specifications-ewm.svg"
+  },
+  {
+    id: "post_1798195401187",
+    title: "SAP MM Consultant Salary in India: Fresher to Senior Breakdown",
+    slug: "sap-mm-consultant-salary-in-india-fresher-to-senior",
+    category: "Career",
+    badge: "SAP MM CAREER",
+    readTime: "8 min read",
+    date: "Dec 25, 2026",
+    isoDate: "2026-12-25",
+    excerpt: "Comprehensive breakdown of SAP MM consultant salaries in India. Explore fresher packages, mid-level jumps, senior architect earnings, and key negotiation strategies.",
+    imageUrl: "https://youronementor.com/blog/covers/sap-mm-consultant-salary-in-india-fresher-to-senior.svg"
   }
 ];
