@@ -614,3 +614,11 @@ Folder: `images/blog/accounts-receivable-customer-invoices-incoming-payments-dun
 - [ ] 02: F150 Dunning Proposal Log showing dunning levels and customer blocking reasons
 - [ ] 03: FB70 Customer Invoice Entry showing company code, customer account, and G/L line items
 - [ ] 04: FBL5N Customer Line Item Display showing open items, cleared items, and special G/L indicators
+
+## Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use
+Folder: `images/blog/classic-vs-new-syntax-modern-abap-75-statements/`
+- [ ] 01: SE38 or ADT: the classic and new versions of the MARA selection side by side.
+- [ ] 02: Debugger: the lt_open internal table after the single SELECT in the open PO report.
+- [ ] 03: ST22: the ITAB_LINE_NOT_FOUND short dump from an unhandled table expression.
+- [ ] 04: ME23N: PO schedule lines and purchase order history used to verify the open quantity.
+- [ ] 05: ATC result view showing findings for a custom package.

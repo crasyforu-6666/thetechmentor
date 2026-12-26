@@ -495,5 +495,12 @@
   "slug": "accounts-receivable-customer-invoices-incoming-payments-dunning",
   "title": "Mastering Accounts Receivable in SAP S/4HANA: Customer Invoices, Incoming Payments and Dunning",
   "date": "2026-12-25"
+ },
+ {
+  "topic": "Classic vs new syntax: modern ABAP 7.5 statements you should use",
+  "module": "ABAP",
+  "slug": "classic-vs-new-syntax-modern-abap-75-statements",
+  "title": "Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use",
+  "date": "2026-12-26"
  }
 ]

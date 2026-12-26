@@ -1154,5 +1154,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-25",
     excerpt: "Master accounts receivable in SAP S/4HANA covering customer billing, incoming cash clearing, dunning runs, and Universal Journal integration.",
     imageUrl: "https://youronementor.com/blog/covers/accounts-receivable-customer-invoices-incoming-payments-dunning.svg"
+  },
+  {
+    id: "post_1798280001070",
+    title: "Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use",
+    slug: "classic-vs-new-syntax-modern-abap-75-statements",
+    category: "Tutorial",
+    badge: "ABAP TUTORIAL",
+    readTime: "12 min read",
+    date: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    excerpt: "Classic vs new syntax in ABAP 7.5, side by side: inline declarations, table expressions, string templates, new ABAP SQL and a worked MM report.",
+    imageUrl: "https://youronementor.com/blog/covers/classic-vs-new-syntax-modern-abap-75-statements.svg"
   }
 ];

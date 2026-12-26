@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic vs New Syntax in ABAP 7.5 With Examples</title>
+  <meta name="description" content="Classic vs new syntax in ABAP 7.5: compare DATA, SELECT, READ TABLE and CONCATENATE with modern code, then practise on an open PO report." />
+  <link rel="canonical" href="https://youronementor.com/blog/classic-vs-new-syntax-modern-abap-75-statements.html" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://youronementor.com/blog/classic-vs-new-syntax-modern-abap-75-statements.html" />
+  <meta property="og:title" content="Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use" />
+  <meta property="og:description" content="Classic vs new syntax in ABAP 7.5: compare DATA, SELECT, READ TABLE and CONCATENATE with modern code, then practise on an open PO report." />
+  <meta property="og:image" content="https://youronementor.com/blog/covers/classic-vs-new-syntax-modern-abap-75-statements.png" />
+  <meta property="og:site_name" content="theTechMentor" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="article:published_time" content="2026-12-26" />
+  <meta property="article:modified_time" content="2026-12-26" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="icon" href="../images/logo-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../site.css?v=7" />
+  <link rel="stylesheet" href="ai-article.css?v=3" />
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use", "description": "Classic vs new syntax in ABAP 7.5: compare DATA, SELECT, READ TABLE and CONCATENATE with modern code, then practise on an open PO report.", "image": "https://youronementor.com/blog/covers/classic-vs-new-syntax-modern-abap-75-statements.png", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "author": {"@type": "Person", "name": "Anshuman Behuria", "url": "https://www.linkedin.com/in/anshuman-behuria-946860130"}, "publisher": {"@type": "Organization", "name": "theTechMentor", "url": "https://youronementor.com"}, "mainEntityOfPage": "https://youronementor.com/blog/classic-vs-new-syntax-modern-abap-75-statements.html", "wordCount": 2687}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://youronementor.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://youronementor.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use", "item": "https://youronementor.com/blog/classic-vs-new-syntax-modern-abap-75-statements.html"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between ABAP old vs new syntax?", "acceptedAnswer": {"@type": "Answer", "text": "Old syntax relies on separate DATA declarations, work areas and statements such as READ TABLE and CONCATENATE. New syntax, introduced mainly from 7.40 onwards, adds inline declarations, table expressions, string templates and constructor operators. Much of the change is about writing the same logic as compact expressions."}}, {"@type": "Question", "name": "What is classic syntax in ABAP?", "acceptedAnswer": {"@type": "Answer", "text": "It is the informal name for the statement-based style used before release 7.40, such as CREATE OBJECT, CALL METHOD, MOVE-CORRESPONDING and header-style declaration blocks. Some older constructs are officially obsolete, while others like READ TABLE remain valid. CALL FUNCTION is also still the normal way to call function modules in Standard ABAP."}}, {"@type": "Question", "name": "Classic vs new: does old ABAP code still run in S/4HANA?", "acceptedAnswer": {"@type": "Answer", "text": "Most classic syntax still runs in Standard ABAP. Custom code can still need changes during an S/4HANA conversion because of data model and functional simplifications, such as the longer material number. ABAP Cloud is stricter and rejects many older statements."}}, {"@type": "Question", "name": "Classic versus classical: which term is correct in ABAP?", "acceptedAnswer": {"@type": "Answer", "text": "Classic usually describes the older way of doing something, as in classic syntax or classic extensibility. Classical is commonly used in the phrase classical report, meaning a list built with WRITE statements. A classical report can be written entirely in modern syntax."}}, {"@type": "Question", "name": "Where can I find classic vs new syntax quizzes for practice?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the five-question quiz in this article, then take short snippets from your own training programs and rewrite them. Run both versions with the same data, including a case where the row is missing. The ABAP keyword documentation, opened with F1 in the editor, is the best place to verify your answers."}}, {"@type": "Question", "name": "Do MM and EWM functional consultants need to know new ABAP syntax?", "acceptedAnswer": {"@type": "Answer", "text": "You do not need to develop like an ABAPer, but reading the code helps a lot. It lets you debug enhancements, write accurate functional specifications and discuss defects with developers. Focus first on inline declarations, table expressions, SELECT and VALUE."}}]}]</script>
+  <script src="../site-config.js"></script>
+  <script src="../tracking.js"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5507559082677326" crossorigin="anonymous"></script>
+</head>
+<body class="ai-page" style="--accent:#4f46e5;--accent2:#06b6d4;--accent-soft:#e0e7ff;">
+  <div class="reading-progress" id="reading-progress-bar"></div>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../index.html" class="brand" aria-label="theTechMentor home"><img src="../images/logo-mark.svg" alt="" width="36" height="36" /><span>the<b>Tech</b>Mentor</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="../index.html#courses">Courses</a></li>
+        <li><a href="../digital-products">Digital Products</a></li>
+        <li><a href="../index.html#paths">Career paths</a></li>
+        <li><a href="index.html">Blog</a></li>
+        <li><a href="../index.html#advisor" class="btn btn-ghost btn-sm">Free counselling</a></li>
+        <li><a href="../index.html#courses" class="btn btn-primary btn-sm">Explore courses</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="blog-article-wrap ai-wrap">
+    <nav class="blog-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> &gt; <a href="index.html">Blog</a> &gt; <span>Tutorial</span>
+    </nav>
+
+    <header class="ai-hero">
+      <span class="ai-pill">ABAP TUTORIAL</span>
+      <h1 class="blog-title">Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use</h1>
+      <p class="ai-dek">Classic vs new syntax in ABAP 7.5, side by side: inline declarations, table expressions, string templates, new ABAP SQL and a worked MM report.</p>
+      <div class="blog-meta">
+        <div class="author-chip">
+          <img class="author-photo" src="../images/anshuman-behuria-96.jpg" alt="Anshuman Behuria" width="40" height="40" />
+          <div class="author-info"><strong>Anshuman Behuria</strong><span>Lead SAP Mentor · theTechMentor</span></div>
+        </div>
+        <span>Updated <time datetime="2026-12-26">Dec 26, 2026</time></span>
+      </div>
+      <img class="ai-cover" src="covers/classic-vs-new-syntax-modern-abap-75-statements.svg" width="1200" height="630" alt="Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use" />
+    </header>
+
+    <article class="article-content ai-article">
+      <div class="glance"><div><span>Module</span><strong>SAP ABAP</strong></div><div><span>Read time</span><strong>12 min</strong></div><div><span>Level</span><strong>Intermediate</strong></div><div class="glance-codes"><span>T-codes covered</span><p><code>MATN1</code><code>SE91</code><code>SE38</code><code>ME21N</code><code>MIGO</code><code>ME23N</code></p></div></div>
+
+      <div class="ai-intro"><p>The <strong>classic vs new syntax</strong> gap hits most ABAP learners the first time they open a recent custom program in an S/4HANA system. You were taught <code>DATA</code>, <code>READ TABLE</code> and <code>CONCATENATE</code>, but the code on screen is full of <code>DATA(...)</code>, square brackets, vertical bars and <code>VALUE #( )</code>. If you are an MM or EWM consultant debugging an enhancement, that can stop you cold.</p><p>This guide puts the old and modern statements side by side, explains why each one changed and shows where the new form can bite you. By the end you will be able to read modern code, refactor a legacy snippet safely and build a small open purchase order report in ABAP 7.5 style.</p><p>Most of these features arrived in stages with the 7.40 support packages and were extended in 7.50. The examples assume a system on 7.50 or higher, which covers S/4HANA.</p></div>
+
+      <aside class="ai-batch-cta"><div><strong>Learning SAP ABAP?</strong> Join our live mentored batch — free demo class first, real S/4HANA server, max 8 seats.</div><a class="btn btn-primary" href="/?module=abap&amp;utm_source=blog&amp;utm_medium=article_cta&amp;utm_campaign=top&amp;utm_content=classic-vs-new-syntax-modern-abap-75-statements#top">See batch &amp; free demo →</a></aside>
+
+      <div class="ai-box ai-takeaways"><div class="box-label">⚡ Key takeaways</div><ul><li>Inline declarations fix the type at compile time, but a quoted literal also fixes the length, so watch for truncation.</li><li>A failed table expression raises an exception; use OPTIONAL, DEFAULT, line_exists or TRY when a row may be missing.</li><li>String templates need explicit options such as DATE = USER and ALPHA = OUT for readable output.</li><li>VALUE and CORRESPONDING build new results, so use BASE when existing content must be kept.</li><li>New syntax mainly improves readability; performance comes from good SQL, pushdown and suitable table keys.</li></ul></div>
+
+      <div class="flow"><div class="flow-label">Process at a glance</div><ol class="flow-steps"><li><span class="flow-n">1</span><strong>Analyze Legacy Code</strong><span>Review the program in SE80 or ADT and note its current behaviour and test data.</span></li><li><span class="flow-n">2</span><strong>Inline Declarations</strong><span>Replace helper declarations with DATA(...) where the derived type is correct.</span></li><li><span class="flow-n">3</span><strong>Modernize Table Access</strong><span>Use table expressions and constructor operators, handling missing rows.</span></li><li><span class="flow-n">4</span><strong>Modernize SQL and Strings</strong><span>Push joins and totals into ABAP SQL and use string templates.</span></li><li><span class="flow-n">5</span><strong>Check and Measure</strong><span>Run ATC, compare outputs and measure runtime in SAT.</span></li></ol></div>
+
+      <nav class="ai-box ai-toc" aria-label="Contents"><div class="box-label">📑 In this guide</div><ol><li><a href="#sec-1"><span>01</span>Understanding the Shift: Why Modernize Your ABAP Codebase?</a></li><li><a href="#sec-2"><span>02</span>Data Declarations: Classic DATA Statements vs Inline Declarations</a></li><li><a href="#sec-3"><span>03</span>Table Expressions vs READ TABLE and LOOP Statements</a></li><li><a href="#sec-4"><span>04</span>String Manipulation: CONCATENATE vs String Templates</a></li><li><a href="#sec-5"><span>05</span>Constructors and Value Operators: VALUE and CORRESPONDING</a></li><li><a href="#sec-6"><span>06</span>Modern ABAP SQL, Conditions and Loop Expressions</a></li><li><a href="#sec-7"><span>07</span>Worked Example: Open Purchase Order Report, Old Style to New</a></li><li><a href="#sec-8"><span>08</span>Common Mistakes and Troubleshooting Modern ABAP Syntax</a></li><li><a href="#sec-9"><span>09</span>Interview Questions and a Classic vs New Syntax Quiz</a></li><li><a href="#faqs"><span>?</span>Frequently asked questions</a></li></ol></nav>
+
+      <h2 id="sec-1"><span class="h2-n">01</span>Understanding the Shift: Why Modernize Your ABAP Codebase?</h2>
+<p>Classic ABAP was built around statements. You declared everything first, moved values into helper variables, ran a statement and then checked <code>sy-subrc</code>. Modern ABAP is built around expressions, which return a value you can use directly inside another statement.</p><p>The main benefit is readability. A ten-line block that fills a structure often becomes three lines, and the variable is declared next to the logic that needs it. A reviewer no longer scrolls to the top of the program to find out what <code>ls_tmp2</code> is.</p><p>Be clear about performance. A table expression is not automatically faster than <code>READ TABLE</code>, and a string template does not speed up a slow report. Large gains usually come from better database access and suitable table keys. Our guide to <a href="abap-on-hana-code-pushdown-examples.html">code pushdown on HANA</a> covers that side in detail.</p><p>Modern syntax also matters for where SAP is heading. ABAP Cloud development, used with RAP, allows only a restricted language version and released SAP objects. Many older statements are rejected there by the compiler.</p><table><thead><tr><th>Area</th><th>Classic style</th><th>Modern style</th></tr></thead><tbody><tr><td>Declarations</td><td><code>DATA</code> block at the top</td><td><code>DATA(x)</code> at first use</td></tr><tr><td>Object creation</td><td><code>CREATE OBJECT</code></td><td><code>NEW #( )</code></td></tr><tr><td>Method call</td><td><code>CALL METHOD ... EXPORTING</code></td><td><code>obj-&gt;method( )</code></td></tr><tr><td>Filling data</td><td>Work area plus <code>APPEND</code></td><td><code>VALUE #( )</code></td></tr><tr><td>Text building</td><td><code>CONCATENATE</code></td><td><code>|...|</code></td></tr></tbody></table><aside class="tip">Run the ABAP Test Cockpit (from ADT or SE80, or administer it through <code>ATC</code>) and the extended program check <code>SLIN</code> on your package. They report obsolete and risky constructs according to the check variant. They will not flag every classic statement, because statements such as <code>READ TABLE</code> are still perfectly valid.</aside><p>For consultants supporting <a href="end-to-end-sap-logistics-mm-sd-ewm-tm-integration.html">end-to-end SAP logistics</a>, this is practical knowledge. When a BAdI misbehaves during goods receipt, you need to read what it does before you can raise a precise defect.</p>
+<h2 id="sec-2"><span class="h2-n">02</span>Data Declarations: Classic DATA Statements vs Inline Declarations</h2>
+<p>The most visible change is where variables are declared. An inline declaration with <code>DATA(...)</code> creates the variable at the position where it first receives a value. The compiler derives the type from the context, so the type is still fixed and checked before runtime.</p><pre><code>* Classic
+DATA: lt_mara  TYPE STANDARD TABLE OF mara,
+      ls_mara  TYPE mara,
+      lv_mtart TYPE mara-mtart.
+
+lv_mtart = 'ROH'.
+SELECT * FROM mara INTO TABLE lt_mara
+  WHERE mtart = lv_mtart.
+
+LOOP AT lt_mara INTO ls_mara.
+  WRITE: / ls_mara-matnr.
+ENDLOOP.
+
+* New
+DATA(lv_type) = CONV mtart( 'ROH' ).
+SELECT matnr, mtart, meins FROM mara
+  WHERE mtart = @lv_type
+  INTO TABLE @DATA(lt_material).
+
+LOOP AT lt_material INTO DATA(ls_material).
+  WRITE: / ls_material-matnr.
+ENDLOOP.</code></pre><p>Notice the second improvement: the new version reads three columns instead of the whole of <code>MARA</code>. The result table gets a matching structure automatically, so you do not have to define a type for it.</p><p>You can declare field symbols and references the same way, for example <code>LOOP AT lt_material ASSIGNING FIELD-SYMBOL(&lt;ls_mat&gt;).</code></p><h3>The literal length trap</h3><p>A text literal in single quotes gives the variable exactly that length. After <code>DATA(lv_status) = 'NEW'.</code>, a later <code>lv_status = 'CLOSED'.</code> stores only <code>CLO</code>. Use backquotes to get a string, or state the type with <code>CONV</code>.</p><p>Also remember that ABAP has no block scope. A variable declared inline inside an <code>IF</code> or <code>LOOP</code> is visible for the rest of the method, and declaring the same name again causes a syntax error. If the branch never runs, the variable still exists with its initial value.</p><p>Keep explicit <code>DATA</code> statements when the type is part of the design, such as a variable passed to a function module parameter that expects a precise dictionary type.</p>
+<h2 id="sec-3"><span class="h2-n">03</span>Table Expressions vs READ TABLE and LOOP Statements</h2>
+<p>A table expression reads one row using square brackets. You can use it on the right side of an assignment, inside a condition or as a method parameter.</p><pre><code>* Classic
+READ TABLE lt_material INTO ls_material
+  WITH KEY matnr = lv_matnr.
+IF sy-subrc = 0.
+  lv_uom = ls_material-meins.
+ENDIF.
+
+* New
+IF line_exists( lt_material[ matnr = lv_matnr ] ).
+  DATA(lv_base_uom) = lt_material[ matnr = lv_matnr ]-meins.
+ENDIF.</code></pre><p>The classic risk is silent. If you skip the <code>sy-subrc</code> check, a failed read leaves the work area with whatever it held before, often the previous material. A failed table expression is loud: it raises <code>CX_SY_ITAB_LINE_NOT_FOUND</code>, and if unhandled you get the short dump <code>ITAB_LINE_NOT_FOUND</code>.</p><table><thead><tr><th>Operation</th><th>Classic syntax</th><th>New syntax</th></tr></thead><tbody><tr><td>Read a row</td><td><code>READ TABLE t INTO s WITH KEY ...</code></td><td><code>s = t[ comp = val ]</code></td></tr><tr><td>Read by index</td><td><code>READ TABLE t INTO s INDEX 1</code></td><td><code>s = t[ 1 ]</code></td></tr><tr><td>Check existence</td><td><code>READ TABLE t ... TRANSPORTING NO FIELDS</code></td><td><code>line_exists( t[ comp = val ] )</code></td></tr><tr><td>Find position</td><td><code>READ TABLE</code>, then <code>sy-tabix</code></td><td><code>line_index( t[ comp = val ] )</code></td></tr><tr><td>Count rows</td><td><code>DESCRIBE TABLE t LINES n</code></td><td><code>n = lines( t )</code></td></tr></tbody></table><p>The example above searches twice, once to check and once to read. Inside a large loop, avoid that by assigning the row once. <code>ASSIGN</code> with a table expression sets <code>sy-subrc</code> and raises no exception.</p><pre><code>ASSIGN lt_material[ matnr = lv_matnr ] TO FIELD-SYMBOL(&lt;ls_found&gt;).
+IF sy-subrc = 0.
+  lv_uom = &lt;ls_found&gt;-meins.
+ENDIF.</code></pre><p>Table expressions do not fix a poor table design. A search on non-key fields of a standard table is still linear. For repeated lookups, use a sorted or hashed table, or a secondary key.</p>
+<h2 id="sec-4"><span class="h2-n">04</span>String Manipulation: CONCATENATE vs String Templates</h2>
+<p>String templates are written between vertical bars. Fixed text is typed as it should appear, and anything inside curly braces is evaluated as an expression.</p><pre><code>* Classic
+DATA: lv_msg TYPE string,
+      lv_out TYPE mara-matnr.
+
+CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
+  EXPORTING
+    input  = lv_matnr
+  IMPORTING
+    output = lv_out.
+
+CONCATENATE 'Material' lv_out 'in plant' lv_werks
+  INTO lv_msg SEPARATED BY space.
+
+* New
+DATA(lv_text) = |Material { lv_matnr ALPHA = OUT } in plant { lv_werks }|.</code></pre><p>The <code>ALPHA = OUT</code> option removes leading zeros from numeric values, and <code>ALPHA = IN</code> adds them. This is useful with vendor numbers and document numbers. Material numbers can have their own conversion exit (<code>MATN1</code>), so use that when your system's material number settings require it.</p><p>Dates and numbers need attention. A template does not apply the user's display format unless you ask for it.</p><table><thead><tr><th>Requirement</th><th>Template</th></tr></thead><tbody><tr><td>Date in user format</td><td><code>|{ lv_date DATE = USER }|</code></td></tr><tr><td>Number in user format</td><td><code>|{ lv_amount NUMBER = USER }|</code></td></tr><tr><td>Two decimals</td><td><code>|{ lv_value DECIMALS = 2 }|</code></td></tr><tr><td>Upper case</td><td><code>|{ lv_name CASE = UPPER }|</code></td></tr><tr><td>Pad with zeros</td><td><code>|{ lv_no WIDTH = 10 ALIGN = RIGHT PAD = '0' }|</code></td></tr></tbody></table><p>To join templates or strings, use the <code>&amp;&amp;</code> operator. To join all rows of a table with a separator, releases from 7.40 offer <code>concat_lines_of( table = lt_names sep = <code>, </code> )</code>.</p><aside class="note">Hard-coded English inside a template cannot be translated. For user-facing messages in Indian and global rollouts, keep using message classes maintained in <code>SE91</code> or text symbols, and pass the variable parts as placeholders.</aside>
+<h2 id="sec-5"><span class="h2-n">05</span>Constructors and Value Operators: VALUE and CORRESPONDING</h2>
+<p>Constructor operators build a structure, table or object as part of an expression. The <code>#</code> sign tells the compiler to take the type from the context. If there is no context to read it from, write the type name instead.</p><pre><code>TYPES: BEGIN OF ty_item,
+         matnr TYPE matnr,
+         menge TYPE bstmg,
+       END OF ty_item,
+       tt_item TYPE STANDARD TABLE OF ty_item WITH EMPTY KEY.
+
+* Classic
+DATA: lt_items TYPE tt_item,
+      ls_item  TYPE ty_item.
+ls_item-matnr = 'A'.
+ls_item-menge = 10.
+APPEND ls_item TO lt_items.
+ls_item-matnr = 'B'.
+ls_item-menge = 20.
+APPEND ls_item TO lt_items.
+
+* New
+DATA(lt_new) = VALUE tt_item( ( matnr = 'A' menge = 10 )
+                              ( matnr = 'B' menge = 20 ) ).
+
+* Add a row and keep the existing ones
+lt_new = VALUE #( BASE lt_new ( matnr = 'C' menge = 5 ) ).</code></pre><p>Without <code>BASE</code>, the last statement would replace the table with a single row. This is one of the most common errors in first attempts.</p><h3>CORRESPONDING</h3><p><code>CORRESPONDING</code> copies components with matching names. <code>MAPPING</code> handles different names and <code>EXCEPT</code> leaves fields out.</p><pre><code>ls_target = CORRESPONDING #( ls_source
+              MAPPING quantity = menge
+              EXCEPT remarks ).</code></pre><p>Here <code>ls_target</code> is assumed to have fields <code>quantity</code> and <code>remarks</code>. The important difference from <code>MOVE-CORRESPONDING</code> is what happens to unmatched target fields. The classic statement leaves them as they were, while the operator builds a new result and leaves them initial. Use <code>CORRESPONDING #( BASE ( ls_target ) ls_source )</code> to preserve them.</p><p>For objects, <code>NEW</code> replaces <code>CREATE OBJECT</code>, as in <code>DATA(lo_service) = NEW zcl_po_service( ).</code> where the class is your own.</p><aside class="interview">A frequent question is how <code>CORRESPONDING #( )</code> differs from <code>MOVE-CORRESPONDING</code>. Answer with the initialisation behaviour, <code>BASE</code>, <code>MAPPING</code> and <code>EXCEPT</code>, then give a short example.</aside>
+<h2 id="sec-6"><span class="h2-n">06</span>Modern ABAP SQL, Conditions and Loop Expressions</h2>
+<p>The new ABAP SQL syntax separates columns with commas and marks ABAP variables with <code>@</code>. It also lets the database do calculations that used to sit in an ABAP loop. Once you use the new style in a statement, use it consistently and escape every host variable.</p><pre><code>SELECT ebeln, bsart,
+       CASE bstyp
+         WHEN 'F' THEN 'Purchase order'
+         WHEN 'K' THEN 'Contract'
+         ELSE 'Other'
+       END AS category
+  FROM ekko
+  WHERE lifnr = @lv_lifnr
+  INTO TABLE @DATA(lt_docs).</code></pre><h3>COND and SWITCH</h3><p><code>COND</code> replaces <code>IF</code> chains that only assign a value. <code>SWITCH</code> does the same for a <code>CASE</code> on one operand.</p><pre><code>DATA(lv_priority) = COND string(
+  WHEN lv_days_late &gt; 30 THEN <code>High</code>
+  WHEN lv_days_late &gt; 0  THEN <code>Medium</code>
+  ELSE <code>On time</code> ).</code></pre><h3>FOR, REDUCE and GROUP BY</h3><p><code>FOR</code> builds one table from another, <code>REDUCE</code> condenses a table into a single value and <code>GROUP BY</code> processes rows in groups without <code>AT NEW</code> or a prior sort.</p><pre><code>DATA(lv_total) = REDUCE bstmg(
+  INIT sum TYPE bstmg
+  FOR ls IN lt_new
+  NEXT sum = sum + ls-menge ).
+
+DATA(lt_large) = VALUE tt_item(
+  FOR ls IN lt_new WHERE ( menge &gt; 10 ) ( ls ) ).
+
+LOOP AT lt_new INTO DATA(ls_row)
+     GROUP BY ls_row-matnr INTO DATA(lv_group).
+  LOOP AT GROUP lv_group INTO DATA(ls_member).
+    " process the rows of one material
+  ENDLOOP.
+ENDLOOP.</code></pre><p>Do not fetch raw rows only to total them with <code>REDUCE</code>. If the data is in the database, use <code>SUM</code> and <code>GROUP BY</code> in SQL. For reusable data models, move joins and calculations into <a href="core-data-services-cds-views-beginners-s4hana.html">CDS views</a>.</p>
+<h2 id="sec-7"><span class="h2-n">07</span>Worked Example: Open Purchase Order Report, Old Style to New</h2>
+<p>Take a common MM request: the buyer at plant 1000 wants every open PO item with its description and the quantity still to be received. Header data is in <code>EKKO</code>, items in <code>EKPO</code>, schedule lines in <code>EKET</code> and material texts in <code>MAKT</code>.</p><p>A classic solution usually selects from <code>EKKO</code> and <code>EKPO</code>, runs <code>FOR ALL ENTRIES</code> on <code>EKET</code> and <code>MAKT</code>, then loops with several <code>READ TABLE</code> statements and a running total. The modern version pushes that work into one statement.</p><pre><code>PARAMETERS p_werks TYPE werks_d OBLIGATORY.
+
+START-OF-SELECTION.
+  SELECT FROM ekko AS h
+    INNER JOIN ekpo AS i ON i~ebeln = h~ebeln
+    INNER JOIN eket AS s ON s~ebeln = i~ebeln
+                        AND s~ebelp = i~ebelp
+    LEFT OUTER JOIN makt AS t ON t~matnr = i~matnr
+                             AND t~spras = @sy-langu
+    FIELDS h~ebeln, i~ebelp, h~lifnr, i~matnr, t~maktx, i~meins,
+           SUM( s~menge - s~wemng ) AS open_qty
+    WHERE i~werks = @p_werks
+      AND h~bstyp = 'F'
+      AND i~loekz = @space
+      AND i~elikz = @space
+    GROUP BY h~ebeln, i~ebelp, h~lifnr, i~matnr, t~maktx, i~meins
+    HAVING SUM( s~menge - s~wemng ) &gt; 0
+    ORDER BY h~ebeln, i~ebelp
+    INTO TABLE @DATA(lt_open).
+
+  IF lt_open IS INITIAL.
+    WRITE / |No open PO items for plant { p_werks }|.
+    RETURN.
+  ENDIF.
+
+  LOOP AT lt_open INTO DATA(ls_open).
+    WRITE / |{ ls_open-ebeln }/{ ls_open-ebelp } { ls_open-maktx } | &amp;&amp;
+            |open: { ls_open-open_qty NUMBER = USER } { ls_open-meins }|.
+  ENDLOOP.</code></pre><p>Suppose PO item 10 has two schedule lines of 60 and 40 units, and 70 units have been received: 60 against the first line and 10 against the second. The first line has 0 open and the second has 30, so the report shows an open quantity of 30.</p><p>Test it this way:</p><ol><li>Create the program in <code>SE38</code> or in ADT on a sandbox.</li><li>Create a PO in <code>ME21N</code> with two schedule lines.</li><li>Post a partial goods receipt in <code>MIGO</code>.</li><li>Run the report and compare the figure with the PO history in <code>ME23N</code>.</li><li>Measure the runtime in <code>SAT</code> with a realistic data volume.</li></ol><aside class="warning">This is a learning example. A productive report also needs authorization checks, for example on plant in purchasing documents, and a business decision on returns items and stock transport orders. In ABAP Cloud you would read released CDS views instead of these tables.</aside>
+<h2 id="sec-8"><span class="h2-n">08</span>Common Mistakes and Troubleshooting Modern ABAP Syntax</h2>
+<p>Most problems during the switch come from a handful of patterns. Learn to recognise the symptom and you will fix them quickly.</p><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody><tr><td>Dump <code>ITAB_LINE_NOT_FOUND</code></td><td>Table expression found no row</td><td>Use <code>OPTIONAL</code>, <code>DEFAULT</code>, <code>line_exists</code> or <code>TRY</code></td></tr><tr><td>Dump <code>ITAB_DUPLICATE_KEY</code></td><td><code>VALUE</code> added a duplicate to a table with a unique key</td><td>Remove duplicates first or review the key</td></tr><tr><td>Text is cut off</td><td>Inline variable took the literal's length</td><td>Use backquotes or <code>CONV</code></td></tr><tr><td>Earlier rows disappear</td><td><code>VALUE</code> without <code>BASE</code></td><td>Add <code>BASE</code></td></tr><tr><td>SQL syntax error about <code>@</code></td><td>Old and new SQL styles mixed</td><td>Use commas and escape all host variables</td></tr><tr><td>Type cannot be derived for <code>#</code></td><td>No context for the compiler</td><td>Write the type name</td></tr></tbody></table><p>Here are the two safe ways to read a value that may be missing:</p><pre><code>DATA(lv_qty) = VALUE bstmg( lt_new[ matnr = 'X' ]-menge OPTIONAL ).
+
+TRY.
+    DATA(ls_hit) = lt_new[ matnr = 'X' ].
+  CATCH cx_sy_itab_line_not_found.
+    MESSAGE 'Material not found in item list' TYPE 'S'.
+ENDTRY.</code></pre><p><code>OPTIONAL</code> returns an initial value and <code>DEFAULT</code> returns the value you specify. Use them only when a missing row is a normal case. If it signals bad data, handle it openly, otherwise you are hiding a defect.</p><p>Do not refactor working productive code only for appearance. Change it when you are already touching that logic, compare results before and after with the same test data, and keep the transport small. Watch especially for places where old code relied on a stale work area or on <code>sy-subrc</code> set by the replaced statement, since expressions such as <code>line_exists</code> do not set it.</p>
+<h2 id="sec-9"><span class="h2-n">09</span>Interview Questions and a Classic vs New Syntax Quiz</h2>
+<p>Interviewers often show a short legacy snippet and ask you to rewrite it. They then change one condition, such as a missing row, to see whether you understand the behaviour. Try answering these before reading the answers.</p><h3>Quick quiz</h3><ol><li>What does <code>DATA(x) = 'AB'. x = 'XYZ'.</code> leave in <code>x</code>?</li><li>What happens when <code>lt_tab[ 5 ]</code> is used on a table with three rows?</li><li>Rewrite <code>DESCRIBE TABLE lt_tab LINES lv_count.</code></li><li>Does <code>ls_b = CORRESPONDING #( ls_a ).</code> preserve unmatched fields in <code>ls_b</code>?</li><li>What does <code>line_index</code> return if nothing matches?</li></ol><h3>Answers</h3><ol><li><code>XY</code>, because <code>x</code> is a character field of length 2.</li><li>The exception <code>CX_SY_ITAB_LINE_NOT_FOUND</code> is raised.</li><li><code>lv_count = lines( lt_tab ).</code></li><li>No. Add <code>BASE ( ls_b )</code> to keep them.</li><li>Zero.</li></ol><h3>Questions worth preparing</h3><table><thead><tr><th>Question</th><th>What a good answer covers</th></tr></thead><tbody><tr><td>Is new syntax faster?</td><td>Not by itself; database access and table keys matter more</td></tr><tr><td>When would you avoid <code>FOR ALL ENTRIES</code>?</td><td>When a join can do the job; if used, check the driver table is not empty</td></tr><tr><td>What is <code>FILTER</code>?</td><td>Extracts rows from a table that has a suitable sorted or hashed key</td></tr><tr><td>What changes in ABAP Cloud?</td><td>Restricted language version and released APIs only</td></tr></tbody></table><p>Freshers should practise these on an S/4HANA sandbox instead of memorising them, because follow-up questions expose rote answers. Once the syntax feels natural, the next step for S/4HANA roles is <a href="abap-restful-application-programming-model-rap-basics.html">the RAP programming model</a>, where expression-style ABAP is used throughout behaviour implementations.</p>
+
+
+      
+
+      <div class="ai-optin" id="lead-optin">
+        <div class="optin-icon">🎁</div>
+        <strong>Free: SAP MM &amp; EWM video course + interview kit</strong>
+        <p>Get the 40+ lesson playlist, the most-asked interview questions and our 90-day roadmap on WhatsApp.</p>
+        <form class="ttm-optin-form" data-source="blog:classic-vs-new-syntax-modern-abap-75-statements">
+          <input name="name" required placeholder="Your name" autocomplete="name" />
+          <input name="phone" required placeholder="WhatsApp number" autocomplete="tel" inputmode="tel" />
+          <input name="email" type="email" placeholder="Email (optional)" autocomplete="email" />
+          <button type="submit" class="btn btn-primary">Send me the free kit</button>
+        </form>
+        <div class="ttm-optin-done" hidden></div>
+      </div>
+
+      <aside class="ai-batch-cta ai-batch-cta-end"><div><strong>Ready to go from reading to doing?</strong> Practise everything in this guide on a live S/4HANA system in our SAP ABAP batch — weekday &amp; weekend options, free demo first.</div><a class="btn btn-primary" href="/?module=abap&amp;utm_source=blog&amp;utm_medium=article_cta&amp;utm_campaign=end&amp;utm_content=classic-vs-new-syntax-modern-abap-75-statements#top">Join the free SAP ABAP demo →</a></aside>
+
+      <h2 id="faqs"><span class="h2-n">?</span>Frequently asked questions</h2>
+      <details class="ai-faq"><summary>What is the difference between ABAP old vs new syntax?</summary><p>Old syntax relies on separate DATA declarations, work areas and statements such as READ TABLE and CONCATENATE. New syntax, introduced mainly from 7.40 onwards, adds inline declarations, table expressions, string templates and constructor operators. Much of the change is about writing the same logic as compact expressions.</p></details><details class="ai-faq"><summary>What is classic syntax in ABAP?</summary><p>It is the informal name for the statement-based style used before release 7.40, such as CREATE OBJECT, CALL METHOD, MOVE-CORRESPONDING and header-style declaration blocks. Some older constructs are officially obsolete, while others like READ TABLE remain valid. CALL FUNCTION is also still the normal way to call function modules in Standard ABAP.</p></details><details class="ai-faq"><summary>Classic vs new: does old ABAP code still run in S/4HANA?</summary><p>Most classic syntax still runs in Standard ABAP. Custom code can still need changes during an S/4HANA conversion because of data model and functional simplifications, such as the longer material number. ABAP Cloud is stricter and rejects many older statements.</p></details><details class="ai-faq"><summary>Classic versus classical: which term is correct in ABAP?</summary><p>Classic usually describes the older way of doing something, as in classic syntax or classic extensibility. Classical is commonly used in the phrase classical report, meaning a list built with WRITE statements. A classical report can be written entirely in modern syntax.</p></details><details class="ai-faq"><summary>Where can I find classic vs new syntax quizzes for practice?</summary><p>Start with the five-question quiz in this article, then take short snippets from your own training programs and rewrite them. Run both versions with the same data, including a case where the row is missing. The ABAP keyword documentation, opened with F1 in the editor, is the best place to verify your answers.</p></details><details class="ai-faq"><summary>Do MM and EWM functional consultants need to know new ABAP syntax?</summary><p>You do not need to develop like an ABAPer, but reading the code helps a lot. It lets you debug enhancements, write accurate functional specifications and discuss defects with developers. Focus first on inline declarations, table expressions, SELECT and VALUE.</p></details>
+
+      <div class="related"><div class="flow-label">Keep learning</div><div class="rel-grid"><a class="rel-card" href="sap-mm-vs-ewm-career-guide.html"><img src="covers/sap-mm-vs-ewm-career-guide.svg" alt="" loading="lazy" /><span>SAP MM vs EWM Career Guide: Which Course Should You Choose in 2026?</span></a><a class="rel-card" href="abap-managed-database-procedures-amdp-step-by-step.html"><img src="covers/abap-managed-database-procedures-amdp-step-by-step.svg" alt="" loading="lazy" /><span>Mastering ABAP Managed Database Procedures (AMDP) in S/4HANA: A Step-by-Step Guide</span></a><a class="rel-card" href="abap-on-hana-code-pushdown-examples.html"><img src="covers/abap-on-hana-code-pushdown-examples.svg" alt="" loading="lazy" /><span>Mastering ABAP on HANA: Code Pushdown Techniques with Practical Examples</span></a></div></div>
+
+      <div class="blog-course-cta ai-cta">
+        <h3>Learn SAP hands-on with theTechMentor</h3>
+        <p>Live weekday &amp; weekend batches or 24/7 recorded courses, with S/4HANA practice server access and interview preparation.</p>
+        <div class="blog-cta-actions">
+          <a href="../index.html#pricing" class="btn btn-primary">See programs &amp; fees</a>
+          <a href="../index.html#enroll" class="btn btn-outline">Book a free 15-min call</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="brand brand-light"><img src="../images/logo-mark.svg" alt="" width="32" height="32" /><span>the<b>Tech</b>Mentor</span></a>
+        <p>Online SAP S/4HANA academy for logistics, procurement and warehouse careers.</p>
+      </div>
+      <div><h4>Courses</h4><ul><li><a href="../index.html#courses">All courses</a></li><li><a href="../index.html#paths">Career paths</a></li><li><a href="../index.html#formats">Live vs self-paced</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="../digital-products">Digital Products</a></li><li><a href="index.html">Blog</a></li><li><a href="../index.html#faq">FAQ</a></li><li><a href="../index.html#advisor">Free counselling</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:info@youronementor.com">info@youronementor.com</a></li><li><a href="https://wa.me/917848942021" target="_blank" rel="noopener noreferrer">WhatsApp +91 78489 42021</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="../privacy.html">Privacy</a></li><li><a href="../terms.html">Terms</a></li><li><a href="../refund.html">Refunds</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><p>© 2026 theTechMentor. SAP and S/4HANA are trademarks of SAP SE; theTechMentor is not affiliated with SAP SE.</p></div>
+    <div class="footer-wordmark" aria-hidden="true"><img src="../images/footer-wordmark.webp?v=3" alt="" width="2000" height="306" loading="lazy" /></div>
+  </footer>
+  <script src="blog-leads.js"></script>
+  <script>document.querySelector(".nav-toggle")?.addEventListener("click",function(){var l=document.querySelector(".nav-links");var o=l.classList.toggle("open");this.setAttribute("aria-expanded",String(o));});</script>
+</body>
+</html>

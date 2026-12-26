@@ -990,3 +990,15 @@
 [2026-12-25 17:49:48] ✅ Updated homepage index.html with new blog card
 [2026-12-25 17:49:48] ✅ Updated blog/index.html hub with new blog card
 [2026-12-25 17:49:48] 🎉 Successfully published article 'Mastering Accounts Receivable in SAP S/4HANA: Customer Invoices, Incoming Payments and Dunning'!
+[2026-12-26 10:11:40] 🚀 Starting Autonomous Twice-Daily Blog Publishing Routine...
+[2026-12-26 10:11:40] 🎯 Target SAP Domain : [JOULE] SAP Joule AI / Autonomous ERP
+[2026-12-26 10:11:40] 📌 Selected Trending Topic: Classic vs new syntax: modern ABAP 7.5 statements you should use
+[2026-12-26 10:11:40] 📌 Primary SEO Keyword : classic vs new syntax
+[2026-12-26 10:11:40] 📌 Target Article Slug  : classic-vs-new-syntax-modern-abap-7-5-statements-you-should-use
+[2026-12-26 10:11:40] 📌 Google PAA Questions : 6 FAQs integrated
+[2026-12-26 10:13:20] ✍️ Article written: Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use (2687 words)
+[2026-12-26 10:13:21] ✅ Generated Article Page: /home/runner/work/thetechmentor/thetechmentor/legacy/blog/classic-vs-new-syntax-modern-abap-75-statements.html
+[2026-12-26 10:13:21] ✅ Updated blog/custom-blogs.js repository file
+[2026-12-26 10:13:21] ✅ Updated homepage index.html with new blog card
+[2026-12-26 10:13:21] ✅ Updated blog/index.html hub with new blog card
+[2026-12-26 10:13:21] 🎉 Successfully published article 'Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use'!
