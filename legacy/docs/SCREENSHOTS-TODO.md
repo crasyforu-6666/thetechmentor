@@ -622,3 +622,10 @@ Folder: `images/blog/classic-vs-new-syntax-modern-abap-75-statements/`
 - [ ] 03: ST22: the ITAB_LINE_NOT_FOUND short dump from an unhandled table expression.
 - [ ] 04: ME23N: PO schedule lines and purchase order history used to verify the open quantity.
 - [ ] 05: ATC result view showing findings for a custom package.
+
+## Mastering the Intercompany Sales Process in S/4HANA: Configuration and Execution
+Folder: `images/blog/intercompany-sales-process-s4hana-guide/`
+- [ ] 01: SPRO screen showing Assign Sales Organization to Plant under Enterprise Structure
+- [ ] 02: Customer Master XD01 / BP screen highlighting Customer Vendor link in control data
+- [ ] 03: Sales Order VA01 item details showing Delivering Plant and schedule lines
+- [ ] 04: Intercompany billing document VF03 listing accounting entries in ACDOCA

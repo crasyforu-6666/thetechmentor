@@ -502,5 +502,12 @@
   "slug": "classic-vs-new-syntax-modern-abap-75-statements",
   "title": "Classic vs New Syntax: Modern ABAP 7.5 Statements You Should Use",
   "date": "2026-12-26"
+ },
+ {
+  "topic": "Intercompany sales process in S/4HANA",
+  "module": "SD",
+  "slug": "intercompany-sales-process-s4hana-guide",
+  "title": "Mastering the Intercompany Sales Process in S/4HANA: Configuration and Execution",
+  "date": "2026-12-26"
  }
 ]

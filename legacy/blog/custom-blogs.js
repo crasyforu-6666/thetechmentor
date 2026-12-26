@@ -1166,5 +1166,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-26",
     excerpt: "Classic vs new syntax in ABAP 7.5, side by side: inline declarations, table expressions, string templates, new ABAP SQL and a worked MM report.",
     imageUrl: "https://youronementor.com/blog/covers/classic-vs-new-syntax-modern-abap-75-statements.svg"
+  },
+  {
+    id: "post_1798302526909",
+    title: "Mastering the Intercompany Sales Process in S/4HANA: Configuration and Execution",
+    slug: "intercompany-sales-process-s4hana-guide",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "8 min read",
+    date: "Dec 26, 2026",
+    isoDate: "2026-12-26",
+    excerpt: "A hands-on configuration and execution guide for the intercompany sales process in SAP S/4HANA, covering enterprise structure, customer-vendor linking, and billing.",
+    imageUrl: "https://youronementor.com/blog/covers/intercompany-sales-process-s4hana-guide.svg"
   }
 ];
