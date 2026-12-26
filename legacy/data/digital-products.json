@@ -354,6 +354,25 @@
     "Stakeholder Alignment Prep Checklist (Human-Led Work)"
    ],
    "link": "https://docs.google.com/document/d/1AvrDAxfO45WTmTSY_d_WMhwg3GIAeNN7_6Sz-81syUw/export?format=pdf"
+  },
+  {
+   "id": "ai-sap-day-02-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 02 Prompts: LLM kya hai — SAP consultant ke liye simple explanation",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 02 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 3,
+   "file": null,
+   "preview": [
+    "Explain any SAP concept like a mentor",
+    "Decode an SAP error message",
+    "Version check",
+    "Confidence check",
+    "First draft of a document",
+    "Number safety check"
+   ],
+   "link": "https://docs.google.com/document/d/162AXIPWo4rzzo1QgnOo2VAq6d5LWz3PjdgMyZ7-P0vE/export?format=pdf"
   }
  ]
 }
