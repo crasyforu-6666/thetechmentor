@@ -629,3 +629,10 @@ Folder: `images/blog/intercompany-sales-process-s4hana-guide/`
 - [ ] 02: Customer Master XD01 / BP screen highlighting Customer Vendor link in control data
 - [ ] 03: Sales Order VA01 item details showing Delivering Plant and schedule lines
 - [ ] 04: Intercompany billing document VF03 listing accounting entries in ACDOCA
+
+## Mastering Clean Core and Side-by-Side Extensions for Logistics Consultants
+Folder: `images/blog/clean-core-side-by-side-extensions-logistics-consultants/`
+- [ ] 01: SE11 / Custom Business Objects Fiori App showing custom fields added to MM Material Master without table modification
+- [ ] 02: SAP BTP Cockpit displaying subaccounts and service instances for a logistics side-by-side application
+- [ ] 03: Communication Arrangement (SOAMANAGER / SPRO) linking SAP S/4HANA to a BTP destination endpoint
+- [ ] 04: Custom CDS View browser showing released whitelisted views for logistics integration

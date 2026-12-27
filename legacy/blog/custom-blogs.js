@@ -1178,5 +1178,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-26",
     excerpt: "A hands-on configuration and execution guide for the intercompany sales process in SAP S/4HANA, covering enterprise structure, customer-vendor linking, and billing.",
     imageUrl: "https://youronementor.com/blog/covers/intercompany-sales-process-s4hana-guide.svg"
+  },
+  {
+    id: "post_1798356047189",
+    title: "Mastering Clean Core and Side-by-Side Extensions for Logistics Consultants",
+    slug: "clean-core-side-by-side-extensions-logistics-consultants",
+    category: "Tutorial",
+    badge: "SAP MM & EWM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 27, 2026",
+    isoDate: "2026-12-27",
+    excerpt: "Discover how clean core and side-by-side extensions enable SAP MM and EWM consultants to build resilient customizations without breaking S/4HANA upgrades.",
+    imageUrl: "https://youronementor.com/blog/covers/clean-core-side-by-side-extensions-logistics-consultants.svg"
   }
 ];

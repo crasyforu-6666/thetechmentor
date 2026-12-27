@@ -509,5 +509,12 @@
   "slug": "intercompany-sales-process-s4hana-guide",
   "title": "Mastering the Intercompany Sales Process in S/4HANA: Configuration and Execution",
   "date": "2026-12-26"
+ },
+ {
+  "topic": "Clean core and side-by-side extensions for logistics consultants",
+  "module": "AI",
+  "slug": "clean-core-side-by-side-extensions-logistics-consultants",
+  "title": "Mastering Clean Core and Side-by-Side Extensions for Logistics Consultants",
+  "date": "2026-12-27"
  }
 ]
