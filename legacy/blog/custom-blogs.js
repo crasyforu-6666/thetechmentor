@@ -1190,5 +1190,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-27",
     excerpt: "Discover how clean core and side-by-side extensions enable SAP MM and EWM consultants to build resilient customizations without breaking S/4HANA upgrades.",
     imageUrl: "https://youronementor.com/blog/covers/clean-core-side-by-side-extensions-logistics-consultants.svg"
+  },
+  {
+    id: "post_1798382526572",
+    title: "Stock Transport Orders in SAP S/4HANA: One-Step vs Two-Step, Intra vs Inter-Company",
+    slug: "stock-transport-orders-one-step-two-step-intercompany",
+    category: "Tutorial",
+    badge: "SAP MM TUTORIAL",
+    readTime: "13 min read",
+    date: "Dec 27, 2026",
+    isoDate: "2026-12-27",
+    excerpt: "Choose the right STO design: one-step or two-step, same or different company code, with movement types, configuration, postings and fixes.",
+    imageUrl: "https://youronementor.com/blog/covers/stock-transport-orders-one-step-two-step-intercompany.svg"
   }
 ];

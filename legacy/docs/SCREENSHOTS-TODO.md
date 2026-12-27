@@ -636,3 +636,11 @@ Folder: `images/blog/clean-core-side-by-side-extensions-logistics-consultants/`
 - [ ] 02: SAP BTP Cockpit displaying subaccounts and service instances for a logistics side-by-side application
 - [ ] 03: Communication Arrangement (SOAMANAGER / SPRO) linking SAP S/4HANA to a BTP destination endpoint
 - [ ] 04: Custom CDS View browser showing released whitelisted views for logistics integration
+
+## Stock Transport Orders in SAP S/4HANA: One-Step vs Two-Step, Intra vs Inter-Company
+Folder: `images/blog/stock-transport-orders-one-step-two-step-intercompany/`
+- [ ] 01: ME21N: UB order with supplying plant in the header, item category U and the receiving plant and storage location
+- [ ] 02: SPRO, Set Up Stock Transport Order: one-step indicator for a supplying and receiving plant pair
+- [ ] 03: VL10B: due list and a delivery creation log showing a typical error
+- [ ] 04: MB5T: stock in transit after movement 641 and before goods receipt
+- [ ] 05: ME23N: PO history of an inter-company STO showing goods issue, goods receipt and invoice
