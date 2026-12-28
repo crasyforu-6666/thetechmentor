@@ -651,3 +651,11 @@ Folder: `images/blog/dunning-procedure-configuration-sap-fi/`
 - [ ] 02: FBMP: Dunning intervals and percentage charges configuration screen for level 1 to 4.
 - [ ] 03: FBMP: Dunning text determination settings showing form assignment per company code.
 - [ ] 04: F150: Dunning proposal parameters screen with company code and dunning date entered.
+
+## Packing Work Centres and Deconsolidation in EWM: Setup and Execution
+Folder: `images/blog/packing-work-centres-deconsolidation-ewm/`
+- [ ] 01: SPRO: Master Data > Work Center > Define Work Center, showing storage type, layout and sections for DECO01
+- [ ] 02: /SCWM/LS01 or bin display: the inbound and outbound bins of the work centre storage type
+- [ ] 03: /SCWM/DCONS: source HU HU-A with three items and the destination HUs
+- [ ] 04: /SCWM/PACK: pick HU and two shipping cartons with packaging material and contents
+- [ ] 05: /SCWM/MON: warehouse tasks showing the HU moving to the station and on to putaway or staging

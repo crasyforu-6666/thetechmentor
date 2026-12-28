@@ -1214,5 +1214,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-28",
     excerpt: "Master dunning procedure configuration in SAP FI with our detailed guide covering SPRO paths, T-codes, table mappings, and troubleshooting common errors.",
     imageUrl: "https://youronementor.com/blog/covers/dunning-procedure-configuration-sap-fi.svg"
+  },
+  {
+    id: "post_1798480577282",
+    title: "Packing Work Centres and Deconsolidation in EWM: Setup and Execution",
+    slug: "packing-work-centres-deconsolidation-ewm",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 28, 2026",
+    isoDate: "2026-12-28",
+    excerpt: "Set up EWM work centres, understand how HUs are routed to them, and run deconsolidation and packing with worked examples and troubleshooting.",
+    imageUrl: "https://youronementor.com/blog/covers/packing-work-centres-deconsolidation-ewm.svg"
   }
 ];

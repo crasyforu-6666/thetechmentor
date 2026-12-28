@@ -530,5 +530,12 @@
   "slug": "dunning-procedure-configuration-sap-fi",
   "title": "Dunning Procedure Configuration in SAP FI: A Complete Consultant Guide",
   "date": "2026-12-28"
+ },
+ {
+  "topic": "Packing work centres and deconsolidation in EWM",
+  "module": "EWM",
+  "slug": "packing-work-centres-deconsolidation-ewm",
+  "title": "Packing Work Centres and Deconsolidation in EWM: Setup and Execution",
+  "date": "2026-12-28"
  }
 ]
