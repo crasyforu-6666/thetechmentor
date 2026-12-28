@@ -644,3 +644,10 @@ Folder: `images/blog/stock-transport-orders-one-step-two-step-intercompany/`
 - [ ] 03: VL10B: due list and a delivery creation log showing a typical error
 - [ ] 04: MB5T: stock in transit after movement 641 and before goods receipt
 - [ ] 05: ME23N: PO history of an inter-company STO showing goods issue, goods receipt and invoice
+
+## Dunning Procedure Configuration in SAP FI: A Complete Consultant Guide
+Folder: `images/blog/dunning-procedure-configuration-sap-fi/`
+- [ ] 01: FBMP: Main overview screen displaying defined dunning procedures like IN01.
+- [ ] 02: FBMP: Dunning intervals and percentage charges configuration screen for level 1 to 4.
+- [ ] 03: FBMP: Dunning text determination settings showing form assignment per company code.
+- [ ] 04: F150: Dunning proposal parameters screen with company code and dunning date entered.

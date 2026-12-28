@@ -1202,5 +1202,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-27",
     excerpt: "Choose the right STO design: one-step or two-step, same or different company code, with movement types, configuration, postings and fixes.",
     imageUrl: "https://youronementor.com/blog/covers/stock-transport-orders-one-step-two-step-intercompany.svg"
+  },
+  {
+    id: "post_1798440592397",
+    title: "Dunning Procedure Configuration in SAP FI: A Complete Consultant Guide",
+    slug: "dunning-procedure-configuration-sap-fi",
+    category: "Tutorial",
+    badge: "SAP FI TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 28, 2026",
+    isoDate: "2026-12-28",
+    excerpt: "Master dunning procedure configuration in SAP FI with our detailed guide covering SPRO paths, T-codes, table mappings, and troubleshooting common errors.",
+    imageUrl: "https://youronementor.com/blog/covers/dunning-procedure-configuration-sap-fi.svg"
   }
 ];

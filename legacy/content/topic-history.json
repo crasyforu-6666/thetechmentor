@@ -523,5 +523,12 @@
   "slug": "stock-transport-orders-one-step-two-step-intercompany",
   "title": "Stock Transport Orders in SAP S/4HANA: One-Step vs Two-Step, Intra vs Inter-Company",
   "date": "2026-12-27"
+ },
+ {
+  "topic": "Dunning procedure configuration in SAP FI",
+  "module": "FICO",
+  "slug": "dunning-procedure-configuration-sap-fi",
+  "title": "Dunning Procedure Configuration in SAP FI: A Complete Consultant Guide",
+  "date": "2026-12-28"
  }
 ]
