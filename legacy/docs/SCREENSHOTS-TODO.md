@@ -659,3 +659,9 @@ Folder: `images/blog/packing-work-centres-deconsolidation-ewm/`
 - [ ] 03: /SCWM/DCONS: source HU HU-A with three items and the destination HUs
 - [ ] 04: /SCWM/PACK: pick HU and two shipping cartons with packaging material and contents
 - [ ] 05: /SCWM/MON: warehouse tasks showing the HU moving to the station and on to putaway or staging
+
+## Mastering Internal Tables in ABAP: Standard, Sorted, and Hashed
+Folder: `images/blog/internal-tables-in-abap-standard-sorted-hashed/`
+- [ ] 01: SE80 workbench showing an ABAP class implementing standard, sorted and hashed internal tables.
+- [ ] 02: ST22 runtime error dump showing TIME_OUT or SYSTEM_NO_ROLL memory exhaustion during bad internal table loops.
+- [ ] 03: ABAP Debugger (SE80/ADT) displaying the internal table tabs, keys, and row counts.

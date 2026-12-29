@@ -1226,5 +1226,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-28",
     excerpt: "Set up EWM work centres, understand how HUs are routed to them, and run deconsolidation and packing with worked examples and troubleshooting.",
     imageUrl: "https://youronementor.com/blog/covers/packing-work-centres-deconsolidation-ewm.svg"
+  },
+  {
+    id: "post_1798537342548",
+    title: "Mastering Internal Tables in ABAP: Standard, Sorted, and Hashed",
+    slug: "internal-tables-in-abap-standard-sorted-hashed",
+    category: "Tutorial",
+    badge: "ABAP TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 29, 2026",
+    isoDate: "2026-12-29",
+    excerpt: "Master internal tables in abap: Learn when to use standard, sorted, and hashed table types, modern 7.4+ syntax, and performance tuning tips for S/4HANA.",
+    imageUrl: "https://youronementor.com/blog/covers/internal-tables-in-abap-standard-sorted-hashed.svg"
   }
 ];

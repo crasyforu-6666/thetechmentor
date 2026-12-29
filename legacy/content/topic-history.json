@@ -537,5 +537,12 @@
   "slug": "packing-work-centres-deconsolidation-ewm",
   "title": "Packing Work Centres and Deconsolidation in EWM: Setup and Execution",
   "date": "2026-12-28"
+ },
+ {
+  "topic": "Internal tables in ABAP: standard, sorted and hashed",
+  "module": "ABAP",
+  "slug": "internal-tables-in-abap-standard-sorted-hashed",
+  "title": "Mastering Internal Tables in ABAP: Standard, Sorted, and Hashed",
+  "date": "2026-12-29"
  }
 ]
