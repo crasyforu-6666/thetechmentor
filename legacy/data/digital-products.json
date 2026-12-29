@@ -410,6 +410,24 @@
     "Follow-up sharpeners"
    ],
    "link": "https://docs.google.com/document/d/1VyPbYbcMRsnLCkWyydiLAz9DnIKU5aAtw5WLfpdQPtM/export?format=pdf"
+  },
+  {
+   "id": "ai-sap-day-05-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 05 Prompts: AI hallucination: fake T-codes aur galat config se kaise bachein",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 05 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 3,
+   "file": null,
+   "preview": [
+    "Anti-hallucination footer",
+    "Answer only from my document",
+    "Version check",
+    "Name-Version-Proof checklist generator",
+    "Self-critique"
+   ],
+   "link": "https://docs.google.com/document/d/1MHuzJSJ1v7ldDLsPfzmfg9VQw73eQDmfltrSAOx6fqY/export?format=pdf"
   }
  ]
 }
