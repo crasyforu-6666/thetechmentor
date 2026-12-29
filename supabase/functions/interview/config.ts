@@ -58,7 +58,7 @@ export const settings = {
   maxAnswerChars: num("MAX_ANSWER_CHARS", 4000),
   maxSessionsPerUserPerDay: num("MAX_SESSIONS_PER_USER_PER_DAY", 5),
   dailyBudgetUsd: num("DAILY_BUDGET_USD", 0),
-  freeDailyBudgetUsd: num("FREE_DAILY_BUDGET_USD", 0),
+  freeDailyBudgetUsd: num("FREE_DAILY_BUDGET_USD", 12), // about ₹1,000 a day of AI spend on free interviews
   // How long /finish waits for background grades before grading the rest itself. Kept well under the
   // Edge Function 150 s response limit.
   finishWaitSeconds: num("FINISH_WAIT_SECONDS", 40),

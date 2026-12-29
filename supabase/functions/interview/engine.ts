@@ -173,7 +173,7 @@ export async function createSession(user: User, body: Record<string, unknown>) {
     if (spent >= settings.freeDailyBudgetUsd) {
       throw new HttpError(402, {
         code: "free_capacity_full",
-        message: "Today's free interviews are all taken. Try again tomorrow, or upgrade to Pro to start now.",
+        message: "Today's free interviews are all taken. Try again tomorrow, or take the Full Mock Interview to start now.",
         upgrade: billing.upgradeOffer(),
       });
     }
