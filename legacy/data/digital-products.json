@@ -391,6 +391,25 @@
     "Professional email"
    ],
    "link": "https://docs.google.com/document/d/19Z-1gqZk__I9UC9nbcBXafd737YPngjH2ZRfj03b4sg/export?format=pdf"
+  },
+  {
+   "id": "ai-sap-day-04-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 04 Prompts: SAP prompt formula: Role + Context + Task + Format",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 04 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 4,
+   "file": null,
+   "preview": [
+    "RCTF master template",
+    "Ticket analysis",
+    "Functional spec draft",
+    "Test cases",
+    "Interview prep",
+    "Follow-up sharpeners"
+   ],
+   "link": "https://docs.google.com/document/d/1VyPbYbcMRsnLCkWyydiLAz9DnIKU5aAtw5WLfpdQPtM/export?format=pdf"
   }
  ]
 }
