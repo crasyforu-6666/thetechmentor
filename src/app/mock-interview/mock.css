@@ -95,3 +95,4 @@ body:has(.mi) { --mi-bg: #f6f7fb; }
 .mi details { border-top: 1px solid var(--mi-line); padding: .6rem 0; }
 .mi summary { cursor: pointer; font-weight: 600; }
 .mi-foot { text-align: center; color: var(--mi-muted); font-size: .8rem; padding: 1.2rem 1rem 2rem; }
+.mi-featured { margin-bottom: 1.25rem; }

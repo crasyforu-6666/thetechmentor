@@ -64,8 +64,10 @@ export const settings = {
   finishWaitSeconds: num("FINISH_WAIT_SECONDS", 40),
 
   // plans
-  freeQuestions: num("FREE_QUESTIONS", 2),
-  freeInterviewsPerMonth: num("FREE_INTERVIEWS_PER_MONTH", 3),
+  // Free: one short intro interview per account, ever (FREE_INTRO_QUESTIONS basic questions, randomly picked).
+  freeQuestions: num("FREE_INTRO_QUESTIONS", 4),
+  freeInterviewsPerMonth: num("FREE_LIFETIME_INTERVIEWS", 1), // lifetime, not per month (name kept for the API)
+  freeTier: "0-2_years",
   freeCannedTurns: bool("FREE_CANNED_TURNS", true),
   proInterviewsPerMonth: num("PRO_INTERVIEWS_PER_MONTH", 10),
   unlimitedInterviewsPerMonth: num("UNLIMITED_INTERVIEWS_PER_MONTH", 30),
@@ -86,6 +88,10 @@ export const settings = {
   weekPassInterviews: num("WEEK_PASS_INTERVIEWS", 5),
   weekPassHours: num("WEEK_PASS_HOURS", 168),
   yearlyTotalCount: num("YEARLY_TOTAL_COUNT", 5),
+  // Full Mock Interview: one long (about 30 minute) interview that climbs to senior level, with a detailed report.
+  proInterviewInr: num("PRO_INTERVIEW_INR", 599),
+  proInterviewQuestions: num("PRO_INTERVIEW_QUESTIONS", 15),
+  proInterviewHours: num("PRO_INTERVIEW_HOURS", 720),
 
   get paymentsEnabled(): boolean {
     return cashfree.ready && this.cashfreeSubscriptions;

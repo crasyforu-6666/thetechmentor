@@ -10,7 +10,7 @@ type PaidPlan = {
   key: string; name: string; tier: string; billing: "monthly" | "yearly"; price_per_month_inr: number;
   billed_inr: number; billed_every: string; save_percent: number; interviews_per_month: number; available: boolean;
 };
-type PassOffer = { key: string; name: string; price_inr: number; interviews: number; valid_for: string; available?: boolean };
+type PassOffer = { key: string; name: string; price_inr: number; interviews: number; valid_for: string; available?: boolean; featured?: boolean; questions?: number };
 type Offer = {
   headline: string; benefits: string[]; plans: PaidPlan[]; payments_enabled: boolean;
   passes?: PassOffer[]; passes_enabled?: boolean;
@@ -33,7 +33,7 @@ type Card = {
   artifacts_you_know: string[]; artifacts_to_revise: string[];
   questions: { number: number; level_up: boolean; question: string; probe: string | null; total_score: number | null;
     part_1_score: number; part_2_score: number; part_3_score: number; coaching_tip: string | null; artifacts_missed?: string[] }[];
-  access?: string; upgrade?: Offer | null;
+  access?: string; upgrade?: Offer | null; full_interview?: boolean; report_whatsapp_url?: string;
 };
 type Msg = { kind: "ai" | "q" | "me"; who: string; text: string; typing?: boolean };
 type Stage = "loading" | "intro" | "setup" | "interview" | "waiting" | "report";
@@ -110,12 +110,34 @@ function makeRecog(): Recog | null {
 
 /* ---------- plan picker ---------- */
 function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: string; onBuy?: (p: Buyable) => void; busyKey?: string | null }) {
-  const passes: PassOffer[] = offer?.passes?.length ? offer.passes : t.passes;
+  const all: PassOffer[] = offer?.passes?.length ? offer.passes : t.passes;
+  const featured = all.filter((p) => p.featured);
+  const passes = all.filter((p) => !p.featured);
   const [cycle, setCycle] = useState<"yearly" | "monthly">("yearly");
   const plans = (offer?.plans?.length ? offer.plans : fallbackPlans).filter((p) => p.billing === cycle);
   const maxSave = Math.max(0, ...(offer?.plans?.length ? offer.plans : fallbackPlans).map((p) => p.save_percent));
   return (
     <div>
+      {featured.map((p) => {
+        const pay = Boolean(onBuy && offer?.passes_enabled && p.available);
+        return (
+          <div key={p.key} className="mi-plan best mi-featured">
+            <span className="mi-tag">Recommended</span>
+            <h3>{p.name}</h3>
+            <div className="mi-price">{inr(p.price_inr)}<small> one interview</small></div>
+            <div className="mi-bill">One-time payment · no auto-renewal</div>
+            <ul>{t.fullInterview.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {pay ? (
+              <button type="button" className="mi-btn" disabled={busyKey === p.key} onClick={() => onBuy?.(p)}>
+                {busyKey === p.key ? "Opening…" : t.fullInterview.cta(inr(p.price_inr))}
+              </button>
+            ) : (
+              <a className="mi-btn" href={waPass(p, email)} target="_blank" rel="noopener noreferrer">{t.fullInterview.cta(inr(p.price_inr))}</a>
+            )}
+          </div>
+        );
+      })}
+      {featured.length > 0 && <h3 className="mi-pass-head">Or practise regularly</h3>}
       <div className="mi-cycle" role="group" aria-label="Billing">
         <button type="button" aria-pressed={cycle === "yearly"} className={cycle === "yearly" ? "on" : ""} onClick={() => setCycle("yearly")}>
           Yearly{maxSave ? ` · save up to ${maxSave}%` : ""}
@@ -438,7 +460,7 @@ export default function MockInterview() {
               <ul className="mi-points">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
               <p className="mi-muted">{t.freeNote}</p>
               <div className="mi-row">
-                <a className="mi-btn" href="/login?next=/mock-interview">Log in to start free</a>
+                <a className="mi-btn" href="/login?next=/mock-interview">Take your free interview</a>
                 <a className="mi-btn ghost" href="/login?mode=signup&next=/mock-interview">Create a free account</a>
               </div>
             </section>
@@ -467,13 +489,21 @@ export default function MockInterview() {
             </div>
             <p className="mi-muted mi-planline">
               {plan.plan === "free"
-                ? `Free plan: ${plan.free_questions}-question interview with the full review · ${plan.interviews_left} of ${plan.interviews_per_month} left this month.`
+                ? plan.interviews_left > 0
+                  ? t.freeLine(plan.free_questions)
+                  : t.freeUsed
+                : plan.pass?.key === "pro_interview"
+                  ? t.fullInterview.line
                 : plan.pass
                   ? `${plan.plan_name}: full ${plan.full_interview_questions}-question interviews · ${plan.interviews_left} of ${plan.interviews_per_month} left` +
                     (plan.pass.valid_until ? ` · valid till ${new Date(plan.pass.valid_until).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}.` : ".")
                   : `${plan.plan_name} plan: full ${plan.full_interview_questions}-question interviews · ${plan.interviews_left} of ${plan.interviews_per_month} left this month.`}
             </p>
-            <button type="button" className="mi-btn" disabled={busy} onClick={start}>{busy ? "Starting…" : "Start interview"}</button>
+            {!(plan.plan === "free" && plan.interviews_left <= 0) && (
+              <button type="button" className="mi-btn" disabled={busy} onClick={start}>
+                {busy ? "Starting…" : plan.plan === "free" ? "Start free interview" : plan.pass?.key === "pro_interview" ? "Start Full Mock Interview" : "Start interview"}
+              </button>
+            )}
             {err && <p className="mi-err" role="alert">{err}</p>}
             {upgrade && (plan.plan === "free" || err) && (
               <div className="mi-upsell">
@@ -578,8 +608,17 @@ function Report({ card: c, email, onBuy, buying, onAgain, err }:
         ))}
       </section>
 
+      {c.full_interview && c.report_whatsapp_url && (
+        <section className="mi-card mi-cta">
+          <h2>{t.fullInterview.reportTitle}</h2>
+          <p className="mi-muted">{t.fullInterview.reportNote}</p>
+          <a className="mi-btn wa" href={c.report_whatsapp_url} target="_blank" rel="noopener noreferrer">{t.fullInterview.reportCta}</a>
+        </section>
+      )}
+
       {c.upgrade && (
         <section className="mi-card mi-upsell-card">
+          {c.access === "free" && <p className="mi-muted">{t.fullInterview.afterFree}</p>}
           <h2>{c.upgrade.headline}</h2>
           <Plans offer={c.upgrade} email={email} onBuy={onBuy} busyKey={buying} />
           {err && <p className="mi-err" role="alert">{err}</p>}

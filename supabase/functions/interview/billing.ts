@@ -32,13 +32,17 @@ type PassDef = { key: string; name: string; inr: number; interviews: number; hou
 export const PASSES: Record<string, PassDef> = {
   day_pass: { key: "day_pass", name: "Day Pass", inr: settings.dayPassInr, interviews: settings.dayPassInterviews, hours: settings.dayPassHours },
   week_pass: { key: "week_pass", name: "Week Pass", inr: settings.weekPassInr, interviews: settings.weekPassInterviews, hours: settings.weekPassHours },
+  pro_interview: { key: "pro_interview", name: "Full Mock Interview", inr: settings.proInterviewInr, interviews: 1, hours: settings.proInterviewHours },
 };
+export const FULL_INTERVIEW = "pro_interview";
 const validLabel = (h: number) => (h % 24 === 0 ? (h === 24 ? "24 hours" : `${h / 24} days`) : `${h} hours`);
 
 function passView(p: PassDef) {
   return {
     key: p.key, name: p.name, price_inr: p.inr, interviews: p.interviews, valid_hours: p.hours,
     valid_for: validLabel(p.hours), available: cashfree.ready,
+    featured: p.key === FULL_INTERVIEW,
+    questions: p.key === FULL_INTERVIEW ? settings.proInterviewQuestions : settings.defaultNumQuestions,
   };
 }
 
@@ -81,13 +85,13 @@ export function upgradeOffer(current = "free") {
   const plans = Object.values(PLANS).filter((p) => TIER_RANK[p.tier] > TIER_RANK[current]).map(planView);
   const headline = current === "pro"
     ? `Need more practice? Unlimited gives you ${settings.unlimitedInterviewsPerMonth} interviews a month`
-    : `Unlock the full ${settings.defaultNumQuestions}-question interview`;
+    : `Take your complete mock interview for ${"\u20b9"}${settings.proInterviewInr}`;
   return {
     headline,
     benefits: [
-      `Full ${settings.defaultNumQuestions}-question interviews at your level, with level-up questions`,
-      `Pro: ${settings.proInterviewsPerMonth} interviews a month · Unlimited: ${settings.unlimitedInterviewsPerMonth} a month`,
-      "All 8 SAP modules, complete scorecard and course recommendations after every interview",
+      `${settings.proInterviewQuestions} questions, about 30 minutes, climbing from your level up to senior (10+ years) questions`,
+      "A detailed report: score on every answer, exactly where you are lagging and what to revise",
+      "Your report on WhatsApp, plus course recommendations for your weak areas",
     ],
     plans,
     passes: Object.values(PASSES).map(passView),
@@ -121,11 +125,17 @@ async function activeSubscription(userId: string): Promise<SubRow | null> {
 
 /** Interviews started in the last 30 days (free ones, or paid ones), and when the oldest stops counting. */
 async function usage(userId: string, free: boolean): Promise<[number, Date | null]> {
+  // The free interview is once per account, ever; paid plans count a rolling 30 days.
+  if (free) {
+    const [f] = await sql<{ n: number }[]>`
+      select count(*)::int as n from interview.sessions where user_id = ${userId} and access = 'free'`;
+    return [f.n, null];
+  }
   const since = new Date(Date.now() - WINDOW_MS);
   const [r] = await sql<{ n: number; oldest: Date | null }[]>`
     select count(*)::int as n, min(created_at) as oldest from interview.sessions
     where user_id = ${userId} and created_at >= ${since}
-      and ${free ? sql`access = 'free'` : sql`access <> 'free' and pass_id is null`}`;
+      and access <> 'free' and pass_id is null`;
   return [r.n, r.oldest ? new Date(r.oldest.getTime() + WINDOW_MS) : null];
 }
 
@@ -178,6 +188,7 @@ export function planInfoView(p: PlanInfo) {
     resets_at: p.resetsAt?.toISOString() ?? null,
     free_questions: settings.freeQuestions,
     free_interviews_per_month: settings.freeInterviewsPerMonth,
+    free_interviews_lifetime: true,
     free_interviews_left: free ? left : 0,
     free_resets_at: free ? p.resetsAt?.toISOString() ?? null : null,
     full_interview_questions: settings.defaultNumQuestions,

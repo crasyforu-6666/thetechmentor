@@ -53,6 +53,7 @@ export type SessionRow = {
   cost_usd: number;
   created_at: Date;
   completed_at: Date | null;
+  pass_id: bigint | null;
 };
 
 export type TurnRow = {

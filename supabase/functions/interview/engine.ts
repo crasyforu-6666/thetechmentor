@@ -121,8 +121,12 @@ export async function createSession(user: User, body: Record<string, unknown>) {
   const bank = await loadBank(module);
   if (!bank.size) throw new HttpError(404, `${module} interviews are not available yet`);
   const plan = await billing.userPlan(user);
+  const full = plan.pass?.pass_key === billing.FULL_INTERVIEW; // the long Full Mock Interview
   let n: number;
-  if (billing.isPaid(plan)) {
+  let planTier = tier;
+  if (full) {
+    n = settings.proInterviewQuestions;
+  } else if (billing.isPaid(plan)) {
     n = body.num_questions == null ? settings.defaultNumQuestions : Number(body.num_questions);
     if (!Number.isInteger(n) || n < settings.minQuestions || n > settings.maxQuestions) {
       throw new HttpError(422, `num_questions must be between ${settings.minQuestions} and ${settings.maxQuestions}`);
@@ -139,12 +143,14 @@ export async function createSession(user: User, body: Record<string, unknown>) {
       });
     }
   } else {
-    n = settings.freeQuestions; // free plan: a short interview with the full review, whatever length was asked for
+    // Free: one short interview per account, ever, with a few random basic questions and the full review.
+    n = settings.freeQuestions;
+    planTier = settings.freeTier;
     if (plan.used >= settings.freeInterviewsPerMonth) {
       throw new HttpError(402, {
         code: "upgrade_required",
-        message: `You have used your ${settings.freeInterviewsPerMonth} free interviews for this month. Upgrade to Pro, or take a Day / Week pass, for full-length interviews.`,
-        free_resets_at: plan.resetsAt?.toISOString() ?? null,
+        message: `You have already taken your free interview. Take the complete ₹${settings.proInterviewInr} mock interview for a full, senior-level interview and a detailed report.`,
+        free_resets_at: null,
         upgrade: billing.upgradeOffer(),
       });
     }
@@ -177,14 +183,31 @@ export async function createSession(user: User, body: Record<string, unknown>) {
     select t.question_code from interview.turns t join interview.sessions s on s.id = t.session_id
     where s.user_id = ${user.id} and s.module = ${module}`).map((r) => r.question_code);
   const id = crypto.randomUUID();
-  const queue = planInterview(bankItems(bank), tier, n, id, seen);
-  const live: LiveState = { queue: [...queue], position: 0, phase: AWAITING_START, probe_used: false, current_tier: tier, used: [], history: [] };
+  const items = bankItems(bank);
+  const queue = full ? ladder(items, tier, n, id, seen) : planInterview(items, planTier, n, id, seen);
+  const live: LiveState = { queue: [...queue], position: 0, phase: AWAITING_START, probe_used: false, current_tier: planTier, used: [], history: [] };
   const userName = (candidateName ?? user.name ?? "").trim() || null;
   await sql`
     insert into interview.sessions (id, user_id, user_email, user_name, module, experience_tier, highest_tier, num_questions, access, status, plan, live, pass_id)
-    values (${id}, ${user.id}, ${user.email}, ${userName}, ${module}, ${tier}, ${tier}, ${queue.length}, ${plan.plan}, 'created',
+    values (${id}, ${user.id}, ${user.email}, ${userName}, ${module}, ${planTier}, ${planTier}, ${queue.length}, ${plan.plan}, 'created',
             ${sql.json(queue)}, ${sql.json(live)}, ${plan.pass?.id ?? null})`;
-  return { session_id: id, module, experience_tier: tier, num_questions: queue.length, status: "created", access: plan.plan };
+  return { session_id: id, module, experience_tier: planTier, num_questions: queue.length, status: "created", access: plan.plan, full_interview: full };
+}
+
+/** Full Mock Interview: questions from the candidate's level up to 10+ years, more at their own level, easiest first. */
+function ladder(items: BankItem[], tier: string, n: number, seed: string, seen: string[]): string[] {
+  const steps = TIERS.slice(Math.max(TIERS.indexOf(tier as typeof TIERS[number]), 0));
+  const out: string[] = [];
+  const taken = new Set<string>();
+  steps.forEach((t, i) => {
+    const left = n - out.length;
+    const share = i === steps.length - 1 ? left : Math.max(1, Math.round(left * (i === 0 ? 0.4 : 1 / (steps.length - i))));
+    const pool = items.filter((b) => !taken.has(b.code));
+    for (const code of planInterview(pool, t, share, `${seed}:${t}`, seen)) {
+      if (out.length < n && !taken.has(code)) { out.push(code); taken.add(code); }
+    }
+  });
+  return out;
 }
 
 export async function getOwned(sessionId: string, user: User): Promise<SessionRow> {
@@ -323,7 +346,7 @@ async function waitForGrades(sessionId: string, positions: number[], timeoutS: n
 async function decideNext(sess: SessionRow, st: LiveState, bank: Map<string, QuestionRow>): Promise<[QuestionRow, boolean]> {
   const nxt = st.position + 1;
   const recent = (await turns(sess.id)).slice(-settings.escalationStreak);
-  const up = nextTier(st.current_tier);
+  const up = sess.access === "free" ? null : nextTier(st.current_tier); // the free intro stays on basic questions
   const [flag] = await sql<{ escalate_flag: string | null }[]>`
     with old as (select escalate_flag from interview.sessions where id = ${sess.id} for update)
     update interview.sessions s set escalate_flag = null from old where s.id = ${sess.id} returning old.escalate_flag`;
@@ -601,6 +624,21 @@ export async function finish(sess: SessionRow): Promise<Record<string, unknown>>
   card.candidate_name = fresh.user_name;
   card.access = fresh.access;
   card.upgrade = fresh.access === "free" ? billing.upgradeOffer() : null;
+  const [passRow] = fresh.pass_id ? await sql<{ pass_key: string }[]>`select pass_key from interview.passes where id = ${fresh.pass_id}` : [];
+  card.full_interview = passRow?.pass_key === billing.FULL_INTERVIEW;
+  if (card.full_interview) {
+    const weak = ((card.artifacts_to_revise as string[] | undefined) ?? []).slice(0, 6);
+    const text = `Hi Anshuman, I completed the Full Mock Interview (${shortName(fresh.module)}). ` +
+      `Score: ${card.overall_score}/10 (${card.band}). Areas to improve: ${weak.join(", ") || "see report"}. ` +
+      `Please send my detailed report on WhatsApp. Email: ${fresh.user_email ?? ""}. Interview ID: ${fresh.id}`;
+    card.report_whatsapp_url = `https://wa.me/${settings.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+    // Tell the admin dashboard, so the report can be sent even if the candidate never taps the button.
+    try {
+      await sql`insert into public.leads (type, name, email, interest, source, data)
+        values ('interview_report', ${fresh.user_name}, ${fresh.user_email}, ${`Full Mock Interview report: ${shortName(fresh.module)} ${card.overall_score}/10`.slice(0, 200)},
+          'mock-interview', ${sql.json({ session_id: fresh.id, score: card.overall_score, band: card.band, revise: weak } as never)})`;
+    } catch (e) { console.error("report lead insert failed", e); }
+  }
 
   const st = (fresh.live ?? {}) as LiveState;
   if (st.phase) st.phase = COMPLETED;

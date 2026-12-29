@@ -971,10 +971,26 @@ export const mockInterview = {
   lead: "A real-panel style SAP interview with Anshuman, Principal SAP Consultant. Answer by typing or speaking; get a scored Readiness Scorecard with what to study next.",
   points: [
     "8 modules: MM, EWM, SD, FICO, PP, TM, ABAP, BASIS",
-    "5 levels from fresher to solution architect, with level-up questions when you do well",
+    "First interview free · Full Mock Interview (₹599): 15 questions up to senior level, with a detailed report",
     "Scored on concept, SAP artifacts (T-codes, tables, entries) and project examples",
   ],
-  freeNote: "Free: a 2-question interview with the full review, 3 times a month. Log in to start.",
+  freeNote: "Your first interview is free: 4 basic questions, and the AI shows you exactly where you are lagging. One free interview per account. Log in to start.",
+  freeLine: (n: number) => `Free interview: ${n} basic questions, with AI feedback on where you are lagging. One free interview per account.`,
+  freeUsed: "You have used your free interview. Take the complete Full Mock Interview below for a senior-level interview and a detailed report.",
+  /** The ₹599 one-time Full Mock Interview (backend pass "pro_interview"). */
+  fullInterview: {
+    points: [
+      "15 questions, about 30 minutes, from your level up to senior (10+ years) questions",
+      "Detailed report: a score on every answer, exactly where you are lagging and what to revise",
+      "Your report on WhatsApp, plus course suggestions for your weak areas",
+    ],
+    cta: (price: string) => `Take the Full Mock Interview · ${price}`,
+    line: "Full Mock Interview: 15 questions, about 30 minutes, from your level up to senior questions, with a detailed report.",
+    afterFree: "That was a short free interview. Want the complete picture? Take the Full Mock Interview: it checks everything up to senior level and builds your detailed report.",
+    reportTitle: "Get your detailed report on WhatsApp",
+    reportNote: "Tap below to send your interview to Anshuman on WhatsApp. You'll get your detailed report and a study plan for the areas where you are lagging.",
+    reportCta: "Send my report on WhatsApp",
+  },
   modules: [
     ["SAP_MM", "SAP MM"], ["SAP_EWM", "SAP EWM"], ["SAP_SD", "SAP SD"], ["SAP_FICO", "SAP FICO"],
     ["SAP_PP", "SAP PP"], ["SAP_TM", "SAP TM"], ["SAP_ABAP", "SAP ABAP"], ["SAP_BASIS", "SAP BASIS"],
@@ -991,6 +1007,7 @@ export const mockInterview = {
   passes: [
     { key: "day_pass", name: "Day Pass", price_inr: 149, interviews: 3, valid_for: "24 hours" },
     { key: "week_pass", name: "Week Pass", price_inr: 299, interviews: 5, valid_for: "7 days" },
+    { key: "pro_interview", name: "Full Mock Interview", price_inr: 599, interviews: 1, valid_for: "30 days", featured: true, questions: 15 },
   ],
   disclaimer: "AI-generated questions and feedback, for practice only.",
 };

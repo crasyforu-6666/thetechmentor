@@ -105,15 +105,17 @@ Deno.test({
       assertEquals((await getJson("GET", "/me/plan", wrong)).status, 401);
     });
 
-    await t.step("free interview: 2 questions, canned turns, probe, scorecard, monthly limit", async () => {
+    await t.step("free interview: 4 basic questions, canned turns, probe, scorecard, once per account", async () => {
       const u = await newUser();
       const plan = await getJson("GET", "/me/plan", u.tok);
       assertEquals(plan.body.plan, "free");
-      assertEquals(plan.body.free_interviews_left, 3);
+      assertEquals(plan.body.free_interviews_left, 1);
 
-      const c = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "0-2_years", num_questions: 10 });
+      // whatever level is picked, the free interview asks basic (0-2 years) questions
+      const c = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "7-10_years", num_questions: 10 });
       assertEquals(c.status, 201);
-      assertEquals(c.body.num_questions, 2);
+      assertEquals(c.body.num_questions, 4);
+      assertEquals(c.body.experience_tier, "0-2_years");
       assertEquals(c.body.access, "free");
       const id = c.body.session_id;
 
@@ -139,7 +141,10 @@ Deno.test({
       const q2 = a1b.events.find((e) => e.event === "question");
       assertEquals(q2?.data.position, 2);
 
-      const a2 = await sse("POST", `/sessions/${id}/answer`, u.tok, { answer: await strongAnswer(id) });
+      let a2 = await sse("POST", `/sessions/${id}/answer`, u.tok, { answer: await strongAnswer(id) });
+      for (let i = 0; i < 6 && a2.events.filter((e) => e.event === "state").at(-1)!.data.phase !== "interview_over"; i++) {
+        a2 = await sse("POST", `/sessions/${id}/answer`, u.tok, { answer: await strongAnswer(id) });
+      }
       const last = a2.events.filter((e) => e.event === "state").at(-1)!;
       assertEquals(last.data.phase, "interview_over");
       assertEquals((await getJson("POST", `/sessions/${id}/answer`, u.tok, { answer: "more" })).status, 409);
@@ -147,10 +152,14 @@ Deno.test({
       const card = await getJson("POST", `/sessions/${id}/finish`, u.tok);
       assertEquals(card.status, 200);
       assertEquals(card.body.title, "YourOneMentor Readiness Scorecard");
-      assertEquals(card.body.questions_graded, 2);
-      assertEquals(card.body.questions.length, 2);
+      assertEquals(card.body.questions_graded, 4);
+      assertEquals(card.body.questions.length, 4);
       assertEquals(card.body.access, "free");
+      assertEquals(card.body.full_interview, false);
       assert(card.body.upgrade.plans.length === 4);
+      // the ₹599 Full Mock Interview is offered after the free one
+      const featured = card.body.upgrade.passes.find((p: { featured: boolean }) => p.featured);
+      assertEquals([featured.key, featured.price_inr, featured.interviews], ["pro_interview", 599, 1]);
       assert(card.body.overall_score > 0 && card.body.overall_score <= 10);
       // idempotent, and available on GET
       assertEquals((await getJson("POST", `/sessions/${id}/finish`, u.tok)).body.overall_score, card.body.overall_score);
@@ -163,8 +172,8 @@ Deno.test({
       const other = await newUser();
       assertEquals((await getJson("GET", `/sessions/${id}`, other.tok)).status, 404);
 
-      // monthly free limit: 3
-      for (let i = 0; i < 2; i++) assertEquals((await getJson("POST", "/sessions", u.tok, { module: "SAP_SD", experience_tier: "2-5_years" })).status, 201);
+      // one free interview per account, ever
+      assertEquals((await getJson("GET", "/me/plan", u.tok)).body.free_interviews_left, 0);
       const blocked = await getJson("POST", "/sessions", u.tok, { module: "SAP_SD", experience_tier: "2-5_years" });
       assertEquals(blocked.status, 402);
       assertEquals(blocked.body.detail.code, "upgrade_required");
@@ -303,7 +312,7 @@ Deno.test({
       const cfk = fakeCashfree();
       try {
         const plans = await getJson("GET", "/plans");
-        assertEquals(plans.body.passes.map((p: { key: string }) => p.key), ["day_pass", "week_pass"]);
+        assertEquals(plans.body.passes.map((p: { key: string }) => p.key), ["day_pass", "week_pass", "pro_interview"]);
         assertEquals(plans.body.passes[0].price_inr, 149);
         assertEquals(plans.body.passes[0].interviews, 3);
         assertEquals(plans.body.passes[1].valid_for, "7 days");
@@ -362,6 +371,47 @@ Deno.test({
         assertEquals(wp.body.interviews_per_month, 5);
         assert(wp.body.upgrade.plans.some((p: { key: string }) => p.key === "pro_monthly"));
         assertEquals((await getJson("POST", "/billing/subscribe", w.tok, { plan: "pro_monthly", phone: "9876543210" })).status, 200);
+      } finally {
+        cfk.restore();
+      }
+    });
+
+    await t.step("Full Mock Interview (₹599): one long interview from the candidate's level up to senior, report on WhatsApp", async () => {
+      const cfk = fakeCashfree();
+      try {
+        const u = await newUser();
+        const o = await getJson("POST", "/billing/pass", u.tok, { pass: "pro_interview", phone: "9876543210" });
+        assertEquals(o.status, 200);
+        const oid = o.body.order_id;
+        assertEquals((cfk.orders[oid] as Record<string, unknown>).order_amount, 599);
+        cfk.orders[oid].order_status = "PAID";
+        const v = await getJson("POST", "/billing/pass/verify", u.tok, { order_id: oid });
+        assertEquals([v.body.plan, v.body.plan_name, v.body.interviews_left], ["pro", "Full Mock Interview", 1]);
+
+        const c = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "2-5_years", num_questions: 5 });
+        assertEquals(c.status, 201);
+        assertEquals([c.body.access, c.body.num_questions, c.body.full_interview], ["pro", 15, true]);
+        const id = c.body.session_id;
+        const tiers = (await sql<{ experience_tier: string }[]>`
+          select q.experience_tier from interview.sessions s, jsonb_array_elements_text(s.plan) code
+          join interview.questions q on q.question_code = code where s.id = ${id}`).map((r) => r.experience_tier);
+        assertEquals(tiers.length, 15);
+        assert(!tiers.includes("0-2_years"), "starts at the candidate's level");
+        assert(tiers.includes("10+_years"), "climbs to senior questions");
+
+        await sse("POST", `/sessions/${id}/start`, u.tok);
+        await sse("POST", `/sessions/${id}/answer`, u.tok, { answer: await strongAnswer(id) });
+        const card = await getJson("POST", `/sessions/${id}/finish`, u.tok);
+        assertEquals(card.status, 200);
+        assertEquals(card.body.full_interview, true);
+        assert(String(card.body.report_whatsapp_url).startsWith("https://wa.me/917848942021?text="));
+        const [lead] = await sql<{ type: string; data: { session_id: string } }[]>`
+          select type, data from public.leads where data->>'session_id' = ${id}`;
+        assertEquals(lead.type, "interview_report");
+
+        // the pass is used up: next interview is the free intro
+        const next = await getJson("POST", "/sessions", u.tok, { module: "SAP_MM", experience_tier: "2-5_years" });
+        assertEquals([next.body.access, next.body.num_questions], ["free", 4]);
       } finally {
         cfk.restore();
       }
