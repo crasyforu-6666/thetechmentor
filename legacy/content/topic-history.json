@@ -544,5 +544,12 @@
   "slug": "internal-tables-in-abap-standard-sorted-hashed",
   "title": "Mastering Internal Tables in ABAP: Standard, Sorted, and Hashed",
   "date": "2026-12-29"
+ },
+ {
+  "topic": "Output management (BRF+) for sales documents",
+  "module": "SD",
+  "slug": "output-management-brf-sales-documents",
+  "title": "Output Management (BRF+) for Sales Documents in SAP S/4HANA: Configuration and Troubleshooting",
+  "date": "2026-12-29"
  }
 ]

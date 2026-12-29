@@ -665,3 +665,11 @@ Folder: `images/blog/internal-tables-in-abap-standard-sorted-hashed/`
 - [ ] 01: SE80 workbench showing an ABAP class implementing standard, sorted and hashed internal tables.
 - [ ] 02: ST22 runtime error dump showing TIME_OUT or SYSTEM_NO_ROLL memory exhaustion during bad internal table loops.
 - [ ] 03: ABAP Debugger (SE80/ADT) displaying the internal table tabs, keys, and row counts.
+
+## Output Management (BRF+) for Sales Documents in SAP S/4HANA: Configuration and Troubleshooting
+Folder: `images/blog/output-management-brf-sales-documents/`
+- [ ] 01: SPRO > Cross-Application Components > Output Control: application object type activation status for sales documents
+- [ ] 02: OPD: Output Type decision table for Sales Document with sales document type and sales organisation columns
+- [ ] 03: OPD: Channel decision table showing the dealer email row above the general print row
+- [ ] 04: VA03 header output data showing an output item with status, channel and preview option
+- [ ] 05: SOST: send request for the order confirmation email with its status

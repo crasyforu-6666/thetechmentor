@@ -1238,5 +1238,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-29",
     excerpt: "Master internal tables in abap: Learn when to use standard, sorted, and hashed table types, modern 7.4+ syntax, and performance tuning tips for S/4HANA.",
     imageUrl: "https://youronementor.com/blog/covers/internal-tables-in-abap-standard-sorted-hashed.svg"
+  },
+  {
+    id: "post_1798567743956",
+    title: "Output Management (BRF+) for Sales Documents in SAP S/4HANA: Configuration and Troubleshooting",
+    slug: "output-management-brf-sales-documents",
+    category: "Tutorial",
+    badge: "SAP SD TUTORIAL",
+    readTime: "12 min read",
+    date: "Dec 29, 2026",
+    isoDate: "2026-12-29",
+    excerpt: "Configure BRF+ output for S/4HANA sales documents: activation, OPD decision tables, a worked order confirmation example and fixes for common failures.",
+    imageUrl: "https://youronementor.com/blog/covers/output-management-brf-sales-documents.svg"
   }
 ];
