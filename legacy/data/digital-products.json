@@ -428,6 +428,24 @@
     "Self-critique"
    ],
    "link": "https://docs.google.com/document/d/1MHuzJSJ1v7ldDLsPfzmfg9VQw73eQDmfltrSAOx6fqY/export?format=pdf"
+  },
+  {
+   "id": "ai-sap-day-06-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 06 Prompts: Client data AI me paste karna safe hai? NDA & privacy rules",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 06 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 3,
+   "file": null,
+   "preview": [
+    "Before-you-paste check",
+    "Logic instead of data",
+    "Generic spec writer",
+    "Dummy data generator",
+    "Team AI data rule (draft)"
+   ],
+   "link": "https://docs.google.com/document/d/17Pd3r3Sa6Ji9nafLn3vLg1eJLO_g6iP_mnE0OO4ec40/export?format=pdf"
   }
  ]
 }
