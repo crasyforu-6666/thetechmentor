@@ -558,5 +558,12 @@
   "slug": "sap-client-administration-copy-export-import",
   "title": "Mastering SAP Client Administration: Client Copy, Export and Import",
   "date": "2026-12-30"
+ },
+ {
+  "topic": "Transportation planning: manual planning and the planning cockpit",
+  "module": "TM",
+  "slug": "transportation-planning-manual-planning-cockpit-sap-tm",
+  "title": "Transportation Planning in SAP TM: Manual Planning and the Transportation Cockpit",
+  "date": "2026-12-30"
  }
 ]

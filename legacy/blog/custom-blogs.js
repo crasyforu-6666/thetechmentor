@@ -1262,5 +1262,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-30",
     excerpt: "Learn the fundamentals of sap client administration, including client copy profiles, SCC4 settings, exports, and imports for S/4HANA landscapes.",
     imageUrl: "https://youronementor.com/blog/covers/sap-client-administration-copy-export-import.svg"
+  },
+  {
+    id: "post_1798643821332",
+    title: "Transportation Planning in SAP TM: Manual Planning and the Transportation Cockpit",
+    slug: "transportation-planning-manual-planning-cockpit-sap-tm",
+    category: "Tutorial",
+    badge: "SAP TM TUTORIAL",
+    readTime: "11 min read",
+    date: "Dec 30, 2026",
+    isoDate: "2026-12-30",
+    excerpt: "How to plan freight manually in SAP TM: cockpit layout, selection and planning profiles, a worked truck-loading example and troubleshooting.",
+    imageUrl: "https://youronementor.com/blog/covers/transportation-planning-manual-planning-cockpit-sap-tm.svg"
   }
 ];

@@ -680,3 +680,11 @@ Folder: `images/blog/sap-client-administration-copy-export-import/`
 - [ ] 02: SCC3 - Client Copy Log Manager tracking progress of profile SAP_CUST
 - [ ] 03: SCC1 - Client Copy - Special Selections screen for transporting individual requests
 - [ ] 04: STMS - Transport Management System overview showing import queues
+
+## Transportation Planning in SAP TM: Manual Planning and the Transportation Cockpit
+Folder: `images/blog/transportation-planning-manual-planning-cockpit-sap-tm/`
+- [ ] 01: Transportation Cockpit app: initial screen showing selection profile, planning profile and layout entry
+- [ ] 02: Transportation Cockpit: unplanned freight units for one plant alongside the available vehicle resources
+- [ ] 03: Freight order created from three freight units, showing the stop sequence Pune, Panvel, Bhiwandi
+- [ ] 04: Cockpit Gantt chart and capacity view highlighting weight and volume utilisation or an overload warning
+- [ ] 05: SE16N on /SCMTMS/D_TORROT showing TOR_ID and TOR_CAT for a freight unit and a freight order
