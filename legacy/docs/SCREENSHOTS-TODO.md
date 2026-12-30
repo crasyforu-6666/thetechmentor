@@ -673,3 +673,10 @@ Folder: `images/blog/output-management-brf-sales-documents/`
 - [ ] 03: OPD: Channel decision table showing the dealer email row above the general print row
 - [ ] 04: VA03 header output data showing an output item with status, channel and preview option
 - [ ] 05: SOST: send request for the order confirmation email with its status
+
+## Mastering SAP Client Administration: Client Copy, Export and Import
+Folder: `images/blog/sap-client-administration-copy-export-import/`
+- [ ] 01: SCC4 - Client Maintenance Overview screen showing client roles and protection levels
+- [ ] 02: SCC3 - Client Copy Log Manager tracking progress of profile SAP_CUST
+- [ ] 03: SCC1 - Client Copy - Special Selections screen for transporting individual requests
+- [ ] 04: STMS - Transport Management System overview showing import queues

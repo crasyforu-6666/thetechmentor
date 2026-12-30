@@ -1250,5 +1250,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-29",
     excerpt: "Configure BRF+ output for S/4HANA sales documents: activation, OPD decision tables, a worked order confirmation example and fixes for common failures.",
     imageUrl: "https://youronementor.com/blog/covers/output-management-brf-sales-documents.svg"
+  },
+  {
+    id: "post_1798612945841",
+    title: "Mastering SAP Client Administration: Client Copy, Export and Import",
+    slug: "sap-client-administration-copy-export-import",
+    category: "Tutorial",
+    badge: "SAP BASIS TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 30, 2026",
+    isoDate: "2026-12-30",
+    excerpt: "Learn the fundamentals of sap client administration, including client copy profiles, SCC4 settings, exports, and imports for S/4HANA landscapes.",
+    imageUrl: "https://youronementor.com/blog/covers/sap-client-administration-copy-export-import.svg"
   }
 ];

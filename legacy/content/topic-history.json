@@ -551,5 +551,12 @@
   "slug": "output-management-brf-sales-documents",
   "title": "Output Management (BRF+) for Sales Documents in SAP S/4HANA: Configuration and Troubleshooting",
   "date": "2026-12-29"
+ },
+ {
+  "topic": "SAP client administration: client copy, export and import",
+  "module": "BASIS",
+  "slug": "sap-client-administration-copy-export-import",
+  "title": "Mastering SAP Client Administration: Client Copy, Export and Import",
+  "date": "2026-12-30"
  }
 ]
