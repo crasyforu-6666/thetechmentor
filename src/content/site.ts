@@ -206,6 +206,9 @@ export const prices: Record<string, Record<string, number>> = {
 };
 export const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 export const priceFor = (course: string, format: string) => prices[format]?.[course] ?? null;
+/** Recorded courses on sale now; every other recorded course shows "Coming soon" and cannot be bought. Live courses are all on sale. */
+export const recordedAvailable = ["mm", "ewm"];
+export const comingSoonLabel = "Coming soon";
 
 type Module = {
   key: string;
@@ -246,6 +249,8 @@ export type Course = {
   price: string;
   priceNote: string;
   amount: number;
+  /** Shown but not for sale yet (recorded courses other than recordedAvailable). */
+  comingSoon: boolean;
   /** Shareable course detail page, e.g. /course/sap-mm-live */
   slug: string;
   pageHref: string;
@@ -275,6 +280,7 @@ function buildCourses(format: CourseFormat): Course[] {
     slug: `sap-${m.key}-${format}`,
     pageHref: `/course/sap-${m.key}-${format}`,
     amount: priceFor(m.short, label) ?? 0,
+    comingSoon: format === "recorded" && !recordedAvailable.includes(m.key),
     format,
     cats: m.cats,
     tags: `${m.tags} ${format}`,
@@ -318,7 +324,7 @@ export const catalog = {
       id: "recorded" as CourseFormat,
       title: "Recorded Sessions — Self-Paced Mastery",
       sub: "Learn on your own schedule with HD recorded classes, configuration workbooks, and lifetime access.",
-      price: "₹4,999 core modules · ₹6,999 EWM, TM & Logistics",
+      price: "SAP MM ₹4,999 · SAP EWM ₹6,999 · more coming soon",
       courses: buildCourses("recorded"),
     },
     {
@@ -409,7 +415,7 @@ export const formats = {
     {
       title: "Recorded Sessions",
       price: "Starting at ₹4,999",
-      split: "₹4,999 core modules | ₹6,999 EWM, TM & Logistics",
+      split: "SAP MM ₹4,999 | SAP EWM ₹6,999 | more coming soon",
       points: ["SAP standard classes, recorded in HD (35–45+ hours)", "Self-paced — watch anytime, any device"],
       cta: { label: "Browse recorded courses", href: "#recorded", jump: "recorded" },
       featured: false,
@@ -733,6 +739,13 @@ export const batchPages = {
 
 /* ---------- Course detail pages: /course/sap-<module>-<live|recorded> (shareable, with Buy now) ---------- */
 export const coursePages = {
+  comingSoon: {
+    title: "Coming soon",
+    note: "This recorded course is being prepared and is not on sale yet. Message us on WhatsApp to be told when it launches, or join the live batch now.",
+    notifyCta: "Notify me on WhatsApp",
+    notifyText: (name: string) => `Hi, please tell me when the ${name} recorded course is available.`,
+    liveCta: "See the live course",
+  },
   backLabel: "← All courses",
   eyebrow: { live: "Live mentored course · Online", recorded: "Recorded course · Self-paced" },
   durationLabel: "Duration",

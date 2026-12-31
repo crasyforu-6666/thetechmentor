@@ -1,7 +1,7 @@
 "use client";
 
 import { flushSync } from "react-dom";
-import { brand, catalog, type Course } from "@/content/site";
+import { brand, catalog, comingSoonLabel, type Course } from "@/content/site";
 import { useHomeState } from "@/components/shared/HomeState";
 import { AdvisorLink } from "@/components/shared/Links";
 
@@ -21,7 +21,7 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
       <div className="course-thumb">
         <a href={c.pageHref} aria-label={c.name}><img src={c.image} alt={c.name} loading="lazy" width={1200} height={630} /></a>
         <span className={`tag ${c.format === "live" ? "tag-live" : "tag-self"}`}>{c.formatTag}</span>
-        {c.badge && <span className="tag tag-hot">{c.badge}</span>}
+        {c.comingSoon ? <span className="tag tag-soon">{comingSoonLabel}</span> : c.badge && <span className="tag tag-hot">{c.badge}</span>}
       </div>
       <div className="course-body">
         <p className="provider">
@@ -39,13 +39,17 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
         </ul>
         <p className="feat">{c.feat}</p>
         <div className="price">
-          <strong>{c.price}</strong>
-          <span className="emi">{c.priceNote}</span>
+          {c.comingSoon ? <strong className="soon">{comingSoonLabel}</strong> : <><strong>{c.price}</strong>
+          <span className="emi">{c.priceNote}</span></>}
         </div>
         <div className="actions">
-          <a className="btn btn-primary" href={c.enrollHref}>
-            {catalog.enrollLabel}
-          </a>
+          {c.comingSoon ? (
+            <span className="btn btn-primary is-disabled" aria-disabled="true">{comingSoonLabel}</span>
+          ) : (
+            <a className="btn btn-primary" href={c.enrollHref}>
+              {catalog.enrollLabel}
+            </a>
+          )}
           <AdvisorLink href={catalog.advisorHref} className="btn btn-ghost" course={c.short} format={c.formatLabel}>
             {catalog.advisorLabel}
           </AdvisorLink>

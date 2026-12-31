@@ -210,3 +210,4 @@ h2 { letter-spacing: -0.035em; }
 @media (prefers-reduced-motion: reduce) {
   .announce .marquee-track { animation: offers-scroll 90s linear infinite !important; }
 }
+.tag-soon { background: rgba(148, 163, 184, .22); color: #e2e8f0; }

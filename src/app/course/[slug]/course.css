@@ -17,3 +17,6 @@
 .cp-addons b { color: #fff; white-space: nowrap; }
 .cp-total { display: grid; gap: .2rem; margin-top: .2rem; font-size: .82rem; color: var(--muted); }
 .cp-total strong { font: 800 1.1rem var(--head); color: #6ee7b7; }
+.cp-soon { border: 1px dashed rgba(148, 163, 184, .6); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 1rem 0; }
+.cp-soon strong { display: block; font-size: 1.25rem; margin-bottom: .35rem; }
+.cp-soon p { margin: 0 0 .9rem; opacity: .85; }

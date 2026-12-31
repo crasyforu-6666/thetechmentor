@@ -34,10 +34,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!d) return {};
   const { course } = d;
   const live = course.format === "live";
-  const title = `${course.short} ${live ? "Live Online Course" : "Recorded Course"} — ${course.price} | theTechMentor`;
+  const title = `${course.short} ${live ? "Live Online Course" : "Recorded Course"} — ${course.comingSoon ? "Coming soon" : course.price} | theTechMentor`;
   const description = live
     ? `${course.name} live online course: standard classes, project classes, integrated AI classes and 3 months S/4HANA server. ${course.price}. Buy online.`
-    : `${course.name} recorded course: ${d.hours} of SAP standard classes, self-paced. ${course.price}. Buy online.`;
+    : course.comingSoon
+      ? `${course.name} recorded course: ${d.hours} of SAP standard classes, self-paced. Coming soon.`
+      : `${course.name} recorded course: ${d.hours} of SAP standard classes, self-paced. ${course.price}. Buy online.`;
   const url = `${meta.siteUrl}${course.pageHref}`;
   const image = `${meta.siteUrl}${course.image}`;
   return {
@@ -63,7 +65,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
     description: course.skills,
     url,
     provider: { "@type": "Organization", name: brand.name, sameAs: meta.siteUrl },
-    offers: { "@type": "Offer", price: String(course.amount), priceCurrency: "INR", availability: "https://schema.org/InStock", category: "Paid", url },
+    offers: { "@type": "Offer", price: String(course.amount), priceCurrency: "INR", availability: course.comingSoon ? "https://schema.org/PreOrder" : "https://schema.org/InStock", category: "Paid", url },
     hasCourseInstance: { "@type": "CourseInstance", courseMode: live ? "Online" : "Online", courseWorkload: live ? "PT60H" : undefined },
   };
 
@@ -88,9 +90,20 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               <div><dt>{t.durationLabel}</dt><dd>{live ? t.live.duration : hours}</dd></div>
               <div><dt>{t.timingLabel}</dt><dd>{live ? (batch?.time || t.live.timingFallback) : t.recorded.timing}</dd></div>
               <div><dt>{t.modeLabel}</dt><dd>{live ? t.live.mode : t.recorded.mode}</dd></div>
-              <div><dt>{t.feeLabel}</dt><dd>{course.price} {live && <small>{course.priceNote}</small>}</dd></div>
+              <div><dt>{t.feeLabel}</dt><dd>{course.comingSoon ? t.comingSoon.title : <>{course.price} {live && <small>{course.priceNote}</small>}</>}</dd></div>
             </dl>
-            <Checkout slug={course.slug} course={course.name} short={course.short} format={course.format} amount={course.amount} price={course.price} />
+            {course.comingSoon ? (
+              <div className="cp-soon" id="buy">
+                <strong>{t.comingSoon.title}</strong>
+                <p>{t.comingSoon.note}</p>
+                <div className="bp-ctas">
+                  <a className="btn btn-primary" href={whatsappLink(t.comingSoon.notifyText(course.name))} target="_blank" rel="noopener noreferrer">{t.comingSoon.notifyCta}</a>
+                  <a className="btn btn-ghost" href={course.pageHref.replace(/-recorded$/, "-live")}>{t.comingSoon.liveCta}</a>
+                </div>
+              </div>
+            ) : (
+              <Checkout slug={course.slug} course={course.name} short={course.short} format={course.format} amount={course.amount} price={course.price} />
+            )}
             <div className="bp-ctas">
               <Share url={url} name={course.name} />
               <a className="btn btn-ghost" href={whatsappLink(t.askText(course.name))} target="_blank" rel="noopener noreferrer">{t.askCta}</a>
@@ -142,7 +155,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
       </footer>
 
       <div className="bp-sticky">
-        <a className="btn btn-primary" href="#buy">{t.buyButton(course.price)}</a>
+        <a className="btn btn-primary" href="#buy">{course.comingSoon ? t.comingSoon.title : t.buyButton(course.price)}</a>
       </div>
     </div>
   );

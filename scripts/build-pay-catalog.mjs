@@ -20,8 +20,10 @@ const addonsSrc = /addons:\s*\[([\s\S]*?)\]\s*,\s*\n/.exec(site);
 if (!addonsSrc) throw new Error("build-pay-catalog: addons not found");
 const addons = toJson(`[${addonsSrc[1]}]`).map(({ id, group, short, price, ask }) => ({ id, group, short, price, ask }));
 
+const recordedAvailable = toJson(/export const recordedAvailable = (\[[^\]]*\])/.exec(site)[1]);
 const courses = {};
 for (const m of modules) for (const [format, label] of Object.entries(formatLabels)) {
+  if (format === "recorded" && !recordedAvailable.includes(m.key)) continue; // "Coming soon": not for sale
   const amount = prices[label]?.[m.short];
   if (amount) courses[`sap-${m.key}-${format}`] = { name: m.name, short: m.short, format, label, amount };
 }

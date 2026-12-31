@@ -436,3 +436,6 @@ button.link { background: none; border: 0; color: var(--blue); font: inherit; cu
 }
 .course h3 a { color: inherit; text-decoration: none; }
 .course h3 a:hover { text-decoration: underline; }
+.tag-soon { background: #e2e8f0; color: #334155; }
+.course .price .soon { font-size: 1.05rem; opacity: .8; }
+.course .btn.is-disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }

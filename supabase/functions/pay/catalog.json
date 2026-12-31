@@ -14,26 +14,12 @@
    "label": "Live Mentored Session",
    "amount": 29999
   },
-  "sap-sd-recorded": {
-   "name": "SAP SD (Sales & Distribution)",
-   "short": "SAP SD",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 4999
-  },
   "sap-sd-live": {
    "name": "SAP SD (Sales & Distribution)",
    "short": "SAP SD",
    "format": "live",
    "label": "Live Mentored Session",
    "amount": 34999
-  },
-  "sap-fico-recorded": {
-   "name": "SAP FICO (Finance & Controlling)",
-   "short": "SAP FICO",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 4999
   },
   "sap-fico-live": {
    "name": "SAP FICO (Finance & Controlling)",
@@ -42,26 +28,12 @@
    "label": "Live Mentored Session",
    "amount": 34999
   },
-  "sap-abap-recorded": {
-   "name": "SAP ABAP (Advanced Business Application Programming)",
-   "short": "SAP ABAP",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 4999
-  },
   "sap-abap-live": {
    "name": "SAP ABAP (Advanced Business Application Programming)",
    "short": "SAP ABAP",
    "format": "live",
    "label": "Live Mentored Session",
    "amount": 29999
-  },
-  "sap-basis-recorded": {
-   "name": "SAP BASIS (System Administration)",
-   "short": "SAP BASIS",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 4999
   },
   "sap-basis-live": {
    "name": "SAP BASIS (System Administration)",
@@ -84,26 +56,12 @@
    "label": "Live Mentored Session",
    "amount": 34999
   },
-  "sap-tm-recorded": {
-   "name": "SAP TM (Transportation Management)",
-   "short": "SAP TM",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 6999
-  },
   "sap-tm-live": {
    "name": "SAP TM (Transportation Management)",
    "short": "SAP TM",
    "format": "live",
    "label": "Live Mentored Session",
    "amount": 34999
-  },
-  "sap-logistics-recorded": {
-   "name": "SAP Logistics (End-to-End Supply Chain)",
-   "short": "SAP Logistics",
-   "format": "recorded",
-   "label": "Recorded Session",
-   "amount": 6999
   },
   "sap-logistics-live": {
    "name": "SAP Logistics (End-to-End Supply Chain)",

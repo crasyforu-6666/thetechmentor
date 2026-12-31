@@ -74,6 +74,9 @@ Deno.test("bad requests are refused", async () => {
   assertEquals((await call("/order", { kind: "digital", product: "resume-mm-pack", ...buyer })).status, 422); // free item
   assertEquals((await call("/order", { kind: "course", slug: "sap-mm-recorded", addons: ["server1", "server3"], ...buyer })).status, 422);
   assertEquals((await call("/order", { kind: "course", slug: "sap-mm-recorded", ...buyer, email: "x" })).status, 422);
+  // recorded courses other than MM and EWM are "Coming soon": not for sale
+  assert((await call("/order", { kind: "course", slug: "sap-fico-recorded", ...buyer })).status >= 400);
+  assertEquals((await call("/order", { kind: "course", slug: "sap-fico-live", ...buyer })).status, 200);
 });
 
 Deno.test("order -> unpaid verify -> paid verify records one sale -> webhook is idempotent", async () => {
