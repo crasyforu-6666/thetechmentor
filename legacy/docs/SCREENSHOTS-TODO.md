@@ -688,3 +688,10 @@ Folder: `images/blog/transportation-planning-manual-planning-cockpit-sap-tm/`
 - [ ] 03: Freight order created from three freight units, showing the stop sequence Pune, Panvel, Bhiwandi
 - [ ] 04: Cockpit Gantt chart and capacity view highlighting weight and volume utilisation or an overload warning
 - [ ] 05: SE16N on /SCMTMS/D_TORROT showing TOR_ID and TOR_CAT for a freight unit and a freight order
+
+## Mastering Stock Transport Between Plants with EWM and TM in SAP S/4HANA
+Folder: `images/blog/stock-transport-between-plants-ewm-tm/`
+- [ ] 01: ME21N - Stock Transport Order creation screen with supplying plant and vendor/customer assignment
+- [ ] 02: /SCWM/PRDO - Outbound delivery inspection and delivery document mapping in EWM
+- [ ] 03: /SCMTMS/TOR - Transportation cockpit showing freight order and planning profile
+- [ ] 04: VL32N - Inbound delivery confirmation and goods receipt posting against the STO

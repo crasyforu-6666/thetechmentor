@@ -1274,5 +1274,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-30",
     excerpt: "How to plan freight manually in SAP TM: cockpit layout, selection and planning profiles, a worked truck-loading example and troubleshooting.",
     imageUrl: "https://youronementor.com/blog/covers/transportation-planning-manual-planning-cockpit-sap-tm.svg"
+  },
+  {
+    id: "post_1798715388683",
+    title: "Mastering Stock Transport Between Plants with EWM and TM in SAP S/4HANA",
+    slug: "stock-transport-between-plants-ewm-tm",
+    category: "Tutorial",
+    badge: "EWM & TM TUTORIAL",
+    readTime: "7 min read",
+    date: "Dec 31, 2026",
+    isoDate: "2026-12-31",
+    excerpt: "Master the complex integration of Stock Transport Orders, Extended Warehouse Management, and Transportation Management in SAP S/4HANA.",
+    imageUrl: "https://youronementor.com/blog/covers/stock-transport-between-plants-ewm-tm.svg"
   }
 ];

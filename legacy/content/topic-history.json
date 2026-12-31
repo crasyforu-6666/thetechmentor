@@ -565,5 +565,12 @@
   "slug": "transportation-planning-manual-planning-cockpit-sap-tm",
   "title": "Transportation Planning in SAP TM: Manual Planning and the Transportation Cockpit",
   "date": "2026-12-30"
+ },
+ {
+  "topic": "Stock transport between plants with EWM and TM",
+  "module": "LOG",
+  "slug": "stock-transport-between-plants-ewm-tm",
+  "title": "Mastering Stock Transport Between Plants with EWM and TM in SAP S/4HANA",
+  "date": "2026-12-31"
  }
 ]
