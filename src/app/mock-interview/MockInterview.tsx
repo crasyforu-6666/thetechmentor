@@ -45,11 +45,6 @@ const SID_KEY = "ttm_interview_session";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN");
 const store = (v: string | null) => { try { if (v) localStorage.setItem(SID_KEY, v); else localStorage.removeItem(SID_KEY); } catch { /* private mode */ } };
 const stored = () => { try { return localStorage.getItem(SID_KEY); } catch { return null; } };
-const fallbackPlans: PaidPlan[] = t.plans.flatMap((p) => (["yearly", "monthly"] as const).map((b) => ({
-  key: `${p.tier}_${b}`, name: `${p.name} · ${b === "yearly" ? "Yearly" : "Monthly"}`, tier: p.tier, billing: b,
-  price_per_month_inr: p[b], billed_inr: b === "yearly" ? p.yearly * 12 : p.monthly, billed_every: b === "yearly" ? "year" : "month",
-  save_percent: b === "yearly" ? Math.round(100 * (1 - p.yearly / p.monthly)) : 0, interviews_per_month: p.interviews, available: false,
-})));
 
 async function token(): Promise<string | null> {
   const { data } = await sb().auth.getSession();
@@ -94,8 +89,6 @@ function askPhone(): string | null {
 }
 const waPass = (p: PassOffer, email?: string) =>
   `${contact.whatsappUrl}?text=${encodeURIComponent(`Hi Anshuman, I${email ? ` (${email})` : ""} want the AI Mock Interview ${p.name} (${inr(p.price_inr)}, ${p.interviews} interviews in ${p.valid_for}).`)}`;
-const waPlan = (p: PaidPlan, email?: string) =>
-  `${contact.whatsappUrl}?text=${encodeURIComponent(`Hi Anshuman, I${email ? ` (${email})` : ""} want the AI Mock Interview ${p.name} plan (${inr(p.price_per_month_inr)}/month${p.billing === "yearly" ? `, ${inr(p.billed_inr)} billed yearly` : ""}).`)}`;
 
 /* ---------- voice (Chrome / Android) ---------- */
 type Recog = { lang: string; continuous: boolean; interimResults: boolean; start(): void; stop(): void;
@@ -113,9 +106,6 @@ function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: 
   const all: PassOffer[] = offer?.passes?.length ? offer.passes : t.passes;
   const featured = all.filter((p) => p.featured);
   const passes = all.filter((p) => !p.featured);
-  const [cycle, setCycle] = useState<"yearly" | "monthly">("yearly");
-  const plans = (offer?.plans?.length ? offer.plans : fallbackPlans).filter((p) => p.billing === cycle);
-  const maxSave = Math.max(0, ...(offer?.plans?.length ? offer.plans : fallbackPlans).map((p) => p.save_percent));
   return (
     <div>
       {featured.map((p) => {
@@ -137,39 +127,7 @@ function Plans({ offer, email, onBuy, busyKey }: { offer: Offer | null; email?: 
           </div>
         );
       })}
-      {featured.length > 0 && <h3 className="mi-pass-head">Or practise regularly</h3>}
-      <div className="mi-cycle" role="group" aria-label="Billing">
-        <button type="button" aria-pressed={cycle === "yearly"} className={cycle === "yearly" ? "on" : ""} onClick={() => setCycle("yearly")}>
-          Yearly{maxSave ? ` · save up to ${maxSave}%` : ""}
-        </button>
-        <button type="button" aria-pressed={cycle === "monthly"} className={cycle === "monthly" ? "on" : ""} onClick={() => setCycle("monthly")}>Monthly</button>
-      </div>
-      <div className="mi-plans">
-        {plans.map((p) => {
-          const pay = Boolean(onBuy && offer?.payments_enabled && p.available);
-          return (
-            <div key={p.key} className={"mi-plan" + (p.tier === "pro" ? " best" : "")}>
-              {p.tier === "pro" && <span className="mi-tag">Most popular</span>}
-              <h3>{p.tier === "pro" ? "Pro" : "Unlimited"}</h3>
-              <div className="mi-price">{inr(p.price_per_month_inr)}<small> / month</small></div>
-              <div className="mi-bill">{p.billing === "yearly" ? `${inr(p.billed_inr)} billed yearly · save ${p.save_percent}%` : "Billed monthly · cancel anytime"}</div>
-              <ul>
-                <li>{p.interviews_per_month} full interviews a month</li>
-                <li>All 8 SAP modules, level-up questions</li>
-                <li>Full scorecard and course plan every time</li>
-              </ul>
-              {pay ? (
-                <button type="button" className="mi-btn" disabled={busyKey === p.key} onClick={() => onBuy?.(p)}>
-                  {busyKey === p.key ? "Opening…" : `Choose ${p.tier === "pro" ? "Pro" : "Unlimited"}`}
-                </button>
-              ) : (
-                <a className="mi-btn" href={waPlan(p, email)} target="_blank" rel="noopener noreferrer">Choose {p.tier === "pro" ? "Pro" : "Unlimited"}</a>
-              )}
-            </div>
-          );
-        })}
-      </div>
-      <h3 className="mi-pass-head">Interview soon? Take a one-time pass</h3>
+      {passes.length > 0 && <h3 className="mi-pass-head">{featured.length ? "Or take a one-time pass" : "Interview soon? Take a one-time pass"}</h3>}
       <div className="mi-plans">
         {passes.map((p) => {
           const pay = Boolean(onBuy && offer?.passes_enabled && p.available);
