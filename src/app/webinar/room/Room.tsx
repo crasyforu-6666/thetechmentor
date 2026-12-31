@@ -45,6 +45,22 @@ export default function Room() {
   const offerText = course ? `${course.feat}. ${course.comingSoon ? "" : course.price}`.trim() : w.offer.text;
   const offerHref = course ? course.pageHref + "#buy" : w.offer.href;
 
+  // Bunny Stream sends HLS: Safari plays it natively, other browsers through hls.js (loaded only when needed).
+  useEffect(() => {
+    const v = video.current;
+    if (!v || !joined || w.video.type !== "hls") return;
+    if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = w.video.src; return; }
+    let hls: { destroy: () => void } | null = null;
+    import("hls.js").then(({ default: Hls }) => {
+      if (!Hls.isSupported()) { v.src = w.video.src; return; }
+      const h = new Hls({ startPosition: phase === "live" ? offset : 0 });
+      h.loadSource(w.video.src);
+      h.attachMedia(v);
+      hls = h;
+    });
+    return () => hls?.destroy();
+  }, [joined]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Keep the live recording on the session clock (after a pause, a stall or a tab switch).
   useEffect(() => {
     const v = video.current;
@@ -103,7 +119,7 @@ export default function Room() {
               ) : w.video.type === "youtube" ? (
                 <iframe title={w.title} src={ytSrc(phase === "live" ? offset : 0, phase === "live")} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
               ) : (
-                <video ref={video} src={w.video.src} playsInline autoPlay controls={phase === "replay"}
+                <video ref={video} src={w.video.type === "mp4" ? w.video.src : undefined} playsInline autoPlay controls={phase === "replay"}
                   onLoadedMetadata={(e) => { if (phase === "live") e.currentTarget.currentTime = offset; }}
                   onEnded={() => setNow(Date.now())} />
               )}

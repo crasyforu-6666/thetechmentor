@@ -1077,8 +1077,9 @@ export const webinar = {
   /** How many days ahead people can pick a slot. */
   daysAhead: 3,
   durationMin: 60,
-  /** The recording. type "mp4": a direct video URL (Bunny Stream, Cloudflare R2 …). type "youtube": an unlisted video id. Empty = not set yet. */
-  video: { type: "mp4" as "mp4" | "youtube", src: "" },
+  /** The recording. type "hls": Bunny Stream "HLS Playlist URL" (…b-cdn.net/<video id>/playlist.m3u8).
+   *  type "mp4": a direct video URL. type "youtube": an unlisted video id. Empty src = not set yet (demo buttons stay hidden). */
+  video: { type: "hls" as "hls" | "mp4" | "youtube", src: "" },
   /** Replay stays open this many hours after the session ends. */
   replayHours: 24,
   /** "Free demo class" buttons on course cards and pages appear only once the video is set. */
