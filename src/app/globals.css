@@ -5,3 +5,11 @@
 @import "./motion.css";
 @import "./mentor.css";
 @import "./theme-2026.css";
+
+/* "Install app" bar (PWA) */
+.install-app { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: .6rem;
+  background: #0f172a; color: #f8fafc; border: 1px solid rgba(148, 163, 184, .35); border-radius: 14px; padding: .5rem .6rem .5rem .6rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font-size: .95rem; max-width: calc(100vw - 24px); }
+.install-app img { border-radius: 9px; }
+.install-app .install-go { background: #2563eb; color: #fff; border: 0; border-radius: 9px; padding: .45rem .9rem; font-weight: 600; cursor: pointer; }
+.install-app .install-x { background: transparent; color: #cbd5e1; border: 0; font-size: 1.3rem; line-height: 1; padding: 0 .3rem; cursor: pointer; }

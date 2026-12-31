@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { jsonLd, links, meta, trackingConfig } from "@/content/site";
+import InstallApp from "@/components/shared/InstallApp";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,6 +9,8 @@ export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
   alternates: { canonical: meta.canonical },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "theTechMentor", statusBarStyle: "default" },
   icons: { icon: [{ url: meta.icon, type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "any" }], apple: "/apple-touch-icon.png" },
   openGraph: {
     type: meta.og.type,
@@ -48,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <InstallApp />
         <Script src="/tracking.js" strategy="afterInteractive" />
       </body>
     </html>

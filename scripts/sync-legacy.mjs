@@ -12,6 +12,8 @@ const ENTRIES = [
   "terms.html",
   "refund.html",
   "thank-you.html",
+  "offline.html",
+  "sw.js",
   "robots.txt",
   "ads.txt",
   "sitemap.xml",
