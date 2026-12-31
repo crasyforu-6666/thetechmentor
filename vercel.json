@@ -102,6 +102,14 @@
     {
       "source": "/server",
       "destination": "/server.html"
+    },
+    {
+      "source": "/webinar",
+      "destination": "/webinar.html"
+    },
+    {
+      "source": "/webinar/room",
+      "destination": "/webinar/room.html"
     }
   ],
   "headers": [
