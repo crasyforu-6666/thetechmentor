@@ -1060,3 +1060,69 @@ export const leadForm = {
   serverNote: "We'll message you the payment details and your login the same day.",
   serverThanks: "Thanks! WhatsApp is opening — send the message and we'll reply with payment details.",
 };
+
+/* ---------- Auto webinar: /webinar (registration) and /webinar/room (plays the recording at set times) ---------- */
+export const webinar = {
+  title: "Free SAP Career Masterclass",
+  eyebrow: "Free online webinar · 60 minutes",
+  lead: "How to start or switch to an SAP career in 2026: which module to pick, what companies ask in interviews, and a clear 90-day plan.",
+  points: [
+    "Which SAP module fits your background (MM, SD, FICO, EWM, ABAP)",
+    "What a real S/4HANA project looks like, shown on a live system",
+    "The interview questions freshers and switchers get asked most",
+    "A step-by-step 90-day plan to your first SAP role",
+  ],
+  /** Start times, India time (24h), every day. */
+  timesIST: ["20:00"],
+  /** How many days ahead people can pick a slot. */
+  daysAhead: 3,
+  durationMin: 60,
+  /** The recording. type "mp4": a direct video URL (Bunny Stream, Cloudflare R2 …). type "youtube": an unlisted video id. Empty = not set yet. */
+  video: { type: "mp4" as "mp4" | "youtube", src: "" },
+  /** Replay stays open this many hours after the session ends. */
+  replayHours: 24,
+  /** Offer card shown from this minute of the recording (and on the replay). */
+  offer: {
+    atMinute: 40,
+    title: "Join the SAP MM live batch",
+    text: "Live weekday & weekend classes, project classes, AI classes and 3 months of S/4HANA server access.",
+    cta: "See the course & enroll",
+    href: "/course/sap-mm-live",
+    secondCta: "Talk to a career advisor",
+    secondText: "Hi, I attended the SAP webinar and want to talk to a career advisor.",
+  },
+  form: {
+    title: "Reserve your free seat",
+    name: "Your name",
+    phone: "WhatsApp number",
+    email: "Email (optional)",
+    slot: "Pick a time",
+    button: "Reserve my seat",
+    note: "Free. We'll use your number only for webinar updates.",
+  },
+  done: {
+    title: (name: string) => `You're registered${name ? `, ${name}` : ""}!`,
+    when: "Your webinar starts",
+    calendar: "Add to Google Calendar",
+    ics: "Add to calendar (other apps)",
+    join: "Open the webinar room",
+    tip: "Save this page or the calendar invite: the room link is inside it. Join 5 minutes early.",
+  },
+  room: {
+    startsIn: "The webinar starts in",
+    early: "You're early. This page will start the webinar automatically.",
+    join: "Join the webinar",
+    joinNote: "Tap to start with sound.",
+    playing: "Playing now",
+    replay: "Replay",
+    replayNote: "You're watching the replay. It's available for a limited time.",
+    ended: "This session has ended and the replay has expired.",
+    nextCta: "Register for the next session",
+    noVideo: "The webinar video will be added soon.",
+    askTitle: "Have a question?",
+    askPlaceholder: "Type your question for Anshuman",
+    askButton: "Send question",
+    askThanks: "Thanks! Your question has been sent. We'll reply on WhatsApp.",
+    badLink: "This webinar link is not valid. Please register again.",
+  },
+};
