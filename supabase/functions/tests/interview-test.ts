@@ -361,6 +361,7 @@ Deno.test({
         const w = await newUser();
         const o2 = await getJson("POST", "/billing/pass", w.tok, { pass: "week_pass", phone: "9876543210" });
         const oid2 = o2.body.order_id;
+        assertEquals((cfk.orders[oid2] as Record<string, unknown>).order_amount, 1099);
         cfk.orders[oid2].order_status = "PAID";
         const event = JSON.stringify({ type: "PAYMENT_SUCCESS_WEBHOOK", data: { order: { order_id: oid2 }, payment: { payment_status: "SUCCESS" } } });
         const ok = await call("POST", "/billing/webhook", undefined, event, await cfk.sign(event));
@@ -368,7 +369,7 @@ Deno.test({
         await ok.body?.cancel();
         const wp = await getJson("GET", "/me/plan", w.tok);
         assertEquals(wp.body.plan_name, "Week Pass");
-        assertEquals(wp.body.interviews_per_month, 5);
+        assertEquals(wp.body.interviews_per_month, 3);
         assert(wp.body.upgrade.plans.some((p: { key: string }) => p.key === "pro_monthly"));
         assertEquals((await getJson("POST", "/billing/subscribe", w.tok, { plan: "pro_monthly", phone: "9876543210" })).status, 200);
       } finally {

@@ -1019,7 +1019,7 @@ export const mockInterview = {
   /** One-time passes, shown under the plans. Must match the backend's DAY_PASS_* / WEEK_PASS_* settings. */
   passes: [
     { key: "day_pass", name: "Day Pass", price_inr: 149, interviews: 3, valid_for: "24 hours" },
-    { key: "week_pass", name: "Week Pass", price_inr: 299, interviews: 5, valid_for: "7 days" },
+    { key: "week_pass", name: "Week Pass", price_inr: 1099, interviews: 3, valid_for: "7 days" },
     { key: "pro_interview", name: "Full Mock Interview", price_inr: 599, interviews: 1, valid_for: "30 days", featured: true, questions: 15 },
   ],
   disclaimer: "AI-generated questions and feedback, for practice only.",

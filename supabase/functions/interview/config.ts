@@ -84,8 +84,8 @@ export const settings = {
   dayPassInr: num("DAY_PASS_INR", 149),
   dayPassInterviews: num("DAY_PASS_INTERVIEWS", 3),
   dayPassHours: num("DAY_PASS_HOURS", 24),
-  weekPassInr: num("WEEK_PASS_INR", 299),
-  weekPassInterviews: num("WEEK_PASS_INTERVIEWS", 5),
+  weekPassInr: num("WEEK_PASS_INR", 1099),
+  weekPassInterviews: num("WEEK_PASS_INTERVIEWS", 3),
   weekPassHours: num("WEEK_PASS_HOURS", 168),
   yearlyTotalCount: num("YEARLY_TOTAL_COUNT", 5),
   // Full Mock Interview: one long (about 30 minute) interview that climbs to senior level, with a detailed report.
