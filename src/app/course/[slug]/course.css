@@ -20,3 +20,5 @@
 .cp-soon { border: 1px dashed rgba(148, 163, 184, .6); border-radius: 14px; padding: 1.1rem 1.2rem; margin: 1rem 0; }
 .cp-soon strong { display: block; font-size: 1.25rem; margin-bottom: .35rem; }
 .cp-soon p { margin: 0 0 .9rem; opacity: .85; }
+
+.cp-demo { display: flex; justify-content: center; margin: 0 0 .8rem; border-color: rgba(52, 211, 153, .55); }

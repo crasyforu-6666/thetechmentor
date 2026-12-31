@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { batches, batchPages, brand, catalog, contact, coursePages as t, mentor, meta, whatsappLink } from "@/content/site";
+import { batches, batchPages, brand, catalog, contact, coursePages as t, demoHref, demoReady, mentor, meta, webinar, whatsappLink } from "@/content/site";
 import Checkout from "./Checkout";
 import Share from "./Share";
 import "../../batch/[slug]/batch.css";
@@ -92,6 +92,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
               <div><dt>{t.modeLabel}</dt><dd>{live ? t.live.mode : t.recorded.mode}</dd></div>
               <div><dt>{t.feeLabel}</dt><dd>{course.comingSoon ? t.comingSoon.title : <>{course.price} {live && <small>{course.priceNote}</small>}</>}</dd></div>
             </dl>
+            {demoReady() && <a className="btn btn-ghost cp-demo" href={demoHref(course)}>{webinar.demoLabel}</a>}
             {course.comingSoon ? (
               <div className="cp-soon" id="buy">
                 <strong>{t.comingSoon.title}</strong>

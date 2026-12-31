@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { webinar as w } from "@/content/site";
+import { courseBySlug, webinar as w } from "@/content/site";
 import { fmtSlot, googleCalendarUrl, icsFile, roomUrl, upcomingSlots } from "./slots";
 
 type W = Window & { ttmSend?: (p: Record<string, string>) => Promise<boolean> | void; ttmTrack?: (e: string, p: Record<string, string>) => void };
@@ -14,16 +14,21 @@ export default function Register() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [hp, setHp] = useState("");
-  const [done, setDone] = useState<{ start: number; name: string; phone?: string } | null>(null);
+  const [done, setDone] = useState<{ start: number; name: string; phone?: string; course?: string } | null>(null);
   const [started] = useState(() => Date.now());
+  const [course, setCourse] = useState("");
+  const picked = courseBySlug(course);
 
   useEffect(() => {
+    const c = new URLSearchParams(location.search).get("course") || "";
+    if (courseBySlug(c)) setCourse(c);
     const s = upcomingSlots();
     setSlots(s);
     setSlot(s[0] ?? 0);
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (saved?.start && saved.start + (w.durationMin * 60 + w.replayHours * 3600) * 1000 > Date.now()) setDone(saved);
+      const sameCourse = (saved?.course || "") === (courseBySlug(c) ? c : "");
+      if (sameCourse && saved?.start && saved.start + (w.durationMin * 60 + w.replayHours * 3600) * 1000 > Date.now()) setDone(saved);
     } catch { /* ignore */ }
   }, []);
 
@@ -33,16 +38,16 @@ export default function Register() {
     const win = window as W;
     if (!hp && Date.now() - started > 1500) {
       const when = fmtSlot(slot);
-      try { win.ttmSend?.({ type: "webinar", name: name.trim(), phone: phone.trim(), email: email.trim(), program: `Webinar: ${w.title} — ${when}`, slot: new Date(slot).toISOString(), status: "Webinar registration" }); } catch {}
+      try { win.ttmSend?.({ type: "webinar", name: name.trim(), phone: phone.trim(), email: email.trim(), program: `${picked ? `Demo class (${picked.name} ${picked.formatLabel})` : `Webinar: ${w.title}`} — ${when}`, slot: new Date(slot).toISOString(), status: "Webinar registration" }); } catch {}
       try { win.ttmTrack?.("lead", { content_name: `Webinar ${when}`, lead_status: "webinar_registration" }); } catch {}
     }
-    const d = { start: slot, name: first, phone: phone.trim() };
+    const d = { start: slot, name: first, phone: phone.trim(), course };
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* ignore */ }
     setDone(d);
   };
 
   if (done) {
-    const room = roomUrl(location.origin, done.start, done.name);
+    const room = roomUrl(location.origin, done.start, done.name, done.course);
     const ics = "data:text/calendar;charset=utf-8," + encodeURIComponent(icsFile(done.start, room));
     return (
       <div className="bp-form wb-done">
@@ -62,6 +67,7 @@ export default function Register() {
   return (
     <form className="bp-form wb-form" onSubmit={submit}>
       <p className="bp-form-title">{w.form.title}</p>
+      {picked && <p className="wb-for">{w.demoFor(`${picked.name} (${picked.formatLabel})`)}</p>}
       <label><span>{w.form.name}</span><input required maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
       <label><span>{w.form.phone}</span><input required type="tel" inputMode="tel" autoComplete="tel" pattern="[0-9+ \-]{10,20}" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
       <label><span>{w.form.email}</span><input type="email" maxLength={100} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>

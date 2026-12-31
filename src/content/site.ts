@@ -1081,6 +1081,10 @@ export const webinar = {
   video: { type: "mp4" as "mp4" | "youtube", src: "" },
   /** Replay stays open this many hours after the session ends. */
   replayHours: 24,
+  /** "Free demo class" buttons on course cards and pages appear only once the video is set. */
+  demoLabel: "▶ Free demo class",
+  demoFor: (course: string) => `Free demo class for ${course}`,
+  demoOfferTitle: (course: string) => `Enroll in ${course}`,
   /** Offer card shown from this minute of the recording (and on the replay). */
   offer: {
     atMinute: 40,
@@ -1126,3 +1130,10 @@ export const webinar = {
     badLink: "This webinar link is not valid. Please register again.",
   },
 };
+
+/** Every course (recorded + live), and lookup by page slug (e.g. sap-sd-live). */
+export const allCourses = () => catalog.sections.flatMap((sec) => sec.courses);
+export const courseBySlug = (slug: string | null | undefined) => (slug ? allCourses().find((c) => c.slug === slug) || null : null);
+export const demoReady = () => Boolean(webinar.video.src);
+/** Link from a course to the webinar (demo class). Coming-soon recorded courses demo the live course instead. */
+export const demoHref = (c: { slug: string; comingSoon: boolean }) => `/webinar?course=${c.comingSoon ? c.slug.replace(/-recorded$/, "-live") : c.slug}`;

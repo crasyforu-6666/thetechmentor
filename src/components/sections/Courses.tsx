@@ -1,7 +1,7 @@
 "use client";
 
 import { flushSync } from "react-dom";
-import { brand, catalog, comingSoonLabel, type Course } from "@/content/site";
+import { brand, catalog, comingSoonLabel, type Course, demoHref, demoReady, webinar } from "@/content/site";
 import { useHomeState } from "@/components/shared/HomeState";
 import { AdvisorLink } from "@/components/shared/Links";
 
@@ -53,6 +53,7 @@ function CourseCard({ c, hidden }: { c: Course; hidden: boolean }) {
           <AdvisorLink href={catalog.advisorHref} className="btn btn-ghost" course={c.short} format={c.formatLabel}>
             {catalog.advisorLabel}
           </AdvisorLink>
+          {demoReady() && <a className="btn btn-ghost demo" href={demoHref(c)}>{webinar.demoLabel}</a>}
         </div>
       </div>
     </article>

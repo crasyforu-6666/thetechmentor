@@ -22,8 +22,8 @@ export const fmtSlot = (ms: number) =>
 
 const gcalDate = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
-export function roomUrl(origin: string, start: number, name: string) {
-  return `${origin}/webinar/room?s=${start}${name ? `&n=${encodeURIComponent(name)}` : ""}`;
+export function roomUrl(origin: string, start: number, name: string, course?: string) {
+  return `${origin}/webinar/room?s=${start}${name ? `&n=${encodeURIComponent(name)}` : ""}${course ? `&c=${encodeURIComponent(course)}` : ""}`;
 }
 
 export function googleCalendarUrl(start: number, room: string) {

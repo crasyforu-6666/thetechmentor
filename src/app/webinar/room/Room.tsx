@@ -3,7 +3,7 @@
 // Before the start: countdown. During: the recording from the current minute, no seeking. After: replay for a limited time.
 
 import { useEffect, useRef, useState } from "react";
-import { contact, webinar as w, whatsappLink } from "@/content/site";
+import { contact, courseBySlug, webinar as w, whatsappLink } from "@/content/site";
 
 type W = Window & { ttmSend?: (p: Record<string, string>) => Promise<boolean> | void; ttmTrack?: (e: string, p: Record<string, string>) => void };
 type Phase = "wait" | "live" | "replay" | "over" | "bad";
@@ -18,6 +18,7 @@ const clock = (s: number) => {
 export default function Room() {
   const [start, setStart] = useState<number | null>(null);
   const [name, setName] = useState("");
+  const [courseSlug, setCourseSlug] = useState("");
   const [now, setNow] = useState(() => Date.now());
   const [joined, setJoined] = useState(false);
   const [q, setQ] = useState("");
@@ -29,6 +30,7 @@ export default function Room() {
     const s = Number(p.get("s"));
     setStart(Number.isFinite(s) && s > 1.7e12 && s < 2.2e12 ? s : NaN);
     setName((p.get("n") || "").slice(0, 40));
+    setCourseSlug(p.get("c") || "");
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
@@ -38,6 +40,10 @@ export default function Room() {
     : offset < 0 ? "wait" : offset < DUR ? "live" : offset < DUR + w.replayHours * 3600 ? "replay" : "over";
   const showOffer = phase === "replay" || (phase === "live" && offset >= w.offer.atMinute * 60);
   const hasVideo = Boolean(w.video.src);
+  const course = courseBySlug(courseSlug);
+  const offerTitle = course ? w.demoOfferTitle(`${course.name} (${course.formatLabel})`) : w.offer.title;
+  const offerText = course ? `${course.feat}. ${course.comingSoon ? "" : course.price}`.trim() : w.offer.text;
+  const offerHref = course ? course.pageHref + "#buy" : w.offer.href;
 
   // Keep the live recording on the session clock (after a pause, a stall or a tab switch).
   useEffect(() => {
@@ -109,12 +115,12 @@ export default function Room() {
         {showOffer && (
           <div className="wb-offer">
             <div>
-              <b>{w.offer.title}</b>
-              <p>{w.offer.text}</p>
+              <b>{offerTitle}</b>
+              <p>{offerText}</p>
             </div>
             <div className="bp-ctas">
-              <a className="btn btn-primary" href={w.offer.href} target="_blank" rel="noopener noreferrer"
-                onClick={() => { try { (window as W).ttmTrack?.("webinar_offer_click", { content_name: w.offer.title }); } catch {} }}>{w.offer.cta}</a>
+              <a className="btn btn-primary" href={offerHref} target="_blank" rel="noopener noreferrer"
+                onClick={() => { try { (window as W).ttmTrack?.("webinar_offer_click", { content_name: offerTitle }); } catch {} }}>{w.offer.cta}</a>
               <a className="btn btn-ghost" href={whatsappLink(w.offer.secondText)} target="_blank" rel="noopener noreferrer">{w.offer.secondCta}</a>
             </div>
           </div>

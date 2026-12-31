@@ -439,3 +439,5 @@ button.link { background: none; border: 0; color: var(--blue); font: inherit; cu
 .tag-soon { background: #e2e8f0; color: #334155; }
 .course .price .soon { font-size: 1.05rem; opacity: .8; }
 .course .btn.is-disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
+
+.actions .demo { grid-column: 1 / -1; }
