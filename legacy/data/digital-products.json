@@ -446,6 +446,25 @@
     "Team AI data rule (draft)"
    ],
    "link": "https://docs.google.com/document/d/17Pd3r3Sa6Ji9nafLn3vLg1eJLO_g6iP_mnE0OO4ec40/export?format=pdf"
+  },
+  {
+   "id": "ai-sap-day-07-prompts",
+   "category": "prompts",
+   "title": "AI for SAP, Day 07 Prompts: Claude setup + pehle 10 SAP prompts (hands-on)",
+   "price": 0,
+   "summary": "Free copy-paste prompts from Day 07 of the AI for SAP Consultants series. Verify every answer in your SAP system.",
+   "format": "PDF",
+   "pages": 6,
+   "file": null,
+   "preview": [
+    "Concept (any module)",
+    "Error decode",
+    "Process map",
+    "FS draft",
+    "Test cases",
+    "Client email"
+   ],
+   "link": "https://docs.google.com/document/d/1bqX6BIADZxk2rce1Nny-Qur9asZ9FLUbA6BZqmBqudc/export?format=pdf"
   }
  ]
 }
