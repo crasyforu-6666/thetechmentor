@@ -702,3 +702,9 @@ Folder: `images/blog/third-party-procurement-process-sap-mm-sd-integration/`
 - [ ] 02: ME21N Purchase Order screen showing account assignment category 'X' and Sales Order reference
 - [ ] 03: SPRO path mapping schedule line categories to purchasing document types
 - [ ] 04: VF01 Billing document creation screen pulling data from third-party sales order
+
+## Mastering the RF Framework in SAP EWM: Menus, Logical Transactions and Personalisation
+Folder: `images/blog/rf-framework-in-ewm-menus-logical-transactions-personalisation/`
+- [ ] 01: SPRO screen showing Radio Frequency (RF) Framework configuration nodes under SCM Extended Warehouse Management.
+- [ ] 02: Transaction code /SCWM/RFUI showing the standard SAP EWM RF menu tree and login screen.
+- [ ] 03: Personalisation profile configuration screen showing layout profile assignments for handheld devices.

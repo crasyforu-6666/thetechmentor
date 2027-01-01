@@ -1298,5 +1298,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2027-01-01",
     excerpt: "Master the third-party procurement cycle linking SAP SD sales orders directly to MM purchase requisitions and vendor drop-shipment invoices.",
     imageUrl: "https://youronementor.com/blog/covers/third-party-procurement-process-sap-mm-sd-integration.svg"
+  },
+  {
+    id: "post_1798824748187",
+    title: "Mastering the RF Framework in SAP EWM: Menus, Logical Transactions and Personalisation",
+    slug: "rf-framework-in-ewm-menus-logical-transactions-personalisation",
+    category: "Tutorial",
+    badge: "SAP EWM TUTORIAL",
+    readTime: "7 min read",
+    date: "Jan 01, 2027",
+    isoDate: "2027-01-01",
+    excerpt: "Master the rf framework in SAP EWM. Learn how to configure menus, logical transactions, presentation profiles, and user layouts for warehouse execution.",
+    imageUrl: "https://youronementor.com/blog/covers/rf-framework-in-ewm-menus-logical-transactions-personalisation.svg"
   }
 ];

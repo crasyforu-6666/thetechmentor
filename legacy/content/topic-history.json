@@ -579,5 +579,12 @@
   "slug": "third-party-procurement-process-sap-mm-sd-integration",
   "title": "Mastering the Third-Party Procurement Process in SAP MM with SD Integration",
   "date": "2027-01-01"
+ },
+ {
+  "topic": "RF framework in EWM: menus, logical transactions and personalisation",
+  "module": "EWM",
+  "slug": "rf-framework-in-ewm-menus-logical-transactions-personalisation",
+  "title": "Mastering the RF Framework in SAP EWM: Menus, Logical Transactions and Personalisation",
+  "date": "2027-01-01"
  }
 ]
