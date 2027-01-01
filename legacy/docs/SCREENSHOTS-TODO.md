@@ -695,3 +695,10 @@ Folder: `images/blog/stock-transport-between-plants-ewm-tm/`
 - [ ] 02: /SCWM/PRDO - Outbound delivery inspection and delivery document mapping in EWM
 - [ ] 03: /SCMTMS/TOR - Transportation cockpit showing freight order and planning profile
 - [ ] 04: VL32N - Inbound delivery confirmation and goods receipt posting against the STO
+
+## Mastering the Third-Party Procurement Process in SAP MM with SD Integration
+Folder: `images/blog/third-party-procurement-process-sap-mm-sd-integration/`
+- [ ] 01: VA01 Sales Order item detail showing schedule line category CS and item category TAS
+- [ ] 02: ME21N Purchase Order screen showing account assignment category 'X' and Sales Order reference
+- [ ] 03: SPRO path mapping schedule line categories to purchasing document types
+- [ ] 04: VF01 Billing document creation screen pulling data from third-party sales order

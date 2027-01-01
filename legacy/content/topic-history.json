@@ -572,5 +572,12 @@
   "slug": "stock-transport-between-plants-ewm-tm",
   "title": "Mastering Stock Transport Between Plants with EWM and TM in SAP S/4HANA",
   "date": "2026-12-31"
+ },
+ {
+  "topic": "Third-party procurement process in SAP MM with SD integration",
+  "module": "MM",
+  "slug": "third-party-procurement-process-sap-mm-sd-integration",
+  "title": "Mastering the Third-Party Procurement Process in SAP MM with SD Integration",
+  "date": "2027-01-01"
  }
 ]

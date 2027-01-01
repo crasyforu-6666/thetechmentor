@@ -1286,5 +1286,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2026-12-31",
     excerpt: "Master the complex integration of Stock Transport Orders, Extended Warehouse Management, and Transportation Management in SAP S/4HANA.",
     imageUrl: "https://youronementor.com/blog/covers/stock-transport-between-plants-ewm-tm.svg"
+  },
+  {
+    id: "post_1798792201680",
+    title: "Mastering the Third-Party Procurement Process in SAP MM with SD Integration",
+    slug: "third-party-procurement-process-sap-mm-sd-integration",
+    category: "Tutorial",
+    badge: "SAP MM & SD TUTORIAL",
+    readTime: "8 min read",
+    date: "Jan 01, 2027",
+    isoDate: "2027-01-01",
+    excerpt: "Master the third-party procurement cycle linking SAP SD sales orders directly to MM purchase requisitions and vendor drop-shipment invoices.",
+    imageUrl: "https://youronementor.com/blog/covers/third-party-procurement-process-sap-mm-sd-integration.svg"
   }
 ];
