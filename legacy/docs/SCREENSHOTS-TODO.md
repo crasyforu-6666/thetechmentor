@@ -708,3 +708,9 @@ Folder: `images/blog/rf-framework-in-ewm-menus-logical-transactions-personalisat
 - [ ] 01: SPRO screen showing Radio Frequency (RF) Framework configuration nodes under SCM Extended Warehouse Management.
 - [ ] 02: Transaction code /SCWM/RFUI showing the standard SAP EWM RF menu tree and login screen.
 - [ ] 03: Personalisation profile configuration screen showing layout profile assignments for handheld devices.
+
+## SAP EWM Consultant Salary and Demand in India: Complete Career Guide
+Folder: `images/blog/sap-ewm-consultant-salary-demand-india/`
+- [ ] 01: SE16N view of EWM warehouse monitor tables
+- [ ] 02: SPRO path for SAP EWM warehouse process type configuration
+- [ ] 03: Glassdoor or compensation benchmark dashboard for SAP EWM roles in India

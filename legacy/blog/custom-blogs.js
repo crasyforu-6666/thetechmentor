@@ -1310,5 +1310,17 @@ window.TTM_CUSTOM_BLOGS = window.TTM_CUSTOM_BLOGS || [
     isoDate: "2027-01-01",
     excerpt: "Master the rf framework in SAP EWM. Learn how to configure menus, logical transactions, presentation profiles, and user layouts for warehouse execution.",
     imageUrl: "https://youronementor.com/blog/covers/rf-framework-in-ewm-menus-logical-transactions-personalisation.svg"
+  },
+  {
+    id: "post_1798871830849",
+    title: "SAP EWM Consultant Salary and Demand in India: Complete Career Guide",
+    slug: "sap-ewm-consultant-salary-demand-india",
+    category: "Career",
+    badge: "SAP EWM CAREER",
+    readTime: "7 min read",
+    date: "Jan 02, 2027",
+    isoDate: "2027-01-02",
+    excerpt: "Discover current salary bands, demand trends, and skill requirements for SAP Extended Warehouse Management (EWM) consultants across India.",
+    imageUrl: "https://youronementor.com/blog/covers/sap-ewm-consultant-salary-demand-india.svg"
   }
 ];
